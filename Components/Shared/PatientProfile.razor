@@ -1,0 +1,56 @@
+@using Microsoft.AspNetCore.Components
+
+<article class="patient-profile-card" aria-label="ข้อมูลผู้ป่วยและ Visit">
+    <div class="profile-photo">
+        @if (!string.IsNullOrWhiteSpace(Model.PhotoUrl))
+        {
+            <img src="@Model.PhotoUrl" alt="รูปผู้ป่วย" />
+        }
+        else
+        {
+            <Icon Name="user-round" Size="54" />
+        }
+    </div>
+
+    <div class="profile-identity">
+
+        <div class="profile-name-row">
+            <strong class="profile-name" title="@Model.PatientName">@Display(Model.PatientName)</strong>
+            @if (IsFemale(Model.Gender))
+            {
+                <span class="profile-sex-symbol-text" aria-label="เพศหญิง">♀</span>
+            }
+            else if (IsMale(Model.Gender))
+            {
+                <img class="profile-sex-symbol" src="/images/male-symbol.webp" alt="เพศชาย" />
+            }
+        </div>
+        <span class="profile-hn">HN: @Display(Model.HN)</span>
+        <span class="profile-status"><Icon Name="check-circle" Size="14" /> @Display(Model.RegistrationStatus)</span>
+    </div>
+
+    <div class="profile-basic">
+        <div class="profile-row"><span class="profile-label"><Icon Name="id-card" Size="15" /> เลขที่บัตร</span><strong title="@Model.IDCard">@Display(Model.IDCard)</strong></div>
+        <div class="profile-row"><span class="profile-label"><Icon Name="droplet" Size="15" /> กรุ๊ปเลือด</span><strong>@Display(Model.BloodGroup)</strong></div>
+        <div class="profile-row"><span class="profile-label"><Icon Name="flag" Size="15" /> สัญชาติ</span><strong>@Display(Model.Nationality)</strong></div>
+        <div class="profile-row"><span class="profile-label"><Icon Name="phone" Size="15" /> โทรศัพท์</span><strong title="@Model.Phone">@Display(Model.Phone)</strong></div>
+    </div>
+
+    <section class="profile-visit" aria-label="ข้อมูล Visit">
+        <div class="profile-row"><span class="profile-label"><Icon Name="clipboard" Size="15" /> CN</span><strong>@Display(Model.CN)</strong></div>
+        <div class="profile-row"><span class="profile-label"><Icon Name="shield-check" Size="15" /> สิทธิหลัก</span><strong>@Display(Model.PrimaryRight)</strong></div>
+        <div class="profile-row"><span class="profile-label"><Icon Name="wallet" Size="15" /> ผู้ชำระหลัก</span><strong>@Display(Model.PrimaryPayer)</strong></div>
+        <div class="profile-row"><span class="profile-label"><Icon Name="shield-check" Size="15" /> สิทธิรอง</span><strong>@Display(Model.SecondaryRight)</strong></div>
+        <div class="profile-row"><span class="profile-label"><Icon Name="wallet" Size="15" /> ผู้ชำระรอง</span><strong>@Display(Model.SecondaryPayer)</strong></div>
+    </section>
+
+</article>
+
+@code {
+    [Parameter, EditorRequired]
+    public PatientProfileModel Model { get; set; } = new();
+
+    private static string Display(string? value) => string.IsNullOrWhiteSpace(value) ? "-" : value;
+    private static bool IsFemale(string? value) => value is "F" or "Female" or "หญิง";
+    private static bool IsMale(string? value) => value is "M" or "Male" or "ชาย";
+}

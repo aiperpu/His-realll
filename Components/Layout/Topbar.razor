@@ -1,0 +1,13 @@
+@using Microsoft.AspNetCore.Components
+
+<header class="topbar">
+    <div class="topbar-heading">
+        <h1>@Title</h1>
+    </div>
+    <div class="topbar-context">ระบบสารสนเทศโรงพยาบาล</div>
+</header>
+
+@code {
+    [Parameter]
+    public string Title { get; set; } = "Doctor Station";
+}

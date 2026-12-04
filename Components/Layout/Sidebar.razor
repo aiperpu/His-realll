@@ -1,0 +1,104 @@
+@inject NavigationManager Navigation
+
+<aside class="sidebar @(collapsed ? "collapsed" : "")">
+    <div class="brand-row">
+        <a class="brand" href="/"><img src="favicon.png" alt="" /><span>SOFTCON</span></a>
+        <button class="toggle" @onclick="() => collapsed = !collapsed" title="ย่อ/ขยายเมนู"><Icon Name="menu" Size="19" /></button>
+    </div>
+    <nav class="menu" aria-label="เมนูหลัก">
+        @foreach (var item in items)
+        {
+            @if (item == "เวชระเบียน" || item == "ผู้ป่วยนอก")
+            {
+                var subItems = item == "เวชระเบียน" ? medicalItems : outpatientItems;
+                <div class="menu-group @(openGroup == item ? "open" : "")">
+                    <button type="button" class="menu-item parent" title="@item" @onclick="() => ToggleGroup(item)">
+                        <span class="menu-icon"><Icon Name="@GetIcon(item)" /></span>
+                        @if (!collapsed) { <span class="menu-label">@item</span> }
+                        <span class="expand"><Icon Name="chevron-right" Size="15" /></span>
+                    </button>
+                    <div class="flyout">
+                        <div class="flyout-title">@item</div>
+                        @for (var i = 0; i < subItems.Count; i++)
+                        {
+                            var subItem = subItems[i];
+                            if ((item == "เวชระเบียน" && medicalSeparators.Contains(i)) || (item == "ผู้ป่วยนอก" && outpatientSeparators.Contains(i)))
+                            { <div class="flyout-divider"></div> }
+                            @if (subItem == "ตรวจผู้ป่วยนอก (Doctor Station)")
+                            {
+                                <a class="sub-item sub-link @(selected == subItem ? "active" : "")" href="/doctor-station" @onclick="() => selected = subItem">@subItem</a>
+                            }
+                            else
+                            {
+                                <button type="button" class="sub-item @(selected == subItem ? "active" : "")" @onclick="() => SelectSubItem(subItem)">@subItem</button>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <button class="menu-item @(selected == item ? "active" : "")" title="@item" @onclick="() => selected = item">
+                    <span class="menu-icon"><Icon Name="@GetIcon(item)" /></span>
+                    @if (!collapsed) { <span class="menu-label">@item</span> }
+                </button>
+            }
+        }
+    </nav>
+    <div class="utility">
+        <button @onclick='() => selected = "Phoenix Tool"' title="Phoenix Tool"><Icon Name="wrench" Size="17" /><span>Phoenix Tool</span></button>
+        <button @onclick='() => selected = "Settings"' title="Settings"><Icon Name="settings" Size="17" /><span>Settings</span></button>
+        <button @onclick='() => selected = "Help"' title="Help"><Icon Name="info" Size="17" /><span>Help</span></button>
+        <button @onclick='() => selected = "Log Out"' title="Log Out"><Icon Name="log-out" Size="17" /><span>Log Out</span></button>
+    </div>
+</aside>
+@code {
+    private bool collapsed;
+    private string? openGroup;
+    private string selected = "ประชาสัมพันธ์";
+    private readonly List<string> items = new()
+    {
+        "ประชาสัมพันธ์","เวชระเบียน","สวัสดิการสังคมและประกันสุขภาพ","หน่วยบริการปฐมภูมิ","ผู้ป่วยนอก","ทันตกรรม","งานส่งปรึกษา","ศูนย์ผู้ป่วยใน","หอผู้ป่วย","ศูนย์กู้ชีพ","เวรเปล","ห้องยาและงานเภสัชกรรม","คลังยาและเวชภัณฑ์","คลังพัสดุ","ห้องปฏิบัติการ","ธนาคารเลือด","รังสีวิทยา","เวชกรรมฟื้นฟู","ห้องผ่าตัดและวิสัญญี","รับชำระเงิน","จัดเก็บเงินเชื่อ","การเงินและบัญชี","ทรัพยากรบุคคล","นัดหมาย","ส่งออกข้อมูลจัดเก็บเงินเชื่อ","โภชนาการ","ครุภัณฑ์","งบประมาณ","งานเวชนิทัศน์","ซ่อมบำรุง","กิจกรรม","งานสุขศึกษาและเผยแพร่","งานหน่วยจ่ายกลาง","ไบโอเอ็นจีเนียริ่ง","MG","มะเร็งวิทยา","งานวิจัย","ระบบงานถ่ายทอด","บริหารความเสี่ยง","ระบบบริหารงานทั่วไป","งานทั่วไป","แผนงานและประเมินผล","ระบบงานห้องสมุด","ระบบสารบรรณ","ข้อมูลหลัก","รายงาน"
+    };
+    private readonly List<string> medicalItems = new()
+    {
+        "ลงทะเบียน / แก้ไขข้อมูล ตรวจสอบผู้ป่วยนอก","ผู้ป่วยใหม่ / แก้ไขข้อมูลผู้ป่วย","บุคคลใหม่ / แก้ไขข้อมูลบุคคล","ผู้ป่วยนัดทางเว็บไซต์และโทรศัพท์","คิวแจ้งเปิด visit ในวันใหม่เพื่อรักษาต่อเนื่อง (ห้องฉุกเฉิน)","ตรวจสอบสิทธิ์จากฐานข้อมูลกลาง","สืบค้นข้อมูลผู้ป่วยจากข้อมูลประกันสังคมในโรงพยาบาล","กลุ่มของคิว","ปรับปรุงข้อมูลที่อยู่ของผู้ป่วย","พิมพ์ที่อยู่ส่งไปรษณีย์","เอกสารของผู้ป่วย","จัดการข้อมูลบุคคล VIP","รอรับแฟ้มหน้าห้องตรวจ","รายละเอียดเยี่ยมแฟ้มหน้าห้องตรวจ","คิวเยี่ยมแฟ้มโดยห้องตรวจ","พิมพ์สติ๊กเกอร์เอกสาร","บันทึกการส่งแฟ้มให้หน่วยงานแลกนัด","หน่วยงานยืมแฟ้ม","ส่งแฟ้มให้หน่วยงาน","หน่วยงานรับแฟ้ม","สร้างใบคลินิกแฟ้ม (หน่วยงานและห้องตรวจ)","ห้องบัตรรับคลินิกแฟ้ม","ใบแทนแฟ้มเวชระเบียน","รวม HN","ซ่อมแซมข้อมูลเจ้าหน้าที่ ที่มี HN เป็นเลขและบุคคลกัน","ติดตามแฟ้มเวชระเบียน","ทำลายแฟ้มเวชระเบียน","ทำลายแฟ้มเวชระเบียน (ระบุ HN)","ยกเลิกทำลายแฟ้มเวชระเบียน","หนังสือรับรองการตาย","บันทึกการเสียชีวิต","ค้นหาผู้ป่วยด้วยชื่อบิดามารดา","HN ที่ไม่รวมในระบบรายงาน","สืบค้นประวัติการตรวจรักษา จากระบบเก่า","การให้ข้อมูลประวัติเสี่ยง COVID-19","หมายเลข RN ผู้ป่วย"
+    };
+    private readonly HashSet<int> medicalSeparators = new() { 11, 12, 16, 26 };
+    private readonly List<string> outpatientItems = new()
+    {
+        "คิวหน้าห้องตรวจ (ตามคลินิก)","คิวหน้าห้องตรวจ (ตามแพทย์)","คิวหน้าห้องตรวจ (ตามกลุ่มคลินิก)","คิว Order ยาเคมี ที่ยังไม่ได้รับ Order","คิวขอ consult (ตามคลินิก)","คิวขอ consult (ตามแพทย์)","คิวขอ consult (ตามกลุ่มคลินิก)","คิวสั่งทำหัตถการ (ตามกลุ่มคลินิก)","คิวขอ Lab Counsel","คิวสั่งตรวจ EKG","คิวสั่งตรวจ Echo","คิวคัดกรองสัญญาณชีพ / น้ำหนัก","คัดกรอง PPS รายวัน","คัดกรอง Nutrition screening รายวัน","คิวเรียกซักประวัติ (พยาบาล)","คิวรอพบแพทย์","ตรวจผู้ป่วยนอก (Doctor Station)","ตรวจผู้ป่วยนอก (Doctor Station) Simple","ตรวจผู้ป่วยนอก (Dentist Station)","ตรวจผู้ป่วยนอก (Ophthalmologist Station)","ตรวจผู้ป่วยนอก","ตรวจผู้ป่วยนอก (พยาบาลซักประวัติ)","จำหน่ายผู้ป่วยนอก","คิวจำหน่ายผู้ป่วยนอก","สรุปค่าใช้จ่ายผู้ป่วย","ทะเบียนฝากครรภ์","ข้อมูลการตั้งครรภ์","คิวลงผลตรวจสุขภาพ","แบบประเมิน","ประเมินผลการตรวจสุขภาพ","พิมพ์ผลตรวจสุขภาพ","บันทึกอัตรากำลังพยาบาลของผู้ป่วยนอก","ตรวจสอบข้อมูล MOPH Refer In","รับผู้ป่วยเข้ารักษาต่อ (Refer In)","ส่งผู้ป่วยไปรักษาต่อ (Refer Out)","ส่งผู้ป่วยกลับไปรักษาต่อ (Refer Back)","TcbPlus Cancer Anywhere","การออกให้บริการ EMS","ประวัติการตรวจรักษาผู้ป่วย","สืบค้นข้อมูลการตรวจผู้ป่วยนอก","สืบค้นใบรับรองแพทย์","Audit เวชระเบียนผู้ป่วยนอก","เวชระเบียนผู้ป่วยนอก ที่ยังไม่ได้ Audit","Sticker Template","เอกสารสแกน","ลงทะเบียนฝากนอน","ส่งผลตรวจทางไปรษณีย์","คิวส่งผลตรวจทางไปรษณีย์","ขอดูแฟ้มเวชระเบียนอิเล็กทรอนิกส์ (ผู้ป่วยนอก)","เวชระเบียนอิเล็กทรอนิกส์ที่ได้รับอนุญาต (ผู้ป่วยนอก)","สืบค้นข้อมูลเพื่อรายงานระบาดวิทยา","รายงานการสอบสวนโรคระบาดวิทยา (ร.506)","NAP ID","TB Number","ข้อมูลผู้ป่วยจาก Health Link","พิมพ์เอกสารผู้ป่วยนอก"
+    };
+    private readonly HashSet<int> outpatientSeparators = new() { 16, 32, 37, 41, 43, 44, 48 };
+    private void ToggleGroup(string item)
+    {
+        openGroup = openGroup == item ? null : item;
+    }
+
+    private void SelectSubItem(string item)
+    {
+        selected = item;
+        if (item == "ตรวจผู้ป่วยนอก (Doctor Station)")
+            Navigation.NavigateTo("/doctor-station");
+    }
+
+    private string GetIcon(string item) => item switch
+    {
+        "ประชาสัมพันธ์" => "megaphone", "เวชระเบียน" => "folder-clock", "สวัสดิการสังคมและประกันสุขภาพ" => "shield-check",
+        "หน่วยบริการปฐมภูมิ" => "house-plus", "ผู้ป่วยนอก" => "stethoscope", "ทันตกรรม" => "tooth",
+        "งานส่งปรึกษา" => "message-circle", "ศูนย์ผู้ป่วยใน" => "hospital", "หอผู้ป่วย" => "bed",
+        "ศูนย์กู้ชีพ" => "ambulance", "เวรเปล" => "accessibility", "ห้องยาและงานเภสัชกรรม" => "pill",
+        "คลังยาและเวชภัณฑ์" => "package", "คลังพัสดุ" => "boxes", "ห้องปฏิบัติการ" => "flask-conical",
+        "ธนาคารเลือด" => "droplet", "รังสีวิทยา" => "scan", "เวชกรรมฟื้นฟู" => "activity",
+        "ห้องผ่าตัดและวิสัญญี" => "syringe", "รับชำระเงิน" => "wallet", "จัดเก็บเงินเชื่อ" => "receipt",
+        "การเงินและบัญชี" => "calculator", "ทรัพยากรบุคคล" => "users", "นัดหมาย" => "calendar-days",
+        "ส่งออกข้อมูลจัดเก็บเงินเชื่อ" => "file-output", "โภชนาการ" => "utensils", "ครุภัณฑ์" => "monitor",
+        "งบประมาณ" => "chart-no-axes-column-increasing", "งานเวชนิทัศน์" => "camera", "ซ่อมบำรุง" => "wrench",
+        "กิจกรรม" => "calendar-check", "งานสุขศึกษาและเผยแพร่" => "book-open", "งานหน่วยจ่ายกลาง" => "refresh-cw",
+        "ไบโอเอ็นจีเนียริ่ง" => "settings", "MG" => "monitor", "มะเร็งวิทยา" => "ribbon",
+        "งานวิจัย" => "microscope", "ระบบงานถ่ายทอด" => "radio-tower", "บริหารความเสี่ยง" => "shield-alert",
+        "ระบบบริหารงานทั่วไป" => "sliders-horizontal", "งานทั่วไป" => "briefcase-business",
+        "แผนงานและประเมินผล" => "chart-no-axes-combined", "ระบบงานห้องสมุด" => "library",
+        "ระบบสารบรรณ" => "files", "ข้อมูลหลัก" => "database", "รายงาน" => "chart-column", _ => "grid-2x2"
+    };
+}

@@ -1,0 +1,40 @@
+:root {
+    font-family: Inter, "Leelawadee UI", "Noto Sans Thai", Tahoma, "Segoe UI", sans-serif;
+    color: #172b45;
+    background: #f5f7fa;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#blazor-error-ui {
+    display: none;
+}
+/* Global monochrome foundation */
+:root{color:#111;background:#fff}
+body{color:#111;background:#fff}

@@ -1,0 +1,184 @@
+﻿@page "/doctor-station"
+@using Microsoft.AspNetCore.Components
+@using project2.Components.Shared
+@inject NavigationManager Navigation
+
+<PageTitle>ตรวจผู้ป่วยนอก | Doctor Station</PageTitle>
+
+<div class="doctor-page">
+    <Sidebar />
+    <main class="doctor-main">
+        <Topbar Title="Doctor Station" />
+        <div class="doctor-layout">
+            <aside class="patient-rail">
+                <section class="card queue-card @(ShowQueueTable ? "" : "queue-collapsed")">
+                    <div class="card-heading">
+                        <h2>คิววันนี้</h2>
+                        <button class="icon-button" title="ซ่อน/แสดงตารางคิว" aria-label="ซ่อนหรือแสดงตารางคิว" @onclick="ToggleQueueTable"><Icon Name="list" Size="20" /></button>
+                    </div>
+                    <input class="search-input" placeholder="ค้นหา HN, CN, เลขบัตร หรือชื่อ" aria-label="ค้นหาผู้ป่วย" @bind="PatientSearch" />
+                    <div class="queue-counts">
+                        <button class="queue-count-active">รอตรวจ <b>3</b></button>
+                        <button class="queue-count-done">ตรวจแล้ว <b>0</b></button>
+                    </div>
+                    @if (ShowQueueTable)
+                    {
+                        <div class="queue-table">
+                            <div class="queue-table-head">
+                                <span>เวลา</span><span>Q</span><span>Time</span><span>HN</span><span>ชื่อผู้ป่วย</span>
+                            </div>
+                            <div class="queue-table-body">
+                                <button class="queue-row active"><span>08:15</span><span>1</span><span>08:10</span><span>HN000125</span><strong>สมชาย ใจดี</strong></button>
+                                <button class="queue-row"><span>08:22</span><span>2</span><span>08:18</span><span>HN000126</span><strong>สุดา แสงทอง</strong></button>
+                                <button class="queue-row"><span>08:35</span><span>3</span><span>08:29</span><span>HN000127</span><strong>วิชัย มั่นคง</strong></button>
+                            </div>
+                        </div>
+                    }
+                    <div class="queue-footer">
+                        <span><i></i> Consult In (0)</span>
+                        <span><i></i> Unauthorized Prescriptions (0)</span>
+                    </div>
+                </section>
+
+                <PatientProfile Model="PatientProfileData" />
+
+                <section class="card screening-card"><h2>แบบคัดกรองและประเมิน</h2>
+                    <div class="screening-grid">
+                        <button>Screen</button><button>H&amp;W</button><button>WFH</button><button>HC</button>
+                        <button>PPS</button><button>SOS</button><button>ESAS</button><button>EQ-5D</button>
+                        <button>2Q</button><button>9Q</button><button>Nutrition</button><button>Sunny Brook</button>
+                        <button class="span-two">SSO Protocol</button>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="clinical-workspace">
+                <section class="encounter-banner">
+                    <div class="encounter-title-row"><h1>บันทึกการตรวจผู้ป่วยนอก</h1><span class="encounter-code">CN 602-C67</span></div>
+                    <div class="encounter-meta">
+                        <span>อาการสำคัญ&nbsp; ความผิดปกติทางเดินหายใจ</span>
+                        <span>โรคประจำตัว: ไม่มี</span><span>แพ้อาหาร: ไม่มี</span>
+                    </div>
+                    <div class="encounter-submeta"><span>RegNote: —</span><span>อุปกรณ์ที่ติดตัวมา: ไม่มี</span></div>
+                </section>
+
+                <section class="card vitals-card">
+                    <div class="card-heading"><h2><Icon Name="activity" Size="17" /> สัญญาณชีพ</h2><button class="outline-button"><Icon Name="plus" Size="14" /> บันทึกสัญญาณชีพ</button></div>
+                    <div class="vitals-grid">
+                        <div><small>BP</small><strong>96/56 <em>mmHg</em></strong></div>
+                        <div><small>Temp</small><strong>36.9 <em>°C</em></strong></div>
+                        <div><small>PR</small><strong>93 <em>bpm</em></strong></div>
+                        <div><small>RR</small><strong>22 <em>/min</em></strong></div>
+                        <div><small>SpO₂</small><strong>— <em>%</em></strong></div>
+                        <div><small>Pain score</small><strong>—</strong></div>
+                        <div><small>น้ำหนัก (กก.)</small><strong>—</strong></div>
+                        <div><small>ส่วนสูง (ซม.)</small><strong>—</strong></div>
+                        <div><small>BMI</small><strong>—</strong></div>
+                        <div><small>BSA</small><strong>—</strong></div>
+                        <div><small>Emergency Level</small><strong>—</strong></div>
+                        <div><small>Conscious</small><strong>—</strong></div>
+                    </div>
+                </section>
+
+                <section class="card documentation-card">
+                    <div class="card-heading documentation-heading">
+                        <div><h2><Icon Name="clipboard-pen-line" Size="19" /> บันทึกการตรวจ</h2></div>
+                        <button class="primary-button"><Icon Name="save" Size="15" /> บันทึกข้อมูล</button>
+                    </div>
+                    <div class="clinical-tools">
+                        <button>ย้อนกลับ</button><button>Underlying Disease</button><button>แพ้ยา</button><button>Focus</button><button>RE PI-PE-DX</button><button>IC</button><button>พิมพ์⌄</button><button>DMS PHR</button><button>Health Link</button><button>หมอพร้อม</button><button>Copy CID</button><button>Voice</button><button>UpToDate</button>
+                    </div>
+                    <div class="note-grid">
+                        <div class="note-field">
+                            <label><b>PI</b> อาการปัจจุบัน</label>
+                            <textarea @bind="PresentIllness" placeholder="กรอกประวัติการเจ็บป่วยปัจจุบัน..."></textarea>
+                            <div class="field-tools"><button>Template</button><button>Help Text</button><button>HX of PI</button><button>wnl</button><button>ดูขยาย</button></div>
+                        </div>
+                        <div class="note-field">
+                            <label><b>PE</b> ตรวจร่างกาย</label>
+                            <textarea @bind="PhysicalExam" placeholder="ระบุผลตรวจร่างกาย..."></textarea>
+                            <div class="field-tools"><button>Template</button><button>Help Text</button><button>Pasi Score</button><button>HX of PE</button><button>wnl</button><button>ดูขยาย</button></div>
+                        </div>
+                        <div class="note-field">
+                            <label><b>DX</b> วินิจฉัย</label>
+                            <textarea @bind="Diagnosis" placeholder="ระบุการวินิจฉัย..."></textarea>
+                            <div class="field-tools"><button>DX Tool</button><button>SYMPTOM</button><button>Help Text</button><button>RE-DIAG</button></div>
+                        </div>
+                        <div class="note-field">
+                            <label><b>ORDER</b> คำสั่งแพทย์</label>
+                            <textarea @bind="DoctorOrder" placeholder="ระบุคำสั่งแพทย์..."></textarea>
+                            <div class="field-tools"><button>Temp.</button><button>Help T.</button><button>HX</button><button>ดู</button></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="detail-grid">
+                    <section class="card detail-card">
+                        <div class="card-heading"><h2>HX of Drug Allergy</h2></div>
+                        <div class="mini-toolbar"><button>เพิ่ม</button><button>ลบ</button><button>บันทึกข้อมูล</button><button>ย้อนกลับ</button><button>รีเฟรช</button><button>Drug Allergy Review</button></div>
+                        <div class="mini-table"><div><span>Date Time</span><span>Drug</span><span>Opinion</span><span>Note</span></div><p>ไม่มีรายการ</p></div>
+                    </section>
+                    <section class="card detail-card">
+                        <div class="card-heading"><h2>Patient Note</h2></div>
+                        <div class="mini-toolbar"><button>เพิ่ม</button><button>ลบ</button><button>บันทึกข้อมูล</button><button>ย้อนกลับ</button><button>รีเฟรช</button></div>
+                        <div class="mini-table"><div><span>วันที่ เวลา</span><span>Note</span><span>แพทย์</span></div><p>ไม่มีรายการ</p></div>
+                    </section>
+                    <section class="card detail-card">
+                        <div class="card-heading"><h2>Picture</h2></div>
+                        <div class="mini-toolbar"><button>เพิ่ม</button><button>ลบ</button><button>แก้ไข</button><button>Photo Capture</button><button>Photo Browser</button><button>Clinic Photo</button></div>
+                        <div class="empty-state">ไม่มีรูปภาพ</div>
+                    </section>
+                    <section class="card detail-card">
+                        <div class="card-heading"><h2>Recent Lab</h2></div>
+                        <div class="mini-toolbar"><button>External Lab</button><button>External Lab Review</button><button>Lab Result Image</button></div>
+                        <div class="empty-state">ไม่มีรายการ</div>
+                    </section>
+                </div>
+
+                <section class="card prescription-card">
+                    <div class="card-heading">
+                        <div><h2><Icon Name="pill" Size="19" /> ใบสั่งยา</h2></div>
+                        <div class="prescription-actions"><button>DRUG SET</button><button>RE-MED</button><button class="primary-button"><Icon Name="plus" Size="14" /> เพิ่มรายการยา</button></div>
+                    </div>
+                    <div class="prescription-visit"><b>642/67 · 3/1/2567 15:29</b><span>จ่ายยา</span></div>
+                    <div class="mini-toolbar"><button>สร้างใบสั่งยา</button><button>ลบใบสั่งยา</button><button>บันทึกข้อมูล</button><button>ย้อนกลับ</button><button>Other⌄</button><button>NON-ED Certificate⌄</button><button>พิมพ์⌄</button><button>รีเฟรช</button></div>
+                    <input class="med-instruction" placeholder="หมายเหตุใบสั่งยา..." />
+                    <div class="medication-table">
+                        <div class="medication-head"><span>#</span><span>ยา</span><span>วิธีใช้</span><span>หน่วยใช้</span><span>ครั้งละ</span><span>วันละ</span><span>ac/pc</span><span>เวลา</span><span>จำนวน</span><span>ราคา</span><span>หมายเหตุ</span></div>
+                        <div class="medication-row"><span>1</span><b>Acetylcysteine 600 mg tab (Flemex AC OD)</b><span>Dissol_or</span><span>TAB</span><span>1</span><span>1</span><span>pc</span><span>OD-mor</span><span>6</span><span>45.00</span><span>ละลายน้ำรับประทาน</span></div>
+                        <div class="medication-row"><span>2</span><b>Paracetamol 500 mg</b><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>รับประทานครั้งละ 1 เม็ด</span></div>
+                    </div>
+                    <div class="mini-toolbar prescription-footer"><button>DRUG GROUP</button><button>ประวัติการใช้ยา</button><button>เพิ่มรายการ</button><button>ลบรายการ</button><button>ข้อมูลยา</button><button>Vary Meal</button></div>
+                </section>
+            </section>
+
+            <aside class="action-rail">
+                <section class="card action-card"><h2>ข้อมูลประกอบการตรวจ</h2><p>เวชระเบียนและผลตรวจ</p>
+                    <div class="action-grid">
+                        <button class="span-two">HX PE</button><button>EMR OPD</button><button>EMR IPD</button><button>Lab Rev.</button><button>ชั้นแฟ้ม Rev.</button><button class="span-two">XRay Review</button><button>EKG</button><button>Echo</button><button class="span-two">Cost Review</button><button>App. Rev.</button><button>App. Rev.HN</button><button class="span-two">SCOPE Review⌄</button><button class="span-two">Med Reconcile</button>
+                    </div>
+                </section>
+                <section class="card action-card"><h2>คำสั่งและส่งต่อ</h2><p>ส่งตรวจและมอบหมาย</p>
+                    <div class="action-grid">
+                        <button>Lab Req.</button><button>Edit Lab</button><button>XRay ToDay</button><button>Edit XRay</button><button>OR Request</button><button>OR Minor Req.</button><button>Rehab Req.</button><button>Procedure</button><button>Appointment</button><button>Med. Cert.</button><button>Consult</button><button>Consult X-Ray</button><button>Refer Out</button><button>Refer Back</button><button class="span-two">Admit</button>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+</div>
+
+@code {
+    private string PatientSearch { get; set; } = "";
+    private bool ShowAllPatients { get; set; }
+    private bool ShowQueueTable { get; set; } = true;
+    private void ToggleQueueTable() => ShowQueueTable = !ShowQueueTable;
+    private PatientProfileModel PatientProfileData { get; set; } = new() { PatientName = "สมชาย ใจดี", Gender = "ชาย", HN = "670000050", RegistrationStatus = "ลงทะเบียนแล้ว", IDCard = "1-2345-67890-12-3", BloodGroup = "O", Nationality = "ไทย", Phone = "08X-XXX-4521", CN = "602-C67", PrimaryRight = "ประกันสังคม", PrimaryPayer = "รพ.", SecondaryRight = "ชำระเงินเอง", SecondaryPayer = "ผู้ป่วย", PhotoUrl = "/images/patient-sample.jpg" };
+    private string PresentIllness { get; set; } = "เวียนศีรษะ น้ำมูก\nไอ เสมหะ เพลีย\nATK neg";
+    private string PhysicalExam { get; set; } = "";
+    private string Diagnosis { get; set; } = "";
+    private string DoctorOrder { get; set; } = "";
+}
+
+
+

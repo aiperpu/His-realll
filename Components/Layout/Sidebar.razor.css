@@ -1,0 +1,321 @@
+* {
+    box-sizing: border-box;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex: 0 0 260px;
+    flex-direction: column;
+    width: 260px;
+    height: 100vh;
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    transition: width .18s ease, flex-basis .18s ease;
+}
+
+.sidebar.collapsed {
+    flex-basis: 64px;
+    width: 64px;
+}
+
+.brand-row {
+    display: flex;
+    flex: 0 0 58px;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    padding: 0 12px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: #111827;
+    font-weight: 750;
+    letter-spacing: .06em;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+.brand span {
+    white-space: nowrap;
+}
+
+.toggle {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: #303943;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.toggle:hover,
+.menu-item:hover,
+.utility button:hover {
+    background: #f1f5f9;
+}
+
+.collapsed .brand {
+    display: none;
+}
+
+.collapsed .brand-row {
+    justify-content: center;
+    padding: 0;
+}
+
+.collapsed .toggle {
+    width: 42px;
+}
+
+.menu {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: visible;
+    overflow-y: auto;
+    padding: 9px 8px 12px;
+    scrollbar-width: thin;
+}
+
+.menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    margin: 1px 0;
+    padding: 9px 10px;
+    color: #111827;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu-item.active {
+    color: #111827;
+    font-weight: 750;
+    background: #f1f5f9;
+}
+
+.menu-icon {
+    display: grid;
+    flex: 0 0 20px;
+    width: 20px;
+    place-items: center;
+    color: #3b4652;
+}
+
+.active .menu-icon {
+    color: #111827;
+}
+
+.menu-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.expand {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    color: #586575;
+}
+
+.collapsed .menu-item {
+    justify-content: center;
+    padding: 0;
+}
+
+.collapsed .menu-label,
+.collapsed .expand {
+    display: none;
+}
+
+.menu-group {
+    position: relative;
+}
+
+.flyout {
+    position: fixed;
+    top: 90px;
+    left: 258px;
+    z-index: 2000;
+    width: 320px;
+    max-height: 84vh;
+    overflow: auto;
+    padding: 8px;
+    visibility: hidden;
+    pointer-events: none;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    box-shadow: 0 12px 32px #172b451f;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .14s, transform .14s, visibility .14s;
+}
+
+/* สร้างพื้นที่เชื่อมระหว่างเมนูหลักกับ flyout เพื่อให้ hover ไม่หลุด */
+.flyout::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -10px;
+    width: 10px;
+}
+
+.menu-group:hover .flyout,
+.menu-group:focus-within .flyout,
+.menu-group.open .flyout {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.collapsed .flyout {
+    left: 74px;
+}
+
+.flyout-title {
+    margin-bottom: 5px;
+    padding: 7px 10px 9px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    border-bottom: 1px solid #eef1f4;
+}
+
+.sub-item {
+    display: block;
+    width: 100%;
+    min-height: 39px;
+    text-decoration: none;
+    padding: 8px 11px;
+    color: #202a36;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.sub-item:hover,
+.sub-item.active {
+    color: #111827;
+    background: #f1f5f9;
+}
+
+.sub-item.active {
+    font-weight: 750;
+}
+
+.flyout-divider {
+    height: 1px;
+    margin: 5px 3px;
+    background: #e7ebf0;
+}
+
+.utility {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 36px);
+    gap: 4px 6px;
+    padding: 8px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.utility button {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 5px;
+    color: #111827;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.utility button span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.collapsed .utility {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 34px);
+}
+
+.collapsed .utility button {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+
+.collapsed .utility button span {
+    display: none;
+}
+
+.app-icon {
+    stroke: currentColor;
+}
+
+@media (max-width: 720px) {
+    .sidebar {
+        flex-basis: 236px;
+        width: 236px;
+    }
+
+    .sidebar.collapsed {
+        flex-basis: 60px;
+        width: 60px;
+    }
+
+    .flyout {
+        width: min(320px, calc(100vw - 90px));
+    }
+}
+/* Monochrome navigation theme */
+.sidebar{background:#fff!important;border-right-color:#ddd!important}
+.brand,.toggle,.menu-item,.menu-icon,.expand,.sub-item,.utility button{color:#111!important}
+.brand-row,.utility{border-color:#ddd!important}
+.toggle:hover,.menu-item:hover,.utility button:hover,.menu-item.active,.sub-item:hover,.sub-item.active{background:#eee!important;color:#111!important}
+.flyout{background:#fff!important;border-color:#ccc!important;box-shadow:0 10px 28px #00000018!important}
+.flyout-title{color:#444!important;border-color:#ddd!important}
+.flyout-divider{background:#ddd!important}
