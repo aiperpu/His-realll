@@ -318,3 +318,615 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .queue-card.queue-collapsed .queue-counts{margin-top:0;margin-bottom:4px}
 .queue-card.queue-collapsed .queue-footer{margin-top:4px;padding-top:6px;gap:4px}
 .queue-card.queue-collapsed .queue-footer span{min-height:30px;padding-top:4px;padding-bottom:4px}
+
+/* Unified, narrower clinical action panel */
+.doctor-layout{grid-template-columns:280px minmax(430px,1fr) 185px}
+.action-rail{width:100%;min-width:0}
+.action-card{width:100%;padding:9px}
+.action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.action-grid button{min-width:0;min-height:30px;padding:5px 4px;font-size:9px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.action-grid .span-two{grid-column:auto}
+@media(min-width:1600px){.doctor-layout{grid-template-columns:300px minmax(650px,1fr) 190px}}
+@media(max-width:1380px){.doctor-layout{grid-template-columns:280px minmax(430px,1fr) 185px}}
+@media(max-width:1080px){.doctor-layout{grid-template-columns:250px minmax(0,1fr)}.action-rail{grid-column:1/-1;display:block}.action-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:720px){.action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Action rail styled to match the supplied narrow reference panel */
+.doctor-layout{grid-template-columns:280px minmax(430px,1fr) 185px}
+.action-rail{position:sticky;top:12px;width:100%;min-width:0;align-self:start}
+.action-card{
+ width:100%;
+ min-height:calc(100vh - 84px);
+ padding:5px;
+ border:1px solid #d4d4d4;
+ border-radius:0;
+ background:#fafafa;
+ box-shadow:none;
+}
+.action-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:3px;
+ align-content:start;
+}
+.action-grid button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-width:0;
+ min-height:25px;
+ padding:3px 4px;
+ border:1px solid #a99a16;
+ border-radius:0;
+ background:#fffbd0;
+ color:#171717;
+ font-size:12px;
+ font-weight:500;
+ line-height:1.12;
+ text-align:center;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+.action-grid button:hover{filter:brightness(.97);border-color:#555}
+.action-grid .action-wide{grid-column:1/-1}
+.action-grid .action-call{
+ min-height:25px;
+ border-color:#168a27;
+ background:#42e34f;
+ color:#071b08;
+ font-weight:700;
+}
+.action-grid .action-chat{
+ border-color:#777;
+ background:#fff;
+ color:#00bd52;
+}
+.action-grid .action-yellow{border-color:#9c8c10;background:#fffbd0}
+.action-grid .action-plain{border-color:transparent;background:transparent}
+.action-grid .action-orange{border-color:#b47b39;background:#ffe0bd}
+.action-grid .action-green{border-color:#279d48;background:#91efa0}
+.action-grid .action-cyan{border-color:#168f94;background:#d9ffff}
+.action-grid .action-purple{border-color:#9d82a3;background:#e8d8ed}
+@media(min-width:1600px){.doctor-layout{grid-template-columns:300px minmax(650px,1fr) 190px}}
+@media(max-width:1380px){.doctor-layout{grid-template-columns:280px minmax(430px,1fr) 185px}}
+@media(max-width:1080px){
+ .doctor-layout{grid-template-columns:250px minmax(0,1fr)}
+ .action-rail{position:static;grid-column:1/-1;display:block}
+ .action-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:720px){.action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Doctor Station action rail — monochrome SoftCon visual language */
+.action-card{
+  background:#fff;
+  border:1px solid #d8d8d8;
+  border-radius:8px;
+  padding:7px;
+}
+.action-grid{gap:4px}
+.action-grid button{
+  min-height:29px;
+  padding:5px 4px;
+  border:1px solid #d5d5d5;
+  border-radius:4px;
+  background:#fff;
+  color:#171717;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.2;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.action-grid button:hover{
+  filter:none;
+  background:#ededed;
+  border-color:#888;
+}
+.action-grid button:focus-visible{
+  outline:2px solid #222;
+  outline-offset:1px;
+}
+.action-grid .action-call{
+  min-height:29px;
+  border-color:#111;
+  background:#171717;
+  color:#fff;
+  font-weight:750;
+}
+.action-grid .action-call:hover{background:#383838;border-color:#383838}
+.action-grid .action-chat{
+  border-color:#bdbdbd;
+  background:#f4f4f4;
+  color:#171717;
+}
+.action-grid .action-yellow{
+  border-color:#d2d2d2;
+  background:#fff;
+}
+.action-grid .action-plain{
+  border-color:#d2d2d2;
+  background:#f4f4f4;
+  color:#333;
+}
+.action-grid .action-orange{
+  border-color:#c9c9c9;
+  background:#f1f1f1;
+}
+.action-grid .action-green{
+  border-color:#bdbdbd;
+  background:#e7e7e7;
+  font-weight:700;
+}
+.action-grid .action-cyan{
+  border-color:#a9a9a9;
+  background:#fafafa;
+  font-weight:700;
+}
+.action-grid .action-purple{
+  border-color:#bcbcbc;
+  background:#eaeaea;
+}
+@media(min-width:1600px){
+  .doctor-layout{grid-template-columns:300px minmax(650px,1fr) 190px}
+}
+@media(max-width:1380px){
+  .doctor-layout{grid-template-columns:280px minmax(430px,1fr) 185px}
+}
+
+/* SCOPE review dropdown trigger: borderless with centered label and chevron */
+.action-grid .scope-review-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:25px;
+  padding:2px 4px;
+  border:0;
+  background:transparent;
+  color:#333;
+  font-weight:600;
+}
+.action-grid .scope-review-button:hover{
+  border:0;
+  background:#ededed;
+}
+.action-grid .scope-review-button svg{flex:0 0 auto}
+
+/* Collapsible right-side action rail */
+.action-rail-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:30px;
+  margin-bottom:5px;
+  padding:4px;
+  border:1px solid #d2d2d2;
+  border-radius:5px;
+  background:#f4f4f4;
+  color:#222;
+  cursor:pointer;
+}
+.action-rail-toggle:hover{background:#e8e8e8;border-color:#888}
+.doctor-layout.action-rail-hidden{
+  grid-template-columns:280px minmax(430px,1fr) 36px;
+}
+.action-rail:has(.action-rail-toggle):not(:has(.action-card)){
+  width:36px;
+}
+.doctor-layout.action-rail-hidden .action-rail-toggle{
+  min-height:36px;
+  margin:0;
+  position:sticky;
+  top:12px;
+}
+@media(min-width:1600px){
+  .doctor-layout.action-rail-hidden{grid-template-columns:300px minmax(650px,1fr) 36px}
+}
+@media(max-width:1380px){
+  .doctor-layout.action-rail-hidden{grid-template-columns:280px minmax(430px,1fr) 36px}
+}
+@media(max-width:1080px){
+  .doctor-layout.action-rail-hidden{grid-template-columns:250px minmax(0,1fr)}
+  .doctor-layout.action-rail-hidden .action-rail{
+    grid-column:1/-1;
+    width:36px;
+    position:static;
+  }
+}
+@media(max-width:720px){
+  .doctor-layout.action-rail-hidden{grid-template-columns:minmax(0,1fr)}
+  .doctor-layout.action-rail-hidden .action-rail{grid-column:auto}
+}
+
+/* Refined SoftCon action controls — restrained monochrome */
+.action-rail{gap:7px}
+.action-card{
+  padding:8px;
+  border:1px solid #dedede;
+  border-radius:9px;
+  background:#fff;
+  box-shadow:0 2px 7px rgba(0,0,0,.035);
+}
+.action-grid{gap:6px}
+.action-grid button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:32px;
+  padding:6px 5px;
+  border:1px solid #d8d8d8;
+  border-radius:6px;
+  background:#fff;
+  color:#252525;
+  font-size:11px;
+  font-weight:650;
+  line-height:1.2;
+  white-space:normal;
+  text-align:center;
+  box-shadow:0 1px 1px rgba(0,0,0,.025);
+  transition:background-color .14s ease,border-color .14s ease,box-shadow .14s ease,transform .14s ease;
+}
+.action-grid button:hover{
+  background:#ededed;
+  border-color:#a8a8a8;
+  box-shadow:0 2px 5px rgba(0,0,0,.07);
+  transform:translateY(-1px);
+}
+.action-grid button:active{transform:translateY(0);box-shadow:none}
+.action-grid .action-call{
+  min-height:32px;
+  border-color:#171717;
+  border-radius:6px;
+  background:#171717;
+  color:#fff;
+  font-size:11px;
+  font-weight:750;
+}
+.action-grid .action-call:hover{background:#333;border-color:#333}
+.action-grid .action-chat{
+  min-height:32px;
+  border-color:#d7d7d7;
+  border-radius:6px;
+  background:#f3f3f3;
+  color:#222;
+}
+.action-grid .action-yellow{background:#fafafa;border-color:#dedede}
+.action-grid .action-plain{background:#f1f1f1;border-color:#d6d6d6}
+.action-grid .action-orange{background:#ededed;border-color:#d2d2d2}
+.action-grid .action-green{background:#e5e5e5;border-color:#cfcfcf}
+.action-grid .action-cyan{background:#f7f7f7;border-color:#c9c9c9}
+.action-grid .action-purple{background:#eaeaea;border-color:#cecece}
+.action-grid .scope-review-button{
+  min-height:27px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  box-shadow:none;
+  font-weight:650;
+}
+.action-grid .scope-review-button:hover{
+  border:0;
+  background:#ededed;
+  box-shadow:none;
+  transform:none;
+}
+.action-rail-toggle{
+  width:32px;
+  height:32px;
+  min-height:32px;
+  align-self:flex-start;
+  margin:0 0 1px;
+  padding:0;
+  border:1px solid #d8d8d8;
+  border-radius:7px;
+  background:#fff;
+  color:#222;
+  box-shadow:0 1px 3px rgba(0,0,0,.05);
+  transition:background-color .14s ease,border-color .14s ease;
+}
+.action-rail-toggle:hover{background:#ededed;border-color:#aaa}
+.doctor-layout.action-rail-hidden .action-rail-toggle{
+  width:34px;
+  height:34px;
+  min-height:34px;
+  border-radius:8px;
+}
+
+/* Final action rail refinement — clean, quiet SoftCon controls */
+.action-rail{gap:8px}
+.action-card{
+  padding:8px;
+  border:1px solid #e1e1e1;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:none;
+}
+.action-grid{gap:5px}
+.action-grid button{
+  min-height:33px;
+  padding:6px 7px;
+  border:1px solid #dedede;
+  border-radius:7px;
+  background:#fff;
+  color:#202020;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0;
+  line-height:1.25;
+  white-space:normal;
+  text-align:center;
+  box-shadow:0 1px 1px rgba(0,0,0,.025);
+  transform:none;
+  transition:background .12s ease,border-color .12s ease;
+}
+.action-grid button:hover{
+  background:#f0f0f0;
+  border-color:#bdbdbd;
+  box-shadow:none;
+  transform:none;
+}
+.action-grid button:active{background:#e8e8e8}
+.action-grid .action-call{
+  min-height:33px;
+  border-color:#171717;
+  border-radius:7px;
+  background:#171717;
+  color:#fff;
+  font-weight:700;
+}
+.action-grid .action-call:hover{background:#303030;border-color:#303030}
+.action-grid .action-chat{
+  border-color:#dedede;
+  background:#f8f8f8;
+  color:#222;
+}
+.action-grid .action-yellow,
+.action-grid .action-plain,
+.action-grid .action-orange,
+.action-grid .action-green,
+.action-grid .action-cyan,
+.action-grid .action-purple{
+  border-color:#dedede;
+  background:#fff;
+  color:#222;
+  font-weight:600;
+}
+.action-grid .action-orange{background:#f5f5f5}
+.action-grid .action-green{background:#f0f0f0}
+.action-grid .action-cyan{background:#fafafa}
+.action-grid .action-purple{background:#f3f3f3}
+.action-grid .scope-review-button{
+  min-height:29px;
+  padding:4px 6px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  box-shadow:none;
+  font-size:11px;
+  font-weight:600;
+}
+.action-grid .scope-review-button:hover{border:0;background:#f1f1f1}
+.action-rail-toggle{
+  width:34px;
+  height:34px;
+  min-height:34px;
+  margin:0 0 1px;
+  border:1px solid #dedede;
+  border-radius:8px;
+  background:#fff;
+  color:#222;
+  box-shadow:none;
+}
+.action-rail-toggle:hover{background:#f1f1f1;border-color:#bdbdbd}
+
+/* Keep the action-rail toggle in a predictable spot above the panel */
+.action-rail-toggle{
+  align-self:flex-end;
+  margin:0 1px 5px 0;
+}
+.doctor-layout.action-rail-hidden .action-rail-toggle{
+  align-self:flex-end;
+  margin:0 1px 0 0;
+}
+
+/* Action rail semantic colors — softened, low-saturation SoftCon palette */
+.action-grid .action-yellow{
+  background:#fff9e8;
+  border-color:#e8d9ae;
+  color:#3c3423;
+}
+.action-grid .action-yellow:hover{background:#fff3d5;border-color:#d8c58e}
+.action-grid .action-orange{
+  background:#fff0e8;
+  border-color:#e8c4ae;
+  color:#493326;
+}
+.action-grid .action-orange:hover{background:#ffe7d9;border-color:#d9ae92}
+.action-grid .action-green{
+  background:#edf6ed;
+  border-color:#c5ddc5;
+  color:#29402c;
+}
+.action-grid .action-green:hover{background:#e2f0e2;border-color:#a9cdaa}
+.action-grid .action-cyan{
+  background:#eaf5f7;
+  border-color:#bfd9de;
+  color:#294047;
+}
+.action-grid .action-cyan:hover{background:#deeff2;border-color:#9fc8d0}
+.action-grid .action-purple{
+  background:#f3edf6;
+  border-color:#d6c5df;
+  color:#403447;
+}
+.action-grid .action-purple:hover{background:#ece2f1;border-color:#c3a9d0}
+.action-grid .action-plain{
+  background:#f4f4f4;
+  border-color:#dedede;
+  color:#333;
+}
+.action-grid .action-chat{
+  background:#f7f7f7;
+  border-color:#dedede;
+  color:#333;
+}
+.action-grid .action-call{
+  background:#202020;
+  border-color:#202020;
+  color:#fff;
+}
+.action-grid .scope-review-button{
+  background:transparent;
+  border-color:transparent;
+  color:#333;
+}
+.action-grid .scope-review-button:hover{
+  background:#f2f2f2;
+  border-color:transparent;
+}
+
+/* Compact encounter + vital summary inspired by the supplied reference */
+.encounter-summary{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+  padding:7px 10px 8px;
+  border:1px solid #e5dfaa;
+  border-bottom:2px solid #8fa8d8;
+  border-radius:2px;
+  background:#fffde5;
+  color:#262626;
+  font-size:12px;
+  line-height:1.35;
+  box-shadow:none;
+}
+.encounter-summary .summary-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:2px;
+}
+.encounter-summary .summary-heading h1{
+  color:#252525;
+  font-size:15px;
+  font-weight:750;
+  line-height:1.3;
+}
+.encounter-summary .summary-heading>span{
+  flex:0 0 auto;
+  color:#315da5;
+  font-size:12px;
+  font-weight:700;
+}
+.encounter-summary .summary-line{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  column-gap:12px;
+  row-gap:2px;
+  min-width:0;
+}
+.encounter-summary .summary-line>span{
+  min-width:0;
+  color:#333;
+  white-space:normal;
+}
+.encounter-summary .summary-line b{
+  color:#2459a6;
+  font-weight:650;
+}
+.encounter-summary .summary-line.summary-vitals{
+  column-gap:9px;
+}
+.encounter-summary .summary-vitals span{
+  white-space:nowrap;
+}
+.encounter-summary .summary-vitals span b{
+  margin-right:2px;
+}
+@media(max-width:900px){
+  .encounter-summary{padding:7px 8px}
+  .encounter-summary .summary-vitals span{white-space:normal}
+}
+
+/* Encounter summary — unified SoftCon monochrome style */
+.encounter-summary{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+  padding:11px 13px;
+  border:1px solid #dedede;
+  border-radius:8px;
+  border-bottom:1px solid #dedede;
+  background:#fff;
+  color:#222;
+  font-size:13px;
+  line-height:1.45;
+  box-shadow:none;
+}
+.encounter-summary .summary-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 3px;
+  padding:0 0 8px;
+  border-bottom:1px solid #e8e8e8;
+}
+.encounter-summary .summary-heading h1{
+  color:#171717;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+}
+.encounter-summary .summary-heading>span{
+  flex:0 0 auto;
+  padding:3px 8px;
+  border:1px solid #dedede;
+  border-radius:5px;
+  background:#f5f5f5;
+  color:#333;
+  font-size:12px;
+  font-weight:650;
+}
+.encounter-summary .summary-line{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 16px;
+  min-width:0;
+}
+.encounter-summary .summary-line>span{
+  min-width:0;
+  color:#222;
+  white-space:normal;
+}
+.encounter-summary .summary-line b{
+  color:#666;
+  font-weight:650;
+}
+.encounter-summary .summary-line.summary-vitals{
+  gap:5px 14px;
+  margin:1px 0;
+  padding:7px 9px;
+  border:1px solid #e6e6e6;
+  border-radius:5px;
+  background:#f7f7f7;
+}
+.encounter-summary .summary-vitals span{
+  white-space:nowrap;
+}
+.encounter-summary .summary-vitals span b{
+  margin-right:3px;
+  color:#555;
+}
+@media(max-width:900px){
+  .encounter-summary{padding:9px 10px}
+  .encounter-summary .summary-vitals span{white-space:normal}
+}

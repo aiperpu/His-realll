@@ -9,7 +9,7 @@
     <Sidebar />
     <main class="doctor-main">
         <Topbar Title="Doctor Station" />
-        <div class="doctor-layout">
+        <div class="doctor-layout @(ShowActionRail ? "" : "action-rail-hidden")">
             <aside class="patient-rail">
                 <section class="card queue-card @(ShowQueueTable ? "" : "queue-collapsed")">
                     <div class="card-heading">
@@ -53,30 +53,31 @@
             </aside>
 
             <section class="clinical-workspace">
-                <section class="encounter-banner">
-                    <div class="encounter-title-row"><h1>บันทึกการตรวจผู้ป่วยนอก</h1><span class="encounter-code">CN 602-C67</span></div>
-                    <div class="encounter-meta">
-                        <span>อาการสำคัญ&nbsp; ความผิดปกติทางเดินหายใจ</span>
-                        <span>โรคประจำตัว: ไม่มี</span><span>แพ้อาหาร: ไม่มี</span>
+                <section class="encounter-summary" aria-label="สรุปข้อมูลการตรวจและสัญญาณชีพ">
+                    <div class="summary-heading">
+                        <h1>บันทึกการตรวจผู้ป่วยนอก</h1>
+                        <span>CN 602-C67</span>
                     </div>
-                    <div class="encounter-submeta"><span>RegNote: —</span><span>อุปกรณ์ที่ติดตัวมา: ไม่มี</span></div>
-                </section>
-
-                <section class="card vitals-card">
-                    <div class="card-heading"><h2><Icon Name="activity" Size="17" /> สัญญาณชีพ</h2><button class="outline-button"><Icon Name="plus" Size="14" /> บันทึกสัญญาณชีพ</button></div>
-                    <div class="vitals-grid">
-                        <div><small>BP</small><strong>96/56 <em>mmHg</em></strong></div>
-                        <div><small>Temp</small><strong>36.9 <em>°C</em></strong></div>
-                        <div><small>PR</small><strong>93 <em>bpm</em></strong></div>
-                        <div><small>RR</small><strong>22 <em>/min</em></strong></div>
-                        <div><small>SpO₂</small><strong>— <em>%</em></strong></div>
-                        <div><small>Pain score</small><strong>—</strong></div>
-                        <div><small>น้ำหนัก (กก.)</small><strong>—</strong></div>
-                        <div><small>ส่วนสูง (ซม.)</small><strong>—</strong></div>
-                        <div><small>BMI</small><strong>—</strong></div>
-                        <div><small>BSA</small><strong>—</strong></div>
-                        <div><small>Emergency Level</small><strong>—</strong></div>
-                        <div><small>Conscious</small><strong>—</strong></div>
+                    <div class="summary-line">
+                        <span><b>CCNote:</b> ความผิดปกติทางเดินหายใจ</span>
+                        <span><b>RegNote:</b> —</span>
+                    </div>
+                    <div class="summary-line">
+                        <span><b>Underlying Disease:</b> ไม่มี</span>
+                        <span><b>แพ้ยา:</b> ไม่มี</span>
+                    </div>
+                    <div class="summary-line summary-vitals">
+                        <span><b>น้ำหนัก(กก.):</b> —</span>
+                        <span><b>ส่วนสูง(ซม.):</b> —</span>
+                        <span><b>BMI:</b> —</span>
+                        <span><b>BSA:</b> —</span>
+                        <span><b>V/S:</b> BP 96/56, TEMP 36.9, PR 93, RR 22, O2Sat —</span>
+                        <span><b>EmergencyLevel:</b> —</span>
+                        <span><b>Conscious:</b> —</span>
+                        <span><b>Pain Score:</b> —</span>
+                    </div>
+                    <div class="summary-line">
+                        <span><b>อุปกรณ์ที่ติดตัวมา:</b> ไม่มี</span>
                     </div>
                 </section>
 
@@ -153,16 +154,46 @@
             </section>
 
             <aside class="action-rail">
-                <section class="card action-card"><h2>ข้อมูลประกอบการตรวจ</h2><p>เวชระเบียนและผลตรวจ</p>
+                <button class="action-rail-toggle" title="@(ShowActionRail ? "ซ่อนแถบเครื่องมือ" : "แสดงแถบเครื่องมือ")" aria-label="@(ShowActionRail ? "ซ่อนแถบเครื่องมือ" : "แสดงแถบเครื่องมือ")" @onclick="ToggleActionRail">
+                    <Icon Name="@(ShowActionRail ? "chevron-left" : "chevron-right")" Size="18" />
+                </button>
+                @if (ShowActionRail)
+                {
+                <section class="action-card" aria-label="เครื่องมือประกอบการตรวจและคำสั่ง">
                     <div class="action-grid">
-                        <button class="span-two">HX PE</button><button>EMR OPD</button><button>EMR IPD</button><button>Lab Rev.</button><button>ชั้นแฟ้ม Rev.</button><button class="span-two">XRay Review</button><button>EKG</button><button>Echo</button><button class="span-two">Cost Review</button><button>App. Rev.</button><button>App. Rev.HN</button><button class="span-two">SCOPE Review⌄</button><button class="span-two">Med Reconcile</button>
+                        <button class="action-call">CALL</button>
+                        <button class="action-chat" aria-label="ข้อความ"><Icon Name="message-circle" Size="16" /></button>
+                        <button class="action-yellow action-wide">HX PE</button>
+                        <button class="action-yellow action-wide">EMR OPD</button>
+                        <button class="action-yellow action-wide">EMR IPD</button>
+                        <button class="action-yellow">Lab Rev.</button>
+                        <button class="action-yellow">ชั้นแฟ้ม Rev.</button>
+                        <button class="action-yellow action-wide">XRay Review</button>
+                        <button class="action-yellow">EKG</button>
+                        <button class="action-yellow">Echo</button>
+                        <button class="action-yellow action-wide">Cost Review</button>
+                        <button class="action-yellow">App. Rev.</button>
+                        <button class="action-yellow">App. Rev.HN</button>
+                        <button class="action-plain action-wide scope-review-button">SCOPE Review <Icon Name="chevron-down" Size="13" /></button>
+                        <button class="action-yellow action-wide">Med Reconcile</button>
+                        <button class="action-orange">Lab Req.</button>
+                        <button class="action-orange">Edit Lab</button>
+                        <button class="action-orange">XRay ToDay</button>
+                        <button class="action-orange">Edit XRay</button>
+                        <button class="action-orange action-wide">OR Request</button>
+                        <button class="action-orange action-wide">OR Minor Req.</button>
+                        <button class="action-orange action-wide">Rehab Req.</button>
+                        <button class="action-orange action-wide">Procedure</button>
+                        <button class="action-green action-wide">Appointment</button>
+                        <button class="action-green action-wide">Med. Cert.</button>
+                        <button class="action-cyan action-wide">Consult</button>
+                        <button class="action-cyan action-wide">Consult X-Ray</button>
+                        <button class="action-purple">Refer Out</button>
+                        <button class="action-purple">Refer Back</button>
+                        <button class="action-orange action-wide">Admit</button>
                     </div>
                 </section>
-                <section class="card action-card"><h2>คำสั่งและส่งต่อ</h2><p>ส่งตรวจและมอบหมาย</p>
-                    <div class="action-grid">
-                        <button>Lab Req.</button><button>Edit Lab</button><button>XRay ToDay</button><button>Edit XRay</button><button>OR Request</button><button>OR Minor Req.</button><button>Rehab Req.</button><button>Procedure</button><button>Appointment</button><button>Med. Cert.</button><button>Consult</button><button>Consult X-Ray</button><button>Refer Out</button><button>Refer Back</button><button class="span-two">Admit</button>
-                    </div>
-                </section>
+                }
             </aside>
         </div>
     </main>
@@ -172,7 +203,9 @@
     private string PatientSearch { get; set; } = "";
     private bool ShowAllPatients { get; set; }
     private bool ShowQueueTable { get; set; } = true;
+    private bool ShowActionRail { get; set; } = true;
     private void ToggleQueueTable() => ShowQueueTable = !ShowQueueTable;
+    private void ToggleActionRail() => ShowActionRail = !ShowActionRail;
     private PatientProfileModel PatientProfileData { get; set; } = new() { PatientName = "สมชาย ใจดี", Gender = "ชาย", HN = "670000050", RegistrationStatus = "ลงทะเบียนแล้ว", IDCard = "1-2345-67890-12-3", BloodGroup = "O", Nationality = "ไทย", Phone = "08X-XXX-4521", CN = "602-C67", PrimaryRight = "ประกันสังคม", PrimaryPayer = "รพ.", SecondaryRight = "ชำระเงินเอง", SecondaryPayer = "ผู้ป่วย", PhotoUrl = "/images/patient-sample.jpg" };
     private string PresentIllness { get; set; } = "เวียนศีรษะ น้ำมูก\nไอ เสมหะ เพลีย\nATK neg";
     private string PhysicalExam { get; set; } = "";
