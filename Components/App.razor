@@ -7,6 +7,13 @@
     <ResourcePreloader />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["project2.styles.css"]" />
+    <script>
+        try {
+            if (localStorage.getItem("softcon.sidebar.collapsed") === "true") {
+                document.documentElement.classList.add("sidebar-collapsed");
+            }
+        } catch { }
+    </script>
     <ImportMap />
     <link rel="icon" type="image/png" href="favicon.png" />
     <HeadOutlet />

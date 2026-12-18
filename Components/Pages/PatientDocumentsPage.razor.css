@@ -1,96 +1,28 @@
-﻿/* Page shell: navigation, top tabs and an intentionally empty workspace. */
-.patient-documents-page {
-    font-family: inherit;
-    display: flex;
-    width: 100%;
-    min-width: 0;
-    min-height: 100vh;
-    color: #172033;
-    background: #f2f4f7;
-    font-size: 13px;
-    line-height: 1.45;
-}
-
-.patient-documents-main {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 100vh;
-}
-
-.doctor-tabs {
-    display: flex;
-    align-items: stretch;
-    gap: 0;
-    min-height: 42px;
-    padding: 0 14px;
-    background: #f3f3f3;
-    border-bottom: 1px solid #cfcfcf;
-    overflow-x: auto;
-}
-
-.doctor-tabs button {
-    flex: 0 0 auto;
-    min-width: 112px;
-    padding: 0 15px;
-    border: 0;
-    border-right: 1px solid transparent;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: #222;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.doctor-tabs button:hover {
-    background: #e9e9e9;
-}
-
-.doctor-tabs button.active {
-    margin-bottom: -1px;
-    border: 1px solid #c9c9c9;
-    border-bottom: 2px solid #fff;
-    border-radius: 5px 5px 0 0;
-    background: #fff;
-    color: #111;
-}
-
-.documents-layout {
-    display: grid;
-    grid-template-columns: 230px minmax(0, 1fr);
-    align-items: start;
-    gap: 12px;
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: calc(100vh - 94px);
-    padding: 12px 14px 24px;
-}
-
-.documents-layout > :first-child {
-    min-width: 0;
-}
-
-.documents-workspace {
-    min-width: 0;
-    min-height: 755px;
-}
-
-@media (max-width: 900px) {
-    .documents-layout {
-        grid-template-columns: minmax(230px, 230px) minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 680px) {
-    .documents-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .documents-workspace {
-        min-height: 320px;
-    }
-}
+/* Patient documents page: patient rail + document categories + document viewer. */
+.patient-documents-page{display:flex;width:100%;min-width:0;min-height:100vh;color:#111;background:#f2f4f7;font-size:13px;line-height:1.45}
+.patient-documents-main{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:100vh}
+.doctor-tabs{display:flex;align-items:stretch;gap:0;min-height:42px;padding:0 14px;background:#f3f3f3;border-bottom:1px solid #cfcfcf;overflow-x:auto}
+.doctor-tabs a{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:112px;padding:0 15px;border:0;border-bottom:2px solid transparent;background:transparent;color:#222;font-family:inherit;font-size:12px;font-weight:600;text-align:center;text-decoration:none;white-space:nowrap}
+.doctor-tabs a:hover{background:#e9e9e9}
+.doctor-tabs a.active{margin-bottom:-1px;border:1px solid #c9c9c9;border-bottom:2px solid #fff;border-radius:5px 5px 0 0;background:#fff;color:#111}
+.documents-layout{display:grid;grid-template-columns:230px 243px minmax(0,1fr);gap:10px;align-items:stretch;flex:1 1 auto;min-width:0;min-height:calc(100vh - 94px);padding:12px 14px 14px}
+.documents-layout>.patient-rail{width:100%;min-width:0}
+.documents-sidebar{display:flex;flex-direction:column;min-width:0;min-height:755px;background:#fff;border:1px solid #d2d2d2}
+.documents-date-heading,.documents-today-heading{display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 8px;background:#111;color:#fff;font-weight:700;text-align:center}
+.documents-date{display:flex;align-items:center;min-height:34px;padding:0 10px;border-bottom:1px solid #d7d7d7;color:#222}
+.documents-category-heading{display:flex;align-items:center;justify-content:center;min-height:34px;background:#ededed;border-bottom:1px solid #d7d7d7;font-weight:700}
+.documents-category-list{display:flex;flex-direction:column}
+.documents-category-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:27px;padding:3px 6px;border:0;border-bottom:1px solid #dedede;background:#fff;color:#111;font:inherit;text-align:left;cursor:pointer}
+.documents-category-row strong,.documents-today-row strong{font-weight:700}
+.documents-category-row:hover{background:#f0f0f0}
+.documents-category-row.selected{background:#e6e6e6}
+.documents-today-heading{margin-top:auto;min-height:39px}
+.documents-today-row{display:flex;align-items:center;justify-content:space-between;min-height:29px;padding:0 6px;background:#fff;color:#111}
+.documents-workspace{position:relative;display:flex;flex-direction:column;min-width:0;min-height:755px;background:#fff;border:1px solid #d2d2d2}
+.documents-workspace-header{display:flex;align-items:center;min-height:42px;padding:0 16px;border-bottom:1px solid #d7d7d7;color:#111;font-weight:600}
+.documents-empty-state{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:500px;color:#555;text-align:center}
+.documents-empty-state strong{color:#555;font-size:14px;font-weight:600}
+.documents-empty-state>span:last-child{color:#888;font-size:12px}
+.documents-empty-icon{width:34px;height:34px;margin-bottom:2px;border:3px solid #929292;border-radius:50%}
+@media(max-width:1100px){.documents-layout{grid-template-columns:230px 243px minmax(360px,1fr);overflow-x:auto}}
+@media(max-width:760px){.documents-layout{grid-template-columns:230px 243px minmax(360px,1fr)}}

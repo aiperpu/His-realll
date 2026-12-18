@@ -1,6 +1,5 @@
-﻿@page "/patient-documents"
+@page "/patient-documents"
 @using project2.Components.Shared
-@inject NavigationManager Navigation
 
 <PageTitle>เอกสารของผู้ป่วย | SoftCon HIS</PageTitle>
 
@@ -8,19 +7,44 @@
     <Sidebar />
     <main class="patient-documents-main">
         <Topbar Title="Doctor Station" />
-
         <nav class="doctor-tabs" aria-label="เมนูงานผู้ป่วย">
-            <button type="button" @onclick='() => Navigation.NavigateTo("/doctor-station")'>Doctor Station</button>
-            <button type="button" class="active" aria-current="page">เอกสารของผู้ป่วย</button>
-            <button type="button">เคมีบำบัด</button>
-            <button type="button">แบบประเมิน</button>
-            <button type="button">ติดตามคนไข้</button>
+            <a href="/doctor-station">Doctor Station</a>
+            <a class="active" aria-current="page" href="/patient-documents">เอกสารของผู้ป่วย</a>
+            <a href="/chemo">เคมีบำบัด</a>
+            <a href="/assessment">แบบประเมิน</a>
+            <a href="/follow-up">ติดตามคนไข้</a>
         </nav>
 
         <section class="documents-layout" aria-label="พื้นที่เอกสารผู้ป่วย">
-            <PatientRail Patients="Patients"
-                         Profile="SelectedPatientProfile" />
-            <section class="documents-workspace" aria-label="พื้นที่ทำงานเอกสาร"></section>
+            <PatientRail Patients="Patients" Profile="SelectedPatientProfile" />
+
+            <aside class="documents-sidebar" aria-label="ประเภทเอกสาร">
+                <div class="documents-date-heading">วันที่ลงทะเบียนตรวจ</div>
+                <div class="documents-date">@ThaiDateTime</div>
+                <div class="documents-category-heading">ประเภทเอกสาร</div>
+                <div class="documents-category-list">
+                    @foreach (var category in DocumentCategories)
+                    {
+                        <button type="button"
+                                class="documents-category-row @(SelectedCategory == category.Name ? "selected" : "")"
+                                @onclick="() => SelectCategory(category.Name)">
+                            <span>@category.Name</span>
+                            <strong>@category.Count</strong>
+                        </button>
+                    }
+                </div>
+                <div class="documents-today-heading">ข้อมูลทั้งหมดวันนี้</div>
+                <div class="documents-today-row"><span>OPD</span><strong>0</strong></div>
+            </aside>
+
+            <section class="documents-workspace" aria-label="รายการเอกสารของผู้ป่วย">
+                <header class="documents-workspace-header">@SelectedCategory</header>
+                <div class="documents-empty-state">
+                    <span class="documents-empty-icon" aria-hidden="true"></span>
+                    <strong>ยังไม่มีเอกสาร</strong>
+                    <span>ไม่มีเอกสารในหมวด @SelectedCategory</span>
+                </div>
+            </section>
         </section>
     </main>
 </div>
@@ -34,6 +58,9 @@
     };
 
     private PatientProfileModel SelectedPatientProfile { get; set; } = CreateProfile("P001");
+    private string SelectedCategory { get; set; } = "ผู้ป่วย";
+    private string ThaiDateTime => $"{DateTime.Now:dd/MM}/{DateTime.Now.Year + 543} {DateTime.Now:HH:mm}";
+    private void SelectCategory(string category) => SelectedCategory = category;
 
     private static PatientProfileModel CreateProfile(string patientId) => patientId switch
     {
@@ -63,4 +90,17 @@
             PhotoUrl = "/images/patient-sample.jpg"
         }
     };
+
+    private List<DocumentCategory> DocumentCategories { get; } = new()
+    {
+        new("ผู้ป่วย", 0), new("เอกสารสิทธิ", 0), new("ใบยินยอมผู้ป่วย", 0),
+        new("ใบยินยอม Visit", 0), new("OPD", 0), new("หัตถการ OPD", 0),
+        new("IPD", 0), new("หัตถการ IPD", 0), new("ผลแลบนอก", 0),
+        new("ผลการแลบนอก", 0), new("เอกสารยา", 0), new("เอกสาร Lab นอก รพ.", 0),
+        new("เอกสาร Patho นอก รพ.", 0), new("เอกสาร X-Ray นอก รพ.", 0),
+        new("ผ่าตัด", 0), new("รังสี", 0), new("Refer Out", 0),
+        new("เอกสาร X-Ray", 0), new("Rehab", 0), new("ผลครั้งรักษาจาก RIS", 0)
+    };
+
+    private sealed record DocumentCategory(string Name, int Count);
 }

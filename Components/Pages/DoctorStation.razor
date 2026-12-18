@@ -1,7 +1,5 @@
 @page "/doctor-station"
-@using Microsoft.AspNetCore.Components
 @using project2.Components.Shared
-@inject NavigationManager Navigation
 
 <PageTitle>ตรวจผู้ป่วยนอก | Doctor Station</PageTitle>
 
@@ -10,14 +8,12 @@
     <main class="doctor-main">
         <Topbar Title="Doctor Station" />
         <nav class="doctor-tabs" aria-label="เมนูงานผู้ป่วย">
-            <button class="@(ActiveTab == "doctor" ? "active" : "")" @onclick='() => ActiveTab = "doctor"'>Doctor Station</button>
-            <button type="button" @onclick='() => Navigation.NavigateTo("/patient-documents")'>เอกสารของผู้ป่วย</button>
-            <button class="@(ActiveTab == "chemo" ? "active" : "")" @onclick='() => ActiveTab = "chemo"'>เคมีบำบัด</button>
-            <button class="@(ActiveTab == "assessment" ? "active" : "")" @onclick='() => ActiveTab = "assessment"'>แบบประเมิน</button>
-            <button class="@(ActiveTab == "followup" ? "active" : "")" @onclick='() => ActiveTab = "followup"'>ติดตามคนไข้</button>
+            <a class="active" aria-current="page" href="/doctor-station">Doctor Station</a>
+            <a href="/patient-documents">เอกสารของผู้ป่วย</a>
+            <a href="/chemo">เคมีบำบัด</a>
+            <a href="/assessment">แบบประเมิน</a>
+            <a href="/follow-up">ติดตามคนไข้</a>
         </nav>
-        @if (ActiveTab == "doctor")
-        {
         <div class="doctor-layout @(ShowActionRail ? "" : "action-rail-hidden")">
             <PatientRail Patients="DoctorQueuePatients"
                          Profile="PatientProfileData" />
@@ -171,11 +167,6 @@
                 }
             </aside>
         </div>
-        }
-        else
-        {
-            <section class="other-tab-placeholder"><div class="other-tab-panel"><div class="document-patient-heading">@(ActiveTab == "chemo" ? "เคมีบำบัด" : ActiveTab == "assessment" ? "แบบประเมิน" : "ติดตามคนไข้")</div></div></section>
-        }
     </main>
 </div>
 
@@ -193,7 +184,6 @@
     private string PhysicalExam { get; set; } = "";
     private string Diagnosis { get; set; } = "";
     private string DoctorOrder { get; set; } = "";
-    private string ActiveTab { get; set; } = "doctor";
 
 }
 

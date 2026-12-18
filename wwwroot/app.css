@@ -38,3 +38,19 @@ button {
 /* Global monochrome foundation */
 :root{color:#111;background:#fff}
 body{color:#111;background:#fff}
+
+/* Keep the saved collapsed sidebar state applied before Blazor renders a new page. */
+html.sidebar-collapsed .sidebar {
+    flex-basis: 64px !important;
+    width: 64px !important;
+}
+html.sidebar-collapsed .sidebar .brand { display: none !important; }
+html.sidebar-collapsed .sidebar .brand-row { justify-content: center !important; padding: 0 !important; }
+html.sidebar-collapsed .sidebar .toggle { width: 42px !important; }
+html.sidebar-collapsed .sidebar .menu-item { justify-content: center !important; padding: 0 !important; }
+html.sidebar-collapsed .sidebar .menu-label,
+html.sidebar-collapsed .sidebar .expand { display: none !important; }
+html.sidebar-collapsed .sidebar .flyout { left: 74px !important; }
+html.sidebar-collapsed .sidebar .utility { grid-template-columns: 1fr !important; grid-template-rows: repeat(4, 34px) !important; }
+html.sidebar-collapsed .sidebar .utility button { display: flex !important; justify-content: center !important; padding: 0 !important; }
+html.sidebar-collapsed .sidebar .utility button span { display: none !important; }

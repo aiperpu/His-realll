@@ -13,7 +13,7 @@
     height: 100vh;
     background: #fff;
     border-right: 1px solid #e5e7eb;
-    transition: width .18s ease, flex-basis .18s ease;
+    transition: none;
 }
 
 .sidebar.collapsed {
@@ -319,3 +319,14 @@
 .flyout{background:#fff!important;border-color:#ccc!important;box-shadow:0 10px 28px #00000018!important}
 .flyout-title{color:#444!important;border-color:#ddd!important}
 .flyout-divider{background:#ddd!important}
+
+/* Level 1: selected item has no filled background. */
+.menu > .menu-item.active {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Prevent the expanded default state flashing before the saved preference loads. */
+.sidebar.sidebar-state-loading {
+    visibility: hidden;
+}
