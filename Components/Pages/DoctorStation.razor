@@ -8,7 +8,44 @@
 <div class="doctor-page">
     <Sidebar />
     <main class="doctor-main">
-        <Topbar Title="Doctor Station" />
+        <Topbar Title="@(ActiveTab == "documents" ? "เอกสารของผู้ป่วย" : "Doctor Station")" />
+        <nav class="doctor-tabs" aria-label="เมนูงานผู้ป่วย">
+            <button class="@(ActiveTab == "doctor" ? "active" : "")" @onclick='() => ActiveTab = "doctor"'>Doctor Station</button>
+            <button class="@(ActiveTab == "documents" ? "active" : "")" @onclick='() => ActiveTab = "documents"'>เอกสารของผู้ป่วย</button>
+            <button class="@(ActiveTab == "chemo" ? "active" : "")" @onclick='() => ActiveTab = "chemo"'>เคมีบำบัด</button>
+            <button class="@(ActiveTab == "assessment" ? "active" : "")" @onclick='() => ActiveTab = "assessment"'>แบบประเมิน</button>
+            <button class="@(ActiveTab == "followup" ? "active" : "")" @onclick='() => ActiveTab = "followup"'>ติดตามคนไข้</button>
+        </nav>
+        @if (ActiveTab == "documents")
+        {
+            <section class="documents-workspace">
+                <aside class="document-types">
+                    <div class="document-date-heading">วันที่ลงทะเบียนตรวจ</div>
+                    <div class="document-date">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</div>
+                    <div class="document-count-heading">ประเภทเอกสาร</div>
+                    <div class="document-type-list">
+                        @foreach (var item in DocumentTypes)
+                        {
+                            <button class="document-type-row @(SelectedDocumentType == item.Name ? "selected" : "")" @onclick="() => SelectedDocumentType = item.Name">
+                                <span>@item.Name</span><b>@item.Count</b>
+                            </button>
+                        }
+                    </div>
+                    <div class="document-total-heading">ข้อมูลทั้งหมดวันนี้</div>
+                    <button class="document-type-row document-total-row" @onclick='() => SelectedDocumentType = "OPD"'><span>OPD</span><b>0</b></button>
+                </aside>
+                <section class="document-patient-panel">
+                    <div class="document-patient-heading">ผู้ป่วย</div>
+                    <div class="document-empty-state">
+                        <Icon Name="file-text" Size="34" />
+                        <strong>ยังไม่มีเอกสาร</strong>
+                        <span>ไม่มีเอกสารในหมวด @SelectedDocumentType</span>
+                    </div>
+                </section>
+            </section>
+        }
+        else if (ActiveTab == "doctor")
+        {
         <div class="doctor-layout @(ShowActionRail ? "" : "action-rail-hidden")">
             <aside class="patient-rail">
                 <section class="card queue-card @(ShowQueueTable ? "" : "queue-collapsed")">
@@ -211,6 +248,11 @@
                 }
             </aside>
         </div>
+        }
+        else
+        {
+            <section class="documents-workspace documents-placeholder"><div class="document-patient-panel"><div class="document-patient-heading">@(ActiveTab == "chemo" ? "เคมีบำบัด" : ActiveTab == "assessment" ? "แบบประเมิน" : "ติดตามคนไข้")</div></div></section>
+        }
     </main>
 </div>
 
@@ -226,6 +268,16 @@
     private string PhysicalExam { get; set; } = "";
     private string Diagnosis { get; set; } = "";
     private string DoctorOrder { get; set; } = "";
+    private string ActiveTab { get; set; } = "doctor";
+    private string SelectedDocumentType { get; set; } = "ผู้ป่วย";
+    private List<(string Name, int Count)> DocumentTypes { get; } = new()
+    {
+        ("ผู้ป่วย", 0), ("เอกสารสิทธิ", 0), ("ใบยินยอมผู้ป่วย", 0), ("ใบยินยอม Visit", 0),
+        ("OPD", 0), ("หัตถการ OPD", 0), ("IPD", 0), ("หัตถการ IPD", 0),
+        ("ผลแล็บนอก", 0), ("ผลรายการแล็บนอก", 0), ("เอกสารยา", 0), ("เอกสาร Lab นอก รพ.", 0),
+        ("เอกสาร Patho นอก รพ.", 0), ("เอกสาร X-Ray นอก รพ.", 0), ("ผ่าตัด", 0), ("รังสีฯ", 0),
+        ("Refer Out", 0), ("เอกสาร X-Ray", 0), ("Rehab", 0), ("ผลครั้งรักษาจาก RIS", 0)
+    };
 }
 
 

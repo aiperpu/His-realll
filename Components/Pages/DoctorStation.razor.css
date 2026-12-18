@@ -1367,3 +1367,126 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .prescription-visit{margin-bottom:5px;padding:6px 8px}
 .mini-toolbar{margin:5px 0;gap:4px}
 @media(max-width:1080px){.doctor-layout{column-gap:8px}}
+
+/* Hide queue table control: icon only, no background */
+.queue-card > .card-heading > .icon-button{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+.queue-card > .card-heading > .icon-button:hover,
+.queue-card > .card-heading > .icon-button:focus-visible{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+
+/* Reduce the width of the right-side clinical action button grid */
+.doctor-layout{
+  grid-template-columns:230px minmax(0,1fr) 180px;
+}
+.action-rail{min-width:0;width:180px}
+.action-card{padding:5px}
+.action-grid{gap:4px}
+.action-grid button{
+  min-width:0;
+  padding:4px 3px;
+  font-size:10px;
+  line-height:1.2;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+@media(min-width:1600px){
+  .doctor-layout{grid-template-columns:230px minmax(650px,1fr) 180px}
+}
+@media(max-width:1380px){
+  .doctor-layout{grid-template-columns:230px minmax(430px,1fr) 180px}
+}
+@media(max-width:1080px){
+  .doctor-layout{grid-template-columns:230px minmax(0,1fr)}
+  .action-rail{width:100%}
+  .action-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+
+/* Further narrow the right-side clinical action panel */
+.doctor-layout{grid-template-columns:230px minmax(0,1fr) 160px}
+.action-rail{width:160px;min-width:0}
+.action-card{padding:4px}
+.action-grid{gap:3px}
+.action-grid button{padding:4px 2px;font-size:9px;line-height:1.15}
+@media(min-width:1600px){.doctor-layout{grid-template-columns:230px minmax(650px,1fr) 160px}}
+@media(max-width:1380px){.doctor-layout{grid-template-columns:230px minmax(430px,1fr) 160px}}
+@media(max-width:1080px){.doctor-layout{grid-template-columns:230px minmax(0,1fr)}.action-rail{width:100%}}
+
+
+/* Restore action button text to the previous 10px size while keeping the narrower panel */
+.action-grid button{font-size:10px;line-height:1.2}
+
+
+/* Patient documents tab — compact two-pane layout based on the supplied reference */
+.doctor-tabs{
+  display:flex;align-items:stretch;gap:0;min-height:42px;padding:0 14px;
+  background:#f3f3f3;border-bottom:1px solid #cfcfcf;overflow-x:auto;
+}
+.doctor-tabs button{
+  flex:0 0 auto;min-width:112px;padding:0 15px;border:0;border-right:1px solid transparent;
+  border-bottom:2px solid transparent;background:transparent;color:#222;
+  font-size:12px;font-weight:600;white-space:nowrap;
+}
+.doctor-tabs button:hover{background:#e9e9e9}
+.doctor-tabs button.active{
+  margin-bottom:-1px;border:1px solid #c9c9c9;border-bottom:2px solid #fff;
+  border-radius:5px 5px 0 0;background:#fff;color:#111;
+}
+.documents-workspace{
+  display:grid;grid-template-columns:195px minmax(0,1fr);gap:0;
+  min-height:calc(100vh - 116px);margin:8px 6px 0;background:#fff;
+  border:1px solid #d5d5d5;
+}
+.document-types{
+  display:flex;flex-direction:column;min-width:0;min-height:calc(100vh - 118px);
+  border-right:1px solid #cfcfcf;background:#fff;
+}
+.document-date-heading,.document-total-heading{
+  display:flex;align-items:center;justify-content:center;min-height:31px;
+  padding:5px 6px;background:#111;color:#fff;font-size:11px;font-weight:700;text-align:center;
+}
+.document-date{min-height:26px;padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px}
+.document-count-heading{
+  display:flex;align-items:center;justify-content:center;min-height:28px;
+  padding:4px;background:#eee;border-bottom:1px solid #d5d5d5;font-size:11px;font-weight:700;
+}
+.document-type-list{flex:1;overflow-y:auto}
+.document-type-row{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;
+  min-height:22px;padding:2px 5px;border:0;border-bottom:1px solid #ddd;
+  background:#fff;color:#222;font-size:10px;line-height:1.25;text-align:left;
+}
+.document-type-row span{min-width:0;overflow-wrap:anywhere}
+.document-type-row b{flex:0 0 18px;color:#111;font-size:10px;font-weight:600;text-align:right}
+.document-type-row:hover{background:#f0f0f0}
+.document-type-row.selected{background:#e7e7e7;box-shadow:inset 3px 0 #111}
+.document-total-heading{margin-top:auto}
+.document-total-row{min-height:24px}
+.document-patient-panel{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff}
+.document-patient-heading{
+  min-height:35px;padding:8px 12px;border-bottom:1px solid #d5d5d5;
+  color:#222;font-size:11px;font-weight:700;
+}
+.document-empty-state{
+  display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;
+  gap:7px;min-height:400px;padding:24px;color:#888;text-align:center;
+}
+.document-empty-state strong{margin-top:2px;color:#555;font-size:12px;font-weight:700}
+.document-empty-state span{color:#888;font-size:11px}
+.documents-placeholder{min-height:calc(100vh - 116px)}
+@media(max-width:600px){
+  .documents-workspace{grid-template-columns:165px minmax(0,1fr);margin:6px 4px 0}
+  .document-type-row{font-size:9px}
+  .doctor-tabs{padding:0 5px}
+  .doctor-tabs button{padding:0 10px}
+}
