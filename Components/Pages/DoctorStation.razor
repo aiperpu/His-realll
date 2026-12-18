@@ -62,7 +62,7 @@
                     {
                         <div class="queue-list-heading">
                         <strong>รายการผู้ป่วย</strong>
-                        <span class="queue-sort-control">เรียงตามเวลาลงทะเบียน <button type="button" class="queue-sort-button" title="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" aria-label="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" @onclick="ToggleRegistrationSort"><Icon Name="@(RegistrationSortDescending ? "arrow-up" : "arrow-down")" Size="15" /></button></span>
+                        <span class="queue-sort-control">เรียงตามเวลาลงทะเบียน <button type="button" class="queue-sort-button" title="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" aria-label="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" @onclick="ToggleRegistrationSort"><span class="queue-sort-icon @(RegistrationSortDescending ? "is-reversed" : "")"><Icon Name="arrow-down-wide-narrow" Size="15" /></span></button></span>
                     </div>
                     <div class="queue-table">
                         <div class="queue-table-body">
@@ -94,15 +94,15 @@
                         <h1>บันทึกการตรวจผู้ป่วยนอก</h1>
                         <span>CN 602-C67</span>
                     </div>
-                    <div class="summary-line">
+                    <div class="summary-line summary-note-line">
                         <span><b>CCNote:</b> ความผิดปกติทางเดินหายใจ</span>
                         <span><b>RegNote:</b> —</span>
                     </div>
-                    <div class="summary-line">
+                    <div class="summary-line summary-alert-line">
                         <span><b>Underlying Disease:</b> ไม่มี</span>
                         <span><b>แพ้ยา:</b> ไม่มี</span>
                     </div>
-                    <div class="summary-line summary-vitals">
+                    <div class="summary-line summary-vitals" style="background:#fff !important; background-color:#fff !important; background-image:none !important; box-shadow:none !important;">
                         <span><b>น้ำหนัก(กก.):</b> —</span>
                         <span><b>ส่วนสูง(ซม.):</b> —</span>
                         <span><b>BMI:</b> —</span>
@@ -136,22 +136,22 @@
                     </div>
                     <div class="note-grid">
                         <div class="note-field">
-                            <label><b>PI</b> อาการปัจจุบัน</label>
+                            <label><b>PI</b></label>
                             <textarea @bind="PresentIllness" placeholder="กรอกประวัติการเจ็บป่วยปัจจุบัน..."></textarea>
                             <div class="field-tools"><button>Template</button><button>Help Text</button><button>HX of PI</button><button>wnl</button><button>ดูขยาย</button></div>
                         </div>
                         <div class="note-field">
-                            <label><b>PE</b> ตรวจร่างกาย</label>
+                            <label><b>PE</b></label>
                             <textarea @bind="PhysicalExam" placeholder="ระบุผลตรวจร่างกาย..."></textarea>
                             <div class="field-tools"><button>Template</button><button>Help Text</button><button>Pasi Score</button><button>HX of PE</button><button>wnl</button><button>ดูขยาย</button></div>
                         </div>
                         <div class="note-field">
-                            <label><b>DX</b> วินิจฉัย</label>
+                            <label><b>Diagnosis</b></label>
                             <textarea @bind="Diagnosis" placeholder="ระบุการวินิจฉัย..."></textarea>
                             <div class="field-tools"><button>DX Tool</button><button>SYMPTOM</button><button>Help Text</button><button>RE-DIAG</button></div>
                         </div>
                         <div class="note-field">
-                            <label><b>ORDER</b> คำสั่งแพทย์</label>
+                            <label><b>Doctor Order</b></label>
                             <textarea @bind="DoctorOrder" placeholder="ระบุคำสั่งแพทย์..."></textarea>
                             <div class="field-tools"><button>Temp.</button><button>Help T.</button><button>HX</button><button>ดู</button></div>
                         </div>
@@ -174,11 +174,6 @@
                         <div class="mini-toolbar"><button>เพิ่ม</button><button>ลบ</button><button>แก้ไข</button><button>Photo Capture</button><button>Photo Browser</button><button>Clinic Photo</button></div>
                         <div class="empty-state">ไม่มีรูปภาพ</div>
                     </section>
-                    <section class="card detail-card">
-                        <div class="card-heading"><h2>Recent Lab</h2></div>
-                        <div class="mini-toolbar"><button>External Lab</button><button>External Lab Review</button><button>Lab Result Image</button></div>
-                        <div class="empty-state">ไม่มีรายการ</div>
-                    </section>
                 </div>
 
                 <section class="card prescription-card">
@@ -200,7 +195,7 @@
 
             <aside class="action-rail">
                 <button class="action-rail-toggle" title="@(ShowActionRail ? "ซ่อนแถบเครื่องมือ" : "แสดงแถบเครื่องมือ")" aria-label="@(ShowActionRail ? "ซ่อนแถบเครื่องมือ" : "แสดงแถบเครื่องมือ")" @onclick="ToggleActionRail">
-                    <Icon Name="@(ShowActionRail ? "chevron-left" : "chevron-right")" Size="18" />
+                    <svg class="action-rail-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="2"></rect><path d="M9 4v16M12 8h5M12 12h5M12 16h5"></path></svg>
                 </button>
                 @if (ShowActionRail)
                 {
