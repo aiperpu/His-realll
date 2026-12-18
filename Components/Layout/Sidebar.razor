@@ -24,9 +24,10 @@
                             var subItem = subItems[i];
                             if ((item == "เวชระเบียน" && medicalSeparators.Contains(i)) || (item == "ผู้ป่วยนอก" && outpatientSeparators.Contains(i)))
                             { <div class="flyout-divider"></div> }
-                            @if (subItem == "ตรวจผู้ป่วยนอก (Doctor Station)")
+                            @if (subItem == "ตรวจผู้ป่วยนอก (Doctor Station)" || subItem == "เอกสารของผู้ป่วย")
                             {
-                                <a class="sub-item sub-link @(selected == subItem ? "active" : "")" href="/doctor-station" @onclick="() => selected = subItem">@subItem</a>
+                                var destination = subItem == "ตรวจผู้ป่วยนอก (Doctor Station)" ? "/doctor-station" : "/patient-documents";
+                                <button type="button" class="sub-item sub-link @(selected == subItem ? "active" : "")" @onclick="() => SelectSubItem(subItem)">@subItem</button>
                             }
                             else
                             {
@@ -70,6 +71,21 @@
         "คิวหน้าห้องตรวจ (ตามคลินิก)","คิวหน้าห้องตรวจ (ตามแพทย์)","คิวหน้าห้องตรวจ (ตามกลุ่มคลินิก)","คิว Order ยาเคมี ที่ยังไม่ได้รับ Order","คิวขอ consult (ตามคลินิก)","คิวขอ consult (ตามแพทย์)","คิวขอ consult (ตามกลุ่มคลินิก)","คิวสั่งทำหัตถการ (ตามกลุ่มคลินิก)","คิวขอ Lab Counsel","คิวสั่งตรวจ EKG","คิวสั่งตรวจ Echo","คิวคัดกรองสัญญาณชีพ / น้ำหนัก","คัดกรอง PPS รายวัน","คัดกรอง Nutrition screening รายวัน","คิวเรียกซักประวัติ (พยาบาล)","คิวรอพบแพทย์","ตรวจผู้ป่วยนอก (Doctor Station)","ตรวจผู้ป่วยนอก (Doctor Station) Simple","ตรวจผู้ป่วยนอก (Dentist Station)","ตรวจผู้ป่วยนอก (Ophthalmologist Station)","ตรวจผู้ป่วยนอก","ตรวจผู้ป่วยนอก (พยาบาลซักประวัติ)","จำหน่ายผู้ป่วยนอก","คิวจำหน่ายผู้ป่วยนอก","สรุปค่าใช้จ่ายผู้ป่วย","ทะเบียนฝากครรภ์","ข้อมูลการตั้งครรภ์","คิวลงผลตรวจสุขภาพ","แบบประเมิน","ประเมินผลการตรวจสุขภาพ","พิมพ์ผลตรวจสุขภาพ","บันทึกอัตรากำลังพยาบาลของผู้ป่วยนอก","ตรวจสอบข้อมูล MOPH Refer In","รับผู้ป่วยเข้ารักษาต่อ (Refer In)","ส่งผู้ป่วยไปรักษาต่อ (Refer Out)","ส่งผู้ป่วยกลับไปรักษาต่อ (Refer Back)","TcbPlus Cancer Anywhere","การออกให้บริการ EMS","ประวัติการตรวจรักษาผู้ป่วย","สืบค้นข้อมูลการตรวจผู้ป่วยนอก","สืบค้นใบรับรองแพทย์","Audit เวชระเบียนผู้ป่วยนอก","เวชระเบียนผู้ป่วยนอก ที่ยังไม่ได้ Audit","Sticker Template","เอกสารสแกน","ลงทะเบียนฝากนอน","ส่งผลตรวจทางไปรษณีย์","คิวส่งผลตรวจทางไปรษณีย์","ขอดูแฟ้มเวชระเบียนอิเล็กทรอนิกส์ (ผู้ป่วยนอก)","เวชระเบียนอิเล็กทรอนิกส์ที่ได้รับอนุญาต (ผู้ป่วยนอก)","สืบค้นข้อมูลเพื่อรายงานระบาดวิทยา","รายงานการสอบสวนโรคระบาดวิทยา (ร.506)","NAP ID","TB Number","ข้อมูลผู้ป่วยจาก Health Link","พิมพ์เอกสารผู้ป่วยนอก"
     };
     private readonly HashSet<int> outpatientSeparators = new() { 16, 32, 37, 41, 43, 44, 48 };
+    protected override void OnInitialized()
+    {
+        var currentPath = new Uri(Navigation.Uri).AbsolutePath;
+        openGroup = null;
+
+        if (currentPath.Equals("/patient-documents", StringComparison.OrdinalIgnoreCase))
+        {
+            selected = "เอกสารของผู้ป่วย";
+        }
+        else if (currentPath.Equals("/doctor-station", StringComparison.OrdinalIgnoreCase))
+        {
+            selected = "ตรวจผู้ป่วยนอก (Doctor Station)";
+        }
+    }
+
     private void ToggleGroup(string item)
     {
         openGroup = openGroup == item ? null : item;
@@ -78,8 +94,11 @@
     private void SelectSubItem(string item)
     {
         selected = item;
+        openGroup = null;
         if (item == "ตรวจผู้ป่วยนอก (Doctor Station)")
             Navigation.NavigateTo("/doctor-station");
+        else if (item == "เอกสารของผู้ป่วย")
+            Navigation.NavigateTo("/patient-documents");
     }
 
     private string GetIcon(string item) => item switch

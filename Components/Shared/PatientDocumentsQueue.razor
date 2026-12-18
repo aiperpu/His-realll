@@ -1,0 +1,70 @@
+@using project2.Components.Shared
+
+<section class="card queue-card @(ShowQueueTable ? "" : "queue-collapsed")">
+    <div class="card-heading">
+        <h2>คิววันนี้</h2>
+        <button class="icon-button" title="ซ่อน/แสดงตารางคิว" aria-label="ซ่อนหรือแสดงตารางคิว" @onclick="ToggleQueueTable"><Icon Name="list" Size="20" /></button>
+    </div>
+    <input class="search-input" placeholder="ค้นหา HN, CN, เลขบัตร หรือชื่อ" aria-label="ค้นหาผู้ป่วย" @bind="PatientSearch" />
+    <div class="queue-counts">
+        <button class="queue-count-active">รอตรวจ <b>@Patients.Count(x => !FinishedQueueNos.Contains(x.QueueNo) && !RejectedQueueNos.Contains(x.QueueNo))</b></button>
+        <button class="queue-count-done">ตรวจแล้ว <b>@FinishedQueueNos.Count</b></button>
+    </div>
+    @if (ShowQueueTable)
+    {
+        <div class="queue-list-heading">
+            <strong>รายการผู้ป่วย</strong>
+            <span class="queue-sort-control">เรียงตามเวลาลงทะเบียน <button type="button" class="queue-sort-button" title="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" aria-label="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" @onclick="ToggleRegistrationSort"><span class="queue-sort-icon @(RegistrationSortDescending ? "is-reversed" : "")"><Icon Name="arrow-down-wide-narrow" Size="15" /></span></button></span>
+        </div>
+        <div class="queue-table">
+            <div class="queue-table-body">
+                @foreach (var patient in (RegistrationSortDescending ? Patients.OrderByDescending(x => x.RegistrationTime) : Patients.OrderBy(x => x.RegistrationTime)))
+                {
+                    <div class="queue-row-wrap @(QueueSelectedPatientId == patient.Id ? "selected" : "")">
+                        <button type="button" class="queue-row @(QueueSelectedPatientId == patient.Id ? "active" : "")" aria-label="@($"เลือกคิว {patient.QueueNo} {patient.Name}")" aria-pressed="@(QueueSelectedPatientId == patient.Id)" @onclick="() => SelectQueuePatient(patient.Id)">
+                            <span class="queue-number">@patient.QueueNo</span>
+                            <span class="queue-patient"><strong>@patient.Name</strong><small>@patient.HN · @patient.Gender</small></span>
+                            <span class="queue-time"><strong>@patient.VisitTime</strong><small>ลงทะเบียน @($"{patient.RegistrationTime.Hours:00}:{patient.RegistrationTime.Minutes:00}")</small></span>
+                        </button>
+                        <div class="queue-row-actions">
+                            @if (FinishedQueueNos.Contains(patient.QueueNo))
+                            {
+                                <span class="queue-status finished">Fin แล้ว</span>
+                            }
+                            else if (RejectedQueueNos.Contains(patient.QueueNo))
+                            {
+                                <span class="queue-status rejected">Rej แล้ว</span>
+                            }
+                            else
+                            {
+                                <button type="button" class="queue-action-fin" title="Fin - ตรวจเสร็จสิ้น" @onclick="() => FinishQueue(patient.QueueNo)">Fin</button>
+                                <button type="button" class="queue-action-rej" title="Rej - ปฏิเสธ/ยกเลิกคิว" @onclick="() => RejectQueue(patient.QueueNo)">Rej</button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    <div class="queue-footer">
+        <div class="queue-footer-box" title="Consult In"><i></i><span>Consult In</span><b>(0)</b></div>
+        <div class="queue-footer-box" title="Unauthorized Prescriptions"><i></i><span>Unauthorized<br />Prescriptions</span><b>(0)</b></div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<PatientQueueItem> Patients { get; set; } = Array.Empty<PatientQueueItem>();
+    private string QueueSelectedPatientId { get; set; } = "P001";
+
+    private string PatientSearch { get; set; } = "";
+    private bool ShowQueueTable { get; set; } = true;
+    private bool RegistrationSortDescending { get; set; }
+    private HashSet<string> FinishedQueueNos { get; } = new();
+    private HashSet<string> RejectedQueueNos { get; } = new();
+
+    private void SelectQueuePatient(string patientId) => QueueSelectedPatientId = patientId;
+    private void ToggleQueueTable() => ShowQueueTable = !ShowQueueTable;
+    private void ToggleRegistrationSort() => RegistrationSortDescending = !RegistrationSortDescending;
+    private void FinishQueue(string queueNo) { RejectedQueueNos.Remove(queueNo); FinishedQueueNos.Add(queueNo); }
+    private void RejectQueue(string queueNo) { FinishedQueueNos.Remove(queueNo); RejectedQueueNos.Add(queueNo); }
+}

@@ -1442,54 +1442,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   margin-bottom:-1px;border:1px solid #c9c9c9;border-bottom:2px solid #fff;
   border-radius:5px 5px 0 0;background:#fff;color:#111;
 }
-.documents-workspace{
-  display:grid;grid-template-columns:195px minmax(0,1fr);gap:0;
-  min-height:calc(100vh - 116px);margin:8px 6px 0;background:#fff;
-  border:1px solid #d5d5d5;
-}
-.document-types{
-  display:flex;flex-direction:column;min-width:0;min-height:calc(100vh - 118px);
-  border-right:1px solid #cfcfcf;background:#fff;
-}
-.document-date-heading,.document-total-heading{
-  display:flex;align-items:center;justify-content:center;min-height:31px;
-  padding:5px 6px;background:#111;color:#fff;font-size:11px;font-weight:700;text-align:center;
-}
-.document-date{min-height:26px;padding:5px 8px;border-bottom:1px solid #ddd;font-size:11px}
-.document-count-heading{
-  display:flex;align-items:center;justify-content:center;min-height:28px;
-  padding:4px;background:#eee;border-bottom:1px solid #d5d5d5;font-size:11px;font-weight:700;
-}
-.document-type-list{flex:1;overflow-y:auto}
-.document-type-row{
-  display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;
-  min-height:22px;padding:2px 5px;border:0;border-bottom:1px solid #ddd;
-  background:#fff;color:#222;font-size:10px;line-height:1.25;text-align:left;
-}
-.document-type-row span{min-width:0;overflow-wrap:anywhere}
-.document-type-row b{flex:0 0 18px;color:#111;font-size:10px;font-weight:600;text-align:right}
-.document-type-row:hover{background:#f0f0f0}
-.document-type-row.selected{background:#e7e7e7;box-shadow:inset 3px 0 #111}
-.document-total-heading{margin-top:auto}
-.document-total-row{min-height:24px}
-.document-patient-panel{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff}
-.document-patient-heading{
-  min-height:35px;padding:8px 12px;border-bottom:1px solid #d5d5d5;
-  color:#222;font-size:11px;font-weight:700;
-}
-.document-empty-state{
-  display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;
-  gap:7px;min-height:400px;padding:24px;color:#888;text-align:center;
-}
-.document-empty-state strong{margin-top:2px;color:#555;font-size:12px;font-weight:700}
-.document-empty-state span{color:#888;font-size:11px}
-.documents-placeholder{min-height:calc(100vh - 116px)}
-@media(max-width:600px){
-  .documents-workspace{grid-template-columns:165px minmax(0,1fr);margin:6px 4px 0}
-  .document-type-row{font-size:9px}
-  .doctor-tabs{padding:0 5px}
-  .doctor-tabs button{padding:0 10px}
-}
+
 
 
 /* Registration-time sort control in today's queue */
@@ -1676,3 +1629,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 /* Required-field marker for clinical notes */
 .required-star{color:#dc2626;font-size:16px;font-weight:900;line-height:1;margin-left:-3px}
+
+/* Placeholder layout for the remaining Doctor Station tabs */
+.other-tab-placeholder{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 116px);margin:8px 6px 0;background:#fff;border:1px solid #d5d5d5}
+.other-tab-panel{min-width:0;background:#fff}

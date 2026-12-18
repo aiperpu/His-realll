@@ -1,0 +1,11 @@
+@using project2.Components.Shared
+
+<aside class="patient-rail">
+    <PatientDocumentsQueue Patients="Patients" />
+    <PatientProfile Model="Profile" />
+</aside>
+
+@code {
+    [Parameter] public IReadOnlyList<PatientQueueItem> Patients { get; set; } = Array.Empty<PatientQueueItem>();
+    [Parameter, EditorRequired] public PatientProfileModel Profile { get; set; } = new();
+}

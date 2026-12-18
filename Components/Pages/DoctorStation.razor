@@ -8,101 +8,19 @@
 <div class="doctor-page">
     <Sidebar />
     <main class="doctor-main">
-        <Topbar Title="@(ActiveTab == "documents" ? "เอกสารของผู้ป่วย" : "Doctor Station")" />
+        <Topbar Title="Doctor Station" />
         <nav class="doctor-tabs" aria-label="เมนูงานผู้ป่วย">
             <button class="@(ActiveTab == "doctor" ? "active" : "")" @onclick='() => ActiveTab = "doctor"'>Doctor Station</button>
-            <button class="@(ActiveTab == "documents" ? "active" : "")" @onclick='() => ActiveTab = "documents"'>เอกสารของผู้ป่วย</button>
+            <button type="button" @onclick='() => Navigation.NavigateTo("/patient-documents")'>เอกสารของผู้ป่วย</button>
             <button class="@(ActiveTab == "chemo" ? "active" : "")" @onclick='() => ActiveTab = "chemo"'>เคมีบำบัด</button>
             <button class="@(ActiveTab == "assessment" ? "active" : "")" @onclick='() => ActiveTab = "assessment"'>แบบประเมิน</button>
             <button class="@(ActiveTab == "followup" ? "active" : "")" @onclick='() => ActiveTab = "followup"'>ติดตามคนไข้</button>
         </nav>
-        @if (ActiveTab == "documents")
-        {
-            <section class="documents-workspace">
-                <aside class="document-types">
-                    <div class="document-date-heading">วันที่ลงทะเบียนตรวจ</div>
-                    <div class="document-date">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</div>
-                    <div class="document-count-heading">ประเภทเอกสาร</div>
-                    <div class="document-type-list">
-                        @foreach (var item in DocumentTypes)
-                        {
-                            <button class="document-type-row @(SelectedDocumentType == item.Name ? "selected" : "")" @onclick="() => SelectedDocumentType = item.Name">
-                                <span>@item.Name</span><b>@item.Count</b>
-                            </button>
-                        }
-                    </div>
-                    <div class="document-total-heading">ข้อมูลทั้งหมดวันนี้</div>
-                    <button class="document-type-row document-total-row" @onclick='() => SelectedDocumentType = "OPD"'><span>OPD</span><b>0</b></button>
-                </aside>
-                <section class="document-patient-panel">
-                    <div class="document-patient-heading">ผู้ป่วย</div>
-                    <div class="document-empty-state">
-                        <Icon Name="file-text" Size="34" />
-                        <strong>ยังไม่มีเอกสาร</strong>
-                        <span>ไม่มีเอกสารในหมวด @SelectedDocumentType</span>
-                    </div>
-                </section>
-            </section>
-        }
-        else if (ActiveTab == "doctor")
+        @if (ActiveTab == "doctor")
         {
         <div class="doctor-layout @(ShowActionRail ? "" : "action-rail-hidden")">
-            <aside class="patient-rail">
-                <section class="card queue-card @(ShowQueueTable ? "" : "queue-collapsed")">
-                    <div class="card-heading">
-                        <h2>คิววันนี้</h2>
-                        <button class="icon-button" title="ซ่อน/แสดงตารางคิว" aria-label="ซ่อนหรือแสดงตารางคิว" @onclick="ToggleQueueTable"><Icon Name="list" Size="20" /></button>
-                    </div>
-                    <input class="search-input" placeholder="ค้นหา HN, CN, เลขบัตร หรือชื่อ" aria-label="ค้นหาผู้ป่วย" @bind="PatientSearch" />
-                    <div class="queue-counts">
-                        <button class="queue-count-active">รอตรวจ <b>@QueuePatients.Count(x => !FinishedQueueNos.Contains(x.QueueNo) && !RejectedQueueNos.Contains(x.QueueNo))</b></button>
-                        <button class="queue-count-done">ตรวจแล้ว <b>@FinishedQueueNos.Count</b></button>
-                    </div>
-                    @if (ShowQueueTable)
-                    {
-                        <div class="queue-list-heading">
-                        <strong>รายการผู้ป่วย</strong>
-                        <span class="queue-sort-control">เรียงตามเวลาลงทะเบียน <button type="button" class="queue-sort-button" title="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" aria-label="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" @onclick="ToggleRegistrationSort"><span class="queue-sort-icon @(RegistrationSortDescending ? "is-reversed" : "")"><Icon Name="arrow-down-wide-narrow" Size="15" /></span></button></span>
-                    </div>
-                    <div class="queue-table">
-                        <div class="queue-table-body">
-                            @foreach (var patient in (RegistrationSortDescending ? QueuePatients.OrderByDescending(x => x.RegistrationTime) : QueuePatients.OrderBy(x => x.RegistrationTime)))
-                            {
-                                <div class="queue-row-wrap @(SelectedQueueNo == patient.QueueNo ? "selected" : "")">
-                                    <button type="button" class="queue-row @(SelectedQueueNo == patient.QueueNo ? "active" : "")" @onclick="() => SelectedQueueNo = patient.QueueNo">
-                                        <span class="queue-number">@patient.QueueNo</span>
-                                        <span class="queue-patient"><strong>@patient.Name</strong><small>@patient.HN · @patient.Gender</small></span>
-                                        <span class="queue-time"><strong>@patient.VisitTime</strong><small>ลงทะเบียน @($"{patient.RegistrationTime.Hours:00}:{patient.RegistrationTime.Minutes:00}")</small></span>
-                                    </button>
-                                    <div class="queue-row-actions">
-                                        @if (FinishedQueueNos.Contains(patient.QueueNo))
-                                        {
-                                            <span class="queue-status finished">Fin แล้ว</span>
-                                        }
-                                        else if (RejectedQueueNos.Contains(patient.QueueNo))
-                                        {
-                                            <span class="queue-status rejected">Rej แล้ว</span>
-                                        }
-                                        else
-                                        {
-                                            <button type="button" class="queue-action-fin" title="Fin - ตรวจเสร็จสิ้น" @onclick="() => FinishQueue(patient.QueueNo)">Fin</button>
-                                            <button type="button" class="queue-action-rej" title="Rej - ปฏิเสธ/ยกเลิกคิว" @onclick="() => RejectQueue(patient.QueueNo)">Rej</button>
-                                        }
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    </div>
-                    }
-                    <div class="queue-footer">
-                        <span><i></i> Consult In (0)</span>
-                        <span><i></i> Unauthorized Prescriptions (0)</span>
-                    </div>
-                </section>
-
-                <PatientProfile Model="PatientProfileData" />
-
-            </aside>
+            <PatientRail Patients="DoctorQueuePatients"
+                         Profile="PatientProfileData" />
 
             <section class="clinical-workspace">
                 <div class="encounter-screening-row">
@@ -256,56 +174,27 @@
         }
         else
         {
-            <section class="documents-workspace documents-placeholder"><div class="document-patient-panel"><div class="document-patient-heading">@(ActiveTab == "chemo" ? "เคมีบำบัด" : ActiveTab == "assessment" ? "แบบประเมิน" : "ติดตามคนไข้")</div></div></section>
+            <section class="other-tab-placeholder"><div class="other-tab-panel"><div class="document-patient-heading">@(ActiveTab == "chemo" ? "เคมีบำบัด" : ActiveTab == "assessment" ? "แบบประเมิน" : "ติดตามคนไข้")</div></div></section>
         }
     </main>
 </div>
 
 @code {
-    private string PatientSearch { get; set; } = "";
-    private bool ShowAllPatients { get; set; }
-    private bool RegistrationSortDescending { get; set; }
-    private string SelectedQueueNo { get; set; } = "Q01";
-    private HashSet<string> FinishedQueueNos { get; } = new();
-    private HashSet<string> RejectedQueueNos { get; } = new();
-    private void FinishQueue(string queueNo)
+    private List<PatientQueueItem> DoctorQueuePatients { get; } = new()
     {
-        RejectedQueueNos.Remove(queueNo);
-        FinishedQueueNos.Add(queueNo);
-        SelectedQueueNo = queueNo;
-    }
-    private void RejectQueue(string queueNo)
-    {
-        FinishedQueueNos.Remove(queueNo);
-        RejectedQueueNos.Add(queueNo);
-        SelectedQueueNo = queueNo;
-    }
-    private List<(string QueueNo, string Name, string HN, string Gender, string VisitTime, TimeSpan RegistrationTime, bool Active)> QueuePatients { get; } = new()
-    {
-        ("Q01", "สมชาย ใจดี", "HN000125", "ชาย", "08:15", new TimeSpan(8, 10, 0), true),
-        ("Q02", "สุดา แสงทอง", "HN000126", "หญิง", "08:22", new TimeSpan(8, 18, 0), false),
-        ("Q03", "วิชัย มั่นคง", "HN000127", "ชาย", "08:35", new TimeSpan(8, 29, 0), false)
+        new("P001", "Q01", "สมชาย ใจดี", "HN000125", "602-C67", "ชาย", "08:15", new TimeSpan(8, 10, 0), "รอตรวจ"),
+        new("P002", "Q02", "สุดา แสงทอง", "HN000126", "602-C68", "หญิง", "08:22", new TimeSpan(8, 18, 0), "รอตรวจ"),
+        new("P003", "Q03", "วิชัย มั่นคง", "HN000127", "602-C69", "ชาย", "08:35", new TimeSpan(8, 29, 0), "รอตรวจ")
     };
-    private void ToggleRegistrationSort() => RegistrationSortDescending = !RegistrationSortDescending;
-    private bool ShowQueueTable { get; set; } = true;
     private bool ShowActionRail { get; set; } = true;
-    private void ToggleQueueTable() => ShowQueueTable = !ShowQueueTable;
     private void ToggleActionRail() => ShowActionRail = !ShowActionRail;
-    private PatientProfileModel PatientProfileData { get; set; } = new() { PatientName = "สมชาย ใจดี", Gender = "ชาย", HN = "670000050", RegistrationStatus = "ลงทะเบียนแล้ว", IDCard = "1-2345-67890-12-3", BloodGroup = "O", Nationality = "ไทย", Phone = "08X-XXX-4521", CN = "602-C67", PrimaryRight = "ประกันสังคม", PrimaryPayer = "รพ.", SecondaryRight = "ชำระเงินเอง", SecondaryPayer = "ผู้ป่วย", PhotoUrl = "/images/patient-sample.jpg" };
+    private PatientProfileModel PatientProfileData { get; set; } = new() { PatientName = "สมชาย ใจดี", Gender = "ชาย", HN = "HN000125", RegistrationStatus = "ลงทะเบียนแล้ว", IDCard = "1-2345-67890-12-3", BloodGroup = "O", Nationality = "ไทย", Phone = "08X-XXX-4521", CN = "602-C67", PrimaryRight = "ประกันสังคม", PrimaryPayer = "รพ.", SecondaryRight = "ชำระเงินเอง", SecondaryPayer = "ผู้ป่วย", PhotoUrl = "/images/patient-sample.jpg" };
     private string PresentIllness { get; set; } = "เวียนศีรษะ น้ำมูก\nไอ เสมหะ เพลีย\nATK neg";
     private string PhysicalExam { get; set; } = "";
     private string Diagnosis { get; set; } = "";
     private string DoctorOrder { get; set; } = "";
     private string ActiveTab { get; set; } = "doctor";
-    private string SelectedDocumentType { get; set; } = "ผู้ป่วย";
-    private List<(string Name, int Count)> DocumentTypes { get; } = new()
-    {
-        ("ผู้ป่วย", 0), ("เอกสารสิทธิ", 0), ("ใบยินยอมผู้ป่วย", 0), ("ใบยินยอม Visit", 0),
-        ("OPD", 0), ("หัตถการ OPD", 0), ("IPD", 0), ("หัตถการ IPD", 0),
-        ("ผลแล็บนอก", 0), ("ผลรายการแล็บนอก", 0), ("เอกสารยา", 0), ("เอกสาร Lab นอก รพ.", 0),
-        ("เอกสาร Patho นอก รพ.", 0), ("เอกสาร X-Ray นอก รพ.", 0), ("ผ่าตัด", 0), ("รังสีฯ", 0),
-        ("Refer Out", 0), ("เอกสาร X-Ray", 0), ("Rehab", 0), ("ผลครั้งรักษาจาก RIS", 0)
-    };
+
 }
 
 

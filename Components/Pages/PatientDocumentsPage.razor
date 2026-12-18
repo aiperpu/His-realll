@@ -1,0 +1,66 @@
+﻿@page "/patient-documents"
+@using project2.Components.Shared
+@inject NavigationManager Navigation
+
+<PageTitle>เอกสารของผู้ป่วย | SoftCon HIS</PageTitle>
+
+<div class="patient-documents-page">
+    <Sidebar />
+    <main class="patient-documents-main">
+        <Topbar Title="Doctor Station" />
+
+        <nav class="doctor-tabs" aria-label="เมนูงานผู้ป่วย">
+            <button type="button" @onclick='() => Navigation.NavigateTo("/doctor-station")'>Doctor Station</button>
+            <button type="button" class="active" aria-current="page">เอกสารของผู้ป่วย</button>
+            <button type="button">เคมีบำบัด</button>
+            <button type="button">แบบประเมิน</button>
+            <button type="button">ติดตามคนไข้</button>
+        </nav>
+
+        <section class="documents-layout" aria-label="พื้นที่เอกสารผู้ป่วย">
+            <PatientRail Patients="Patients"
+                         Profile="SelectedPatientProfile" />
+            <section class="documents-workspace" aria-label="พื้นที่ทำงานเอกสาร"></section>
+        </section>
+    </main>
+</div>
+
+@code {
+    private List<PatientQueueItem> Patients { get; } = new()
+    {
+        new("P001", "Q01", "สมชาย ใจดี", "HN000125", "602-C67", "ชาย", "08:15", new TimeSpan(8, 10, 0), "รอตรวจ"),
+        new("P002", "Q02", "สุดา แสงทอง", "HN000126", "602-C68", "หญิง", "08:22", new TimeSpan(8, 18, 0), "รอตรวจ"),
+        new("P003", "Q03", "วิชัย มั่นคง", "HN000127", "602-C69", "ชาย", "08:35", new TimeSpan(8, 29, 0), "รอตรวจ")
+    };
+
+    private PatientProfileModel SelectedPatientProfile { get; set; } = CreateProfile("P001");
+
+    private static PatientProfileModel CreateProfile(string patientId) => patientId switch
+    {
+        "P002" => new PatientProfileModel
+        {
+            PatientName = "สุดา แสงทอง", Gender = "หญิง", HN = "HN000126",
+            RegistrationStatus = "ลงทะเบียนแล้ว", IDCard = "-", BloodGroup = "-",
+            Nationality = "ไทย", Phone = "-", CN = "602-C68",
+            PrimaryRight = "ประกันสังคม", PrimaryPayer = "รพ.",
+            SecondaryRight = "-", SecondaryPayer = "-"
+        },
+        "P003" => new PatientProfileModel
+        {
+            PatientName = "วิชัย มั่นคง", Gender = "ชาย", HN = "HN000127",
+            RegistrationStatus = "ลงทะเบียนแล้ว", IDCard = "-", BloodGroup = "-",
+            Nationality = "ไทย", Phone = "-", CN = "602-C69",
+            PrimaryRight = "ประกันสังคม", PrimaryPayer = "รพ.",
+            SecondaryRight = "-", SecondaryPayer = "-"
+        },
+        _ => new PatientProfileModel
+        {
+            PatientName = "สมชาย ใจดี", Gender = "ชาย", HN = "HN000125",
+            RegistrationStatus = "ลงทะเบียนแล้ว", IDCard = "1-2345-67890-12-3",
+            BloodGroup = "O", Nationality = "ไทย", Phone = "08X-XXX-4521",
+            CN = "602-C67", PrimaryRight = "ประกันสังคม", PrimaryPayer = "รพ.",
+            SecondaryRight = "ชำระเงินเอง", SecondaryPayer = "ผู้ป่วย",
+            PhotoUrl = "/images/patient-sample.jpg"
+        }
+    };
+}
