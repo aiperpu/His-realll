@@ -55,8 +55,8 @@
                     </div>
                     <input class="search-input" placeholder="ค้นหา HN, CN, เลขบัตร หรือชื่อ" aria-label="ค้นหาผู้ป่วย" @bind="PatientSearch" />
                     <div class="queue-counts">
-                        <button class="queue-count-active">รอตรวจ <b>3</b></button>
-                        <button class="queue-count-done">ตรวจแล้ว <b>0</b></button>
+                        <button class="queue-count-active">รอตรวจ <b>@QueuePatients.Count(x => !FinishedQueueNos.Contains(x.QueueNo) && !RejectedQueueNos.Contains(x.QueueNo))</b></button>
+                        <button class="queue-count-done">ตรวจแล้ว <b>@FinishedQueueNos.Count</b></button>
                     </div>
                     @if (ShowQueueTable)
                     {
@@ -68,11 +68,28 @@
                         <div class="queue-table-body">
                             @foreach (var patient in (RegistrationSortDescending ? QueuePatients.OrderByDescending(x => x.RegistrationTime) : QueuePatients.OrderBy(x => x.RegistrationTime)))
                             {
-                                <button class="queue-row @(patient.Active ? "active" : "")">
-                                    <span class="queue-number">@patient.QueueNo</span>
-                                    <span class="queue-patient"><strong>@patient.Name</strong><small>@patient.HN · @patient.Gender</small></span>
-                                    <span class="queue-time"><strong>@patient.VisitTime</strong><small>ลงทะเบียน @($"{patient.RegistrationTime.Hours:00}:{patient.RegistrationTime.Minutes:00}")</small></span>
-                                </button>
+                                <div class="queue-row-wrap @(SelectedQueueNo == patient.QueueNo ? "selected" : "")">
+                                    <button type="button" class="queue-row @(SelectedQueueNo == patient.QueueNo ? "active" : "")" @onclick="() => SelectedQueueNo = patient.QueueNo">
+                                        <span class="queue-number">@patient.QueueNo</span>
+                                        <span class="queue-patient"><strong>@patient.Name</strong><small>@patient.HN · @patient.Gender</small></span>
+                                        <span class="queue-time"><strong>@patient.VisitTime</strong><small>ลงทะเบียน @($"{patient.RegistrationTime.Hours:00}:{patient.RegistrationTime.Minutes:00}")</small></span>
+                                    </button>
+                                    <div class="queue-row-actions">
+                                        @if (FinishedQueueNos.Contains(patient.QueueNo))
+                                        {
+                                            <span class="queue-status finished">Fin แล้ว</span>
+                                        }
+                                        else if (RejectedQueueNos.Contains(patient.QueueNo))
+                                        {
+                                            <span class="queue-status rejected">Rej แล้ว</span>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="queue-action-fin" title="Fin - ตรวจเสร็จสิ้น" @onclick="() => FinishQueue(patient.QueueNo)">Fin</button>
+                                            <button type="button" class="queue-action-rej" title="Rej - ปฏิเสธ/ยกเลิกคิว" @onclick="() => RejectQueue(patient.QueueNo)">Rej</button>
+                                        }
+                                    </div>
+                                </div>
                             }
                         </div>
                     </div>
@@ -136,17 +153,17 @@
                     </div>
                     <div class="note-grid">
                         <div class="note-field">
-                            <label><b>PI</b></label>
+                            <label><b>PI</b> <span class="required-star" aria-label="จำเป็น">*</span></label>
                             <textarea @bind="PresentIllness" placeholder="กรอกประวัติการเจ็บป่วยปัจจุบัน..."></textarea>
                             <div class="field-tools"><button>Template</button><button>Help Text</button><button>HX of PI</button><button>wnl</button><button>ดูขยาย</button></div>
                         </div>
                         <div class="note-field">
-                            <label><b>PE</b></label>
+                            <label><b>PE</b> <span class="required-star" aria-label="จำเป็น">*</span></label>
                             <textarea @bind="PhysicalExam" placeholder="ระบุผลตรวจร่างกาย..."></textarea>
                             <div class="field-tools"><button>Template</button><button>Help Text</button><button>Pasi Score</button><button>HX of PE</button><button>wnl</button><button>ดูขยาย</button></div>
                         </div>
                         <div class="note-field">
-                            <label><b>Diagnosis</b></label>
+                            <label><b>Diagnosis</b> <span class="required-star" aria-label="จำเป็น">*</span></label>
                             <textarea @bind="Diagnosis" placeholder="ระบุการวินิจฉัย..."></textarea>
                             <div class="field-tools"><button>DX Tool</button><button>SYMPTOM</button><button>Help Text</button><button>RE-DIAG</button></div>
                         </div>
@@ -248,6 +265,21 @@
     private string PatientSearch { get; set; } = "";
     private bool ShowAllPatients { get; set; }
     private bool RegistrationSortDescending { get; set; }
+    private string SelectedQueueNo { get; set; } = "Q01";
+    private HashSet<string> FinishedQueueNos { get; } = new();
+    private HashSet<string> RejectedQueueNos { get; } = new();
+    private void FinishQueue(string queueNo)
+    {
+        RejectedQueueNos.Remove(queueNo);
+        FinishedQueueNos.Add(queueNo);
+        SelectedQueueNo = queueNo;
+    }
+    private void RejectQueue(string queueNo)
+    {
+        FinishedQueueNos.Remove(queueNo);
+        RejectedQueueNos.Add(queueNo);
+        SelectedQueueNo = queueNo;
+    }
     private List<(string QueueNo, string Name, string HN, string Gender, string VisitTime, TimeSpan RegistrationTime, bool Active)> QueuePatients { get; } = new()
     {
         ("Q01", "สมชาย ใจดี", "HN000125", "ชาย", "08:15", new TimeSpan(8, 10, 0), true),
