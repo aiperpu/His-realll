@@ -1,0 +1,161 @@
+@using System.Globalization
+
+<div class="followup-workspace">
+    <section class="followup-summary">
+        <article class="followup-summary-card diagnosis-card">
+            <span>ปัญหาหลัก</span>
+            <strong>Anemia with leukopenia R/O MDS</strong>
+        </article>
+        <article class="followup-summary-card weight-card">
+            <span>น้ำหนักล่าสุด</span>
+            <strong>52.5 กก.</strong>
+            <svg viewBox="0 0 150 36" role="img" aria-label="แนวโน้มน้ำหนัก"><path d="M2 5 L148 31" /></svg>
+        </article>
+        <article class="followup-summary-card appointment-card">
+            <span>นัดครั้งถัดไป</span>
+            <div><strong>13/01/2570</strong><em>นัดแล้ว</em></div>
+        </article>
+    </section>
+
+    <section class="followup-editor-layout">
+        <aside class="followup-history">
+            <button type="button" class="followup-new-button" @onclick="CreateNew">+ บันทึกใหม่</button>
+            @foreach (var record in Records)
+            {
+                <button type="button" class="followup-history-item @(SelectedRecordId == record.Id ? "selected" : "")" @onclick="() => SelectRecord(record)">
+                    <strong>@record.DateLabel</strong>
+                    <span>@record.Weight กก. · @record.Recorder</span>
+                    <small>@record.Preview</small>
+                </button>
+            }
+        </aside>
+
+        <section class="followup-form-panel">
+            <h2>รายละเอียดการติดตาม</h2>
+            <div class="followup-form-grid">
+                <label>วันที่เวลา<input type="datetime-local" @bind="RecordDateTime" /></label>
+                <label>น้ำหนัก (กก.)<input type="number" step="0.1" @bind="Weight" /></label>
+            </div>
+            <div class="followup-section-label"><strong>PI</strong><button type="button" @onclick="TogglePiExpanded">@(PiExpanded ? "ย่อ" : "ขยาย")</button></div>
+            <textarea class="followup-textarea pi-textarea @(PiExpanded ? "expanded" : "")" @bind="PI"></textarea>
+            <label class="followup-full-label">PE<textarea class="followup-textarea" @bind="PE"></textarea></label>
+            <label class="followup-full-label">Doctor Order<textarea class="followup-textarea" @bind="DoctorOrder"></textarea></label>
+            <div class="followup-form-grid followup-bottom-fields">
+                <label>F/U (วันนัด)<input type="date" @bind="FollowUpDate" /></label>
+                <label>ผู้บันทึก<input type="text" @bind="Recorder" /></label>
+            </div>
+            <label class="followup-full-label">Note<textarea class="followup-textarea note-textarea" @bind="Note"></textarea></label>
+            <footer class="followup-actions">
+                <div class="followup-message">@StatusMessage</div>
+                <button type="button" class="followup-secondary-button" @onclick="CopyPrevious">คัดลอกจากครั้งก่อน</button>
+                <button type="button" class="followup-secondary-button" @onclick="ReturnToPatient">ย้อนกลับ</button>
+                <button type="button" class="followup-save-button" @onclick="SaveRecord">บันทึกข้อมูล</button>
+            </footer>
+        </section>
+    </section>
+</div>
+
+@code {
+    [Parameter] public string PatientName { get; set; } = "";
+    [Parameter] public string PatientHn { get; set; } = "";
+
+    private sealed class FollowUpRecord
+    {
+        public int Id { get; set; }
+        public string DateLabel { get; set; } = "";
+        public string Weight { get; set; } = "";
+        public string Recorder { get; set; } = "";
+        public string Preview { get; set; } = "";
+        public string PI { get; set; } = "";
+        public string PE { get; set; } = "";
+        public string DoctorOrder { get; set; } = "";
+        public string FollowUpDate { get; set; } = "";
+        public string Note { get; set; } = "";
+    }
+
+    private List<FollowUpRecord> Records { get; } = new()
+    {
+        new() { Id=1, DateLabel="04/11/2569 08:48", Weight="52.5", Recorder="พญ.สมหญิง ใจดี", Preview="-known case: Anemia with leukopenia R/O MDS\n1. bowel habit change with persistent FOBT +...", PI="-known case: Anemia with leukopenia R/O MDS\n1. bowel habit change with persistent FOBT + since 2/4/67\n-iron study (1/4/67): Tsat 34.7%, ferritin 1860.6\n-ไม่มีอาการ แต่มี bowel habit change ท้องผูกสลับท้องเสีย เป็นมานาน 1 ปี", PE="wnl", DoctorOrder="", FollowUpDate="2027-01-13", Note="ผป.อายุมาก high risk to bowel prep & colonoscopy" },
+        new() { Id=2, DateLabel="20/07/2569 09:10", Weight="53", Recorder="พญ.สมหญิง ใจดี", Preview="-20/7/69 stool exam = no wbc/rbc; FOBT +\n-ผป.มีปัญหาขับถ่ายอุจจาระท้องผูกสลับท้องเสีย..." },
+        new() { Id=3, DateLabel="14/05/2569 10:30", Weight="53.4", Recorder="พญ.สมหญิง ใจดี", Preview="-11/5/69 ferritin 1337.7; TFT = wnl; Hb typing = A2A..." }
+    };
+
+    private int SelectedRecordId { get; set; } = 1;
+    private DateTime RecordDateTime { get; set; } = new(2026, 11, 4, 8, 48, 0);
+    private string Weight { get; set; } = "52.5";
+    private string PI { get; set; } = "";
+    private string PE { get; set; } = "wnl";
+    private string DoctorOrder { get; set; } = "";
+    private DateTime FollowUpDate { get; set; } = new(2027, 1, 13);
+    private string Recorder { get; set; } = "พญ.สมหญิง ใจดี";
+    private string Note { get; set; } = "ผป.อายุมาก high risk to bowel prep & colonoscopy";
+    private bool PiExpanded { get; set; }
+    private string StatusMessage { get; set; } = "";
+
+    protected override void OnInitialized() => SelectRecord(Records[0]);
+
+    private void SelectRecord(FollowUpRecord record)
+    {
+        SelectedRecordId = record.Id;
+        RecordDateTime = DateTime.ParseExact(record.DateLabel, "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture).AddYears(-543);
+        Weight = record.Weight;
+        Recorder = record.Recorder;
+        PI = record.PI;
+        PE = record.PE;
+        DoctorOrder = record.DoctorOrder;
+        FollowUpDate = DateTime.TryParseExact(record.FollowUpDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var followUp) ? followUp : new DateTime(2027, 1, 13);
+        Note = record.Note;
+        StatusMessage = "";
+    }
+
+    private void CreateNew()
+    {
+        SelectedRecordId = 0;
+        RecordDateTime = DateTime.Now;
+        Weight = "";
+        PI = PE = DoctorOrder = Note = "";
+        FollowUpDate = DateTime.Today;
+        StatusMessage = "กำลังสร้างรายการติดตามใหม่";
+    }
+
+    private void TogglePiExpanded() => PiExpanded = !PiExpanded;
+
+    private void CopyPrevious()
+    {
+        var previous = Records.FirstOrDefault(x => x.Id == SelectedRecordId) ?? Records.FirstOrDefault();
+        if (previous is null) return;
+        PI = previous.PI;
+        PE = previous.PE;
+        DoctorOrder = previous.DoctorOrder;
+        Note = previous.Note;
+        StatusMessage = "คัดลอกข้อมูลจากรายการแล้ว";
+    }
+
+    private void SaveRecord()
+    {
+        if (string.IsNullOrWhiteSpace(Weight) || string.IsNullOrWhiteSpace(PI))
+        {
+            StatusMessage = "กรุณากรอกน้ำหนักและ PI";
+            return;
+        }
+        var record = Records.FirstOrDefault(x => x.Id == SelectedRecordId);
+        if (record is null)
+        {
+            record = new FollowUpRecord { Id = Records.Count == 0 ? 1 : Records.Max(x => x.Id) + 1 };
+            Records.Insert(0, record);
+            SelectedRecordId = record.Id;
+        }
+        record.DateLabel = RecordDateTime.AddYears(543).ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+        record.Weight = Weight;
+        record.Recorder = Recorder;
+        record.PI = PI;
+        record.PE = PE;
+        record.DoctorOrder = DoctorOrder;
+        record.FollowUpDate = FollowUpDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        record.Note = Note;
+        record.Preview = PI.Length > 100 ? PI[..100] + "..." : PI;
+        StatusMessage = "บันทึกข้อมูลในหน้าจอแล้ว (ยังไม่เชื่อมต่อฐานข้อมูล)";
+    }
+
+    private void ReturnToPatient() => StatusMessage = "กลับไปยังข้อมูลผู้ป่วย";
+}

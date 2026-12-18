@@ -22,4 +22,4 @@ The page navigation uses normal links to the routes above. It does not switch pa
 
 ## Notes
 
-The three newly separated work pages currently provide the independent page structure and shared patient rail. Their individual clinical workspace content can be implemented in their respective pages/components without changing the Doctor Station page.
+The three newly separated work pages provide independent routes and share the common patient rail. The Chemotherapy route renders its dedicated `Shared/ChemoWorkspace.razor` component with isolated styles in `Shared/ChemoWorkspace.razor.css`. The chemotherapy workspace preserves the source screenshot's control groups: patient measurements/labs, document and protocol details, order editor, order status columns, medication toolbar/table, and payment totals. Assessment and Follow-up remain separate routes with their own workspace content to be implemented independently.

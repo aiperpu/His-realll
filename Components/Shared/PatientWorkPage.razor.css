@@ -11,3 +11,12 @@
 
 /* Center tab labels consistently, including the selected tab */
 .doctor-tabs a{justify-content:center;text-align:center}
+
+/* Chemotherapy workspace fills the available content area. */
+.patient-workspace-chemo{padding:10px;overflow:visible}
+
+/* Assessment workspace follows the supplied assessment form reference. */
+.patient-workspace-assessment{padding:10px;overflow:visible}
+
+/* Patient follow-up workspace follows the supplied follow-up reference. */
+.patient-workspace-followup{padding:10px;overflow:visible}

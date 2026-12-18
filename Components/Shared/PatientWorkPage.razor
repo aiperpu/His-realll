@@ -1,4 +1,3 @@
-@using project2.Components.Shared
 
 <div class="patient-work-page">
     <Sidebar />
@@ -13,8 +12,23 @@
         </nav>
         <section class="patient-work-layout" aria-label="พื้นที่ทำงานผู้ป่วย">
             <PatientRail Patients="Patients" Profile="SelectedPatientProfile" />
-            <section class="patient-workspace">
-                <h1>@Title</h1>
+            <section class="patient-workspace @(ActivePage == "chemo" ? "patient-workspace-chemo" : "") @(ActivePage == "assessment" ? "patient-workspace-assessment" : "") @(ActivePage == "followup" ? "patient-workspace-followup" : "")">
+                @if (ActivePage == "chemo")
+                {
+                    <ChemoWorkspace />
+                }
+                else if (ActivePage == "assessment")
+                {
+                    <AssessmentWorkspace PatientName="@SelectedPatientProfile.PatientName" PatientHn="@SelectedPatientProfile.HN" />
+                }
+                else if (ActivePage == "followup")
+                {
+                    <FollowUpWorkspace PatientName="@SelectedPatientProfile.PatientName" PatientHn="@SelectedPatientProfile.HN" />
+                }
+                else
+                {
+                    <h1>@Title</h1>
+                }
             </section>
         </section>
     </main>

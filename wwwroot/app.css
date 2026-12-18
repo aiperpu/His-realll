@@ -1,7 +1,7 @@
 :root {
     font-family: Inter, "Leelawadee UI", "Noto Sans Thai", Tahoma, "Segoe UI", sans-serif;
-    color: #172b45;
-    background: #f5f7fa;
+    color: #111;
+    background: #fff;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
 }
@@ -19,6 +19,8 @@ body {
 
 body {
     font-family: inherit;
+    color: #111;
+    background: #fff;
 }
 
 button,
@@ -35,9 +37,6 @@ button {
 #blazor-error-ui {
     display: none;
 }
-/* Global monochrome foundation */
-:root{color:#111;background:#fff}
-body{color:#111;background:#fff}
 
 /* Keep the saved collapsed sidebar state applied before Blazor renders a new page. */
 html.sidebar-collapsed .sidebar {
