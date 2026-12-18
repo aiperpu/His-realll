@@ -4,83 +4,27 @@
 .doctor-page{display:flex;width:100%;min-height:100vh;background:#f2f2f2;color:#111;font-size:13px;line-height:1.45}
 .doctor-main{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:100vh}
 .doctor-layout{display:grid;grid-template-columns:minmax(245px,270px) minmax(560px,1fr) minmax(205px,225px);align-items:start;gap:12px;min-width:0;padding:12px 14px 24px}
-.patient-rail,.clinical-workspace,.action-rail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.clinical-workspace,.action-rail{display:flex;flex-direction:column;gap:12px;min-width:0}
 .card{min-width:0;padding:12px;background:#fff;border:1px solid #dedede;border-radius:9px;box-shadow:none}
-.eyebrow{color:#666;font-size:10px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
 h1,h2,p{margin:0}
 h2{color:#111;font-size:15px;font-weight:750;line-height:1.35}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #111;outline-offset:2px}
 
-/* Left patient rail */
-.patient-card{padding:12px}
-.patient-summary{display:flex;align-items:center;gap:10px;padding:9px 0 11px;border-bottom:1px solid #e7e7e7}
-.patient-avatar{display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;border:1px solid #ddd;border-radius:7px;background:#f5f5f5}
-.patient-summary-text{display:flex;flex-direction:column;gap:2px;min-width:0}
-.patient-summary-text strong{overflow:hidden;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
-.patient-summary-text span{color:#555;font-size:12px}
-.patient-summary-text small{align-self:flex-start;margin-top:3px;padding:2px 7px;border-radius:4px;background:#111;color:#fff;font-size:10px}
-.data-list{display:grid;gap:0;padding-top:7px}
-.data-list>div{display:flex;justify-content:space-between;gap:9px;padding:6px 0;border-bottom:1px solid #eee;font-size:12px}
-.data-list>div:last-child{border-bottom:0}
-.data-list span{color:#666}
-.data-list b{color:#111;font-weight:700;text-align:right}
-.visit-list{padding-top:4px}
-.visit-list>div{padding:7px 0}
+/* Shared card headings and screening controls */
 .card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .card-heading h2{display:flex;align-items:center;gap:7px}
-.icon-button{display:grid;width:30px;height:30px;place-items:center;border:1px solid transparent;border-radius:5px;background:#fff;color:#111}
-.icon-button:hover{background:#eee}
-.search-input{width:100%;height:34px;margin:10px 0 7px;padding:0 10px;border:1px solid #ddd;border-radius:6px;background:#f7f7f7;color:#111;font-size:12px}
-.queue-filters{display:flex;flex-wrap:wrap;gap:4px}
-.queue-filters button,.queue-grid button,.screening-grid button,.mini-toolbar button,.field-tools button,.clinical-tools button,.prescription-actions button,.outline-button{min-height:27px;padding:4px 8px;border:1px solid #ddd;border-radius:5px;background:#fff;color:#222;font-size:11px;font-weight:600}
-.queue-filters button:hover,.screening-grid button:hover,.mini-toolbar button:hover,.field-tools button:hover,.clinical-tools button:hover,.outline-button:hover{background:#eee;border-color:#aaa}
-.queue-filters .filter-active{background:#111;color:#fff;border-color:#111}
-.queue-counts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
-.queue-counts b{padding:6px 4px;border-radius:5px;background:#111;color:#fff;font-size:11px;text-align:center}
-.queue-counts b+ b{background:#eee;color:#111}
-.queue-table{overflow:hidden;border-radius:6px}
-.queue-table-head,.queue-row{display:grid;grid-template-columns:42px 22px 46px minmax(0,1fr);gap:4px;align-items:center}
-.queue-table-head{padding:7px 6px;background:#f2f2f2;color:#666;font-size:10px;font-weight:700}
-.queue-row{width:100%;padding:8px 6px;border:0;border-bottom:1px solid #eee;background:#fff;color:#444;font-size:10px;text-align:left}
-.queue-row strong{overflow:hidden;color:#111;font-size:11px;line-height:1.5;text-overflow:ellipsis}
-.queue-row.active{background:#f1f1f1;box-shadow:inset 3px 0 #111}
-.queue-row:hover{background:#eee}
-.queue-footer{display:grid;gap:6px;margin-top:9px;color:#666;font-size:11px}
-.queue-footer span{display:flex;justify-content:space-between}
-.queue-footer b{color:#111}
 .screening-card h2{margin:5px 0 9px}
 .screening-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.screening-grid button,.mini-toolbar button,.field-tools button,.clinical-tools button,.prescription-actions button{min-height:27px;padding:4px 8px;border:1px solid #ddd;border-radius:5px;background:#fff;color:#222;font-size:11px;font-weight:600}
+.screening-grid button:hover,.mini-toolbar button:hover,.field-tools button:hover,.clinical-tools button:hover{background:#eee;border-color:#aaa}
 .screening-grid button{min-height:30px}
 .screening-grid .span-two{grid-column:1/-1}
-
-/* Center encounter header */
-.encounter-banner{padding:16px;border-radius:9px;background:#111;color:#fff}
-.encounter-banner .eyebrow{color:#bbb}
-.encounter-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 11px}
-.encounter-title-row h1{color:#fff;font-size:22px;font-weight:800;line-height:1.25}
-.encounter-code{flex:0 0 auto;padding:4px 8px;border-radius:5px;background:#303030;color:#fff;font-size:11px;font-weight:700}
-.encounter-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;padding:9px 0;border-top:1px solid #444;color:#eee;font-size:12px}
-.encounter-meta span:not(:first-child){padding:4px 7px;border-radius:5px;background:#303030}
-.encounter-submeta{display:flex;flex-wrap:wrap;gap:14px;color:#bbb;font-size:11px}
-
-/* Vital signs */
-.vitals-card{padding:11px}
-.vitals-card .card-heading{margin-bottom:9px}
-.vitals-card .card-heading h2{font-size:14px}
-.outline-button{display:flex;align-items:center;gap:5px;min-height:31px;font-size:11px}
-.vitals-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.vitals-grid>div{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:48px;padding:6px 8px;border-radius:6px;background:#f3f3f3}
-.vitals-grid small{color:#666;font-size:10px}
-.vitals-grid strong{margin-top:2px;color:#111;font-size:16px;font-weight:800;white-space:nowrap}
-.vitals-grid em{color:#666;font-size:9px;font-style:normal;font-weight:500}
-
 /* Clinical documentation */
 .documentation-card{padding:12px}
 .documentation-heading{padding-bottom:10px;border-bottom:1px solid #e5e5e5}
 .documentation-heading h2{font-size:17px}
-.documentation-heading .eyebrow{margin:2px 0 0 26px}
 .primary-button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 11px;border:1px solid #111;border-radius:6px;background:#111;color:#fff;font-size:11px;font-weight:700}
 .primary-button:hover{background:#333}
 .clinical-tools{display:flex;flex-wrap:wrap;gap:4px;padding:9px 0}
@@ -100,7 +44,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .detail-card{padding:10px}
 .detail-card .card-heading{margin-bottom:7px}
 .detail-card .card-heading h2{font-size:13px}
-.eyebrow-inline{color:#666;font-size:9px;letter-spacing:.06em}
 .mini-toolbar{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
 .mini-toolbar button{min-height:25px;padding:3px 7px;font-size:10px}
 .mini-table{overflow:hidden;border-radius:5px;background:#f5f5f5}
@@ -112,7 +55,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .prescription-card{padding:12px}
 .prescription-card .card-heading{margin-bottom:9px}
 .prescription-card .card-heading h2{font-size:18px}
-.prescription-card .eyebrow{margin:2px 0 0 25px}
 .prescription-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
 .prescription-actions button{min-height:31px}
 .prescription-visit{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;padding:7px 9px;border-radius:5px;background:#f1f1f1;color:#222;font-size:11px}
@@ -139,13 +81,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(min-width:1600px){
  .doctor-layout{grid-template-columns:290px minmax(650px,1fr) 240px;gap:14px;padding:14px 18px}
  .card{padding:14px}
- .encounter-title-row h1{font-size:24px}
- .vitals-grid>div{min-height:52px}
 }
 @media(max-width:1380px){
  .doctor-layout{grid-template-columns:250px minmax(480px,1fr) 205px;gap:9px;padding:10px}
  .card{padding:10px}
- .vitals-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .action-card{padding:9px}
 }
 @media(max-width:1080px){
@@ -154,12 +93,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 }
 @media(max-width:720px){
  .doctor-layout{grid-template-columns:minmax(0,1fr);padding:8px}
- .patient-rail{display:grid;grid-template-columns:1fr}
  .clinical-workspace{grid-row:2}
  .action-rail{grid-column:auto;grid-template-columns:1fr}
- .encounter-title-row{align-items:flex-start;flex-direction:column}
- .encounter-title-row h1{font-size:19px}
- .vitals-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .note-grid,.detail-grid{grid-template-columns:minmax(0,1fr)}
  .documentation-heading{align-items:flex-start}
  .prescription-card .card-heading{align-items:flex-start;flex-direction:column}
@@ -167,17 +102,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 }
 /* Patient profile follows PATIENT_PROFILE_SPEC.md */
 .doctor-layout{grid-template-columns:210px minmax(560px,1fr) minmax(205px,225px)}
-.patient-rail{min-width:0}
-.patient-profile-card{width:200px}
 @media(min-width:1600px){.doctor-layout{grid-template-columns:210px minmax(650px,1fr) 240px}}
 @media(max-width:1380px){.doctor-layout{grid-template-columns:210px minmax(480px,1fr) 205px}}
 @media(max-width:1080px){.doctor-layout{grid-template-columns:210px minmax(0,1fr)}}
-@media(max-width:720px){.doctor-layout{grid-template-columns:minmax(0,1fr)}.patient-profile-card{width:100%}}
+@media(max-width:720px){.doctor-layout{grid-template-columns:minmax(0,1fr)}}
 
 /* Wider, anchored screening panel */
 .doctor-layout{grid-template-columns:270px minmax(520px,1fr) minmax(205px,225px)}
-.patient-rail{align-items:stretch}
-.patient-profile-card{width:200px;max-width:100%;align-self:flex-start}
 .screening-card{
  width:100%;
  position:sticky;
@@ -197,127 +128,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(max-width:1080px){.doctor-layout{grid-template-columns:250px minmax(0,1fr)}.screening-card{top:66px}}
 @media(max-width:720px){.doctor-layout{grid-template-columns:minmax(0,1fr)}.screening-card{position:static;width:100%}.screening-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-
-/* Keep today's queue and patient profile together in the fixed left rail */
-.patient-rail{
- position:sticky;
- top:72px;
- align-self:start;
- max-height:none;
- overflow:visible;
-}
-.patient-rail .queue-card{flex:0 0 auto}
-.patient-rail .patient-profile-card{position:static;top:auto;align-self:stretch;width:100%;max-width:none}
-.patient-rail .screening-card{position:static;top:auto}
-
-@media(max-width:720px){
- .patient-rail{position:static;top:auto;max-height:none;overflow:visible}
- .patient-rail .patient-profile-card{width:100%}
-}
-
-/* Today's queue — layout based on the supplied reference */
-.queue-card{padding:14px;display:flex;flex-direction:column;min-height:560px;gap:0}
-.queue-card>.card-heading h2{font-size:19px;font-weight:800}
-.queue-card .icon-button{width:34px;height:34px}
-.queue-card .search-input{height:44px;margin:14px 0 10px;padding:0 13px;border:1px solid #d9d9d9;border-radius:9px;background:#f7f7f7;font-size:14px}
-.queue-counts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
-.queue-counts button{height:50px;border:1px solid #e1e1e1;border-radius:9px;font-size:14px;font-weight:750}
-.queue-counts button b{font-size:16px}
-.queue-count-active{background:#111;color:#fff;border-color:#111}
-.queue-count-done{background:#eee;color:#111}
-.queue-table{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;overflow-x:auto;border:1px solid #dedede;border-radius:9px;background:#fff}
-.queue-table-head,.queue-row{display:grid;grid-template-columns:minmax(48px,1fr) 34px minmax(48px,1fr) minmax(72px,1.15fr) minmax(90px,1.5fr);gap:5px;align-items:center;min-width:390px}
-.queue-table-head{min-height:50px;padding:7px 9px;background:#f3f3f3;color:#555;font-size:12px;font-weight:750}
-.queue-table-head span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.queue-table-head span+span{border-left:1px solid #ddd;padding-left:8px}
-.queue-table-body{min-height:330px;flex:1 1 auto}
-.queue-row{width:100%;min-height:42px;padding:8px 9px;border:0;border-bottom:1px solid #eee;background:#fff;color:#444;font-size:11px;text-align:left}
-.queue-row strong{overflow:hidden;color:#111;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
-.queue-row.active{background:#f1f1f1;box-shadow:inset 3px 0 #111}
-.queue-footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #e5e5e5;color:#333;font-size:12px}
-.queue-footer span{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:42px;padding:7px 10px;border:1px solid #dedede;border-radius:9px;background:#fafafa;font-weight:650}
-.queue-footer i{display:inline-block;flex:0 0 13px;width:13px;height:13px;border:1px solid #999;border-radius:50%;background:#bdbdbd}
-@media(min-width:1600px){.doctor-layout{grid-template-columns:300px minmax(650px,1fr) 240px}}
-@media(max-width:1380px){.doctor-layout{grid-template-columns:280px minmax(430px,1fr) 205px}}
-@media(max-width:1080px){.doctor-layout{grid-template-columns:260px minmax(0,1fr)}}
-@media(max-width:720px){
- .queue-card{min-height:520px}
- .queue-table-head,.queue-row{min-width:390px}
- .queue-footer{display:grid;grid-template-columns:1fr}
-}
-
-/* Compact today's queue table area */
-.queue-card{min-height:0}
-.queue-table-body{min-height:190px}
-.queue-row{min-height:36px;padding-top:6px;padding-bottom:6px}
-.queue-table-head{min-height:42px;padding-top:6px;padding-bottom:6px}
-@media(max-width:720px){.queue-table-body{min-height:180px}}
-
-/* Further reduce queue table height */
-.queue-table-body{min-height:120px}
-.queue-row{min-height:31px;padding-top:4px;padding-bottom:4px}
-.queue-table-head{min-height:36px;padding-top:5px;padding-bottom:5px}
-@media(max-width:720px){.queue-table-body{min-height:115px}}
-
-/* Shorter status tiles for waiting and completed queue counts */
-.queue-counts button{height:36px;min-height:36px;padding:4px 8px;font-size:12px;line-height:1.2}
-.queue-counts button b{font-size:14px}
-
-/* Keep Consult In and Unauthorized Prescriptions on one row */
-.queue-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
-.queue-footer span{min-width:0;white-space:nowrap;padding:6px 7px;font-size:10px}
-@media(max-width:380px){.queue-footer{grid-template-columns:1fr}}
-
-/* Prevent queue footer labels from overflowing their half-width cells */
-.queue-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
-.queue-footer span{min-width:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25;font-size:9px;padding:6px 5px}
-.queue-footer i{flex:0 0 9px;width:9px;height:9px}
-
-
-/* Fit all queue columns inside the patient rail so patient names stay visible */
-.queue-table{width:100%;min-width:0;overflow-x:hidden}
-.queue-table-head,.queue-row{grid-template-columns:36px 16px 36px 55px minmax(84px,1fr);gap:2px;min-width:0;width:100%}
-.queue-table-head{padding:6px 5px;font-size:9px}
-.queue-table-head span{min-width:0;padding-left:0!important;border-left:0!important;text-overflow:clip}
-.queue-row{min-width:0;padding:7px 5px;font-size:9px;line-height:1.35}
-.queue-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.queue-row strong{display:block;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;font-size:10px;font-weight:750;line-height:1.3}
-
-
-/* Improve queue readability while preserving the left-rail width */
-.queue-table-head,.queue-row{grid-template-columns:42px 22px 46px 66px minmax(105px,1fr);gap:4px;min-width:0;width:100%}
-.queue-table-head{padding:8px 7px;font-size:11px;font-weight:750}
-.queue-row{min-height:42px;padding:9px 7px;font-size:11px;line-height:1.4}
-.queue-row strong{font-size:13px;font-weight:750;line-height:1.35;overflow-wrap:normal;word-break:keep-all}
-.queue-row>span{font-size:10px}
-.queue-table-head span{font-size:10px;overflow:hidden;text-overflow:clip;white-space:nowrap}
-
-
-/* Independently scrollable queue viewport */
-.queue-table{display:block;width:100%;height:142px;max-height:142px;min-height:0;overflow-y:scroll;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable}
-.queue-table-head{position:sticky;top:0;z-index:2;min-height:36px}
-.queue-table-body{display:block;min-height:0;height:auto;flex:none}
-.queue-row{display:grid;min-height:42px;flex:none}
-.queue-table::-webkit-scrollbar{width:9px}
-.queue-table::-webkit-scrollbar-track{background:#f1f1f1;border-radius:8px}
-.queue-table::-webkit-scrollbar-thumb{background:#888;border:2px solid #f1f1f1;border-radius:8px}
-.queue-table{scrollbar-width:auto;scrollbar-color:#888 #f1f1f1}
-
-/* Keep the completed count as plain text without a badge */
-.queue-counts .queue-count-done b{padding:0;background:transparent;color:inherit;border-radius:0}
-
-/* Allow horizontal scrolling when queue columns exceed the rail width */
-.queue-table{overflow-x:auto;overflow-y:scroll;touch-action:pan-x pan-y}
-.queue-table-head,.queue-row{width:310px;min-width:310px}
-.queue-table-body{width:310px;min-width:310px}
-
-
-/* Remove excess vertical gaps when the queue table is collapsed */
-.queue-card.queue-collapsed{min-height:0;padding-bottom:10px}
-.queue-card.queue-collapsed .search-input{margin-top:8px;margin-bottom:6px}
-.queue-card.queue-collapsed .queue-counts{margin-top:0;margin-bottom:4px}
-.queue-card.queue-collapsed .queue-footer{margin-top:4px;padding-top:6px;gap:4px}
-.queue-card.queue-collapsed .queue-footer span{min-height:30px;padding-top:4px;padding-bottom:4px}
 
 /* Unified, narrower clinical action panel */
 .doctor-layout{grid-template-columns:280px minmax(430px,1fr) 185px}
@@ -397,7 +207,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 }
 @media(max-width:720px){.action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* Doctor Station action rail — monochrome SoftCon visual language */
+/* Doctor Station action rail โ€” monochrome SoftCon visual language */
 .action-card{
   background:#fff;
   border:1px solid #d8d8d8;
@@ -539,7 +349,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   .doctor-layout.action-rail-hidden .action-rail{grid-column:auto}
 }
 
-/* Refined SoftCon action controls — restrained monochrome */
+/* Refined SoftCon action controls โ€” restrained monochrome */
 .action-rail{gap:7px}
 .action-card{
   padding:8px;
@@ -634,7 +444,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   border-radius:8px;
 }
 
-/* Final action rail refinement — clean, quiet SoftCon controls */
+/* Final action rail refinement โ€” clean, quiet SoftCon controls */
 .action-rail{gap:8px}
 .action-card{
   padding:8px;
@@ -732,7 +542,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   margin:0 1px 0 0;
 }
 
-/* Action rail semantic colors — softened, low-saturation SoftCon palette */
+/* Action rail semantic colors โ€” softened, low-saturation SoftCon palette */
 .action-grid .action-yellow{
   background:#fff9e8;
   border-color:#e8d9ae;
@@ -786,186 +596,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .action-grid .scope-review-button:hover{
   background:#f2f2f2;
   border-color:transparent;
-}
-
-/* Patient queue + profile — compact stacked composition from the supplied reference */
-.doctor-layout{
-  grid-template-columns:210px minmax(430px,1fr) 185px;
-}
-.patient-rail{
-  width:100%;
-  min-width:0;
-  gap:9px;
-}
-.queue-card{
-  min-height:0;
-  padding:11px;
-  border:1px solid #dedede;
-  border-radius:10px;
-  background:#fff;
-  box-shadow:0 2px 7px rgba(0,0,0,.035);
-}
-.queue-card>.card-heading h2{
-  font-size:15px;
-  font-weight:800;
-}
-.queue-card .icon-button{
-  width:28px;
-  height:28px;
-}
-.queue-card .search-input{
-  height:35px;
-  margin:8px 0;
-  padding:0 9px;
-  border:1px solid #dedede;
-  border-radius:7px;
-  background:#fafafa;
-  font-size:11px;
-}
-.queue-counts{
-  gap:6px;
-  margin:0 0 9px;
-}
-.queue-counts button{
-  height:35px;
-  border-radius:7px;
-  font-size:11px;
-}
-.queue-counts button b{font-size:13px}
-.queue-list-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:5px;
-  margin:0 0 6px;
-  color:#333;
-  font-size:9px;
-}
-.queue-list-heading strong{font-size:10px;font-weight:750}
-.queue-list-heading span{
-  display:flex;
-  align-items:center;
-  gap:3px;
-  color:#777;
-  font-size:8px;
-  white-space:nowrap;
-}
-.queue-table{
-  display:block;
-  min-width:0;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-}
-.queue-table-body{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  min-width:0;
-  min-height:0;
-}
-.queue-row{
-  display:grid;
-  grid-template-columns:31px minmax(0,1fr) auto;
-  gap:6px;
-  align-items:center;
-  width:100%;
-  min-width:0;
-  min-height:48px;
-  padding:5px 6px;
-  border:1px solid #e4e4e4;
-  border-radius:7px;
-  background:#fff;
-  color:#333;
-  text-align:left;
-}
-.queue-row.active{
-  border-color:#bfcbd7;
-  background:#f5f8fb;
-  box-shadow:inset 3px 0 #315a7d;
-}
-.queue-row:hover{background:#f7f7f7}
-.queue-row .queue-number{
-  display:grid;
-  width:29px;
-  height:28px;
-  place-items:center;
-  border:1px solid #e1e1e1;
-  border-radius:5px;
-  background:#f4f4f4;
-  color:#333;
-  font-size:9px;
-  font-weight:750;
-}
-.queue-patient,.queue-time{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  gap:2px;
-}
-.queue-patient strong{
-  overflow:hidden;
-  color:#222;
-  font-size:10px;
-  font-weight:750;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.queue-patient small,.queue-time small{
-  overflow:hidden;
-  color:#777;
-  font-size:8px;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.queue-time{
-  align-items:flex-end;
-  text-align:right;
-}
-.queue-time strong{
-  color:#333;
-  font-size:10px;
-  font-weight:750;
-  white-space:nowrap;
-}
-.queue-footer{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  margin-top:9px;
-  padding:0;
-  border:0;
-  font-size:10px;
-}
-.queue-footer span{
-  min-height:0;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  font-size:10px;
-  font-weight:500;
-}
-.queue-footer i{width:7px;height:7px;flex-basis:7px}
-.patient-rail .patient-profile-card{
-  width:100%;
-  max-width:100%;
-  align-self:stretch;
-}
-@media(min-width:1600px){
-  .doctor-layout{grid-template-columns:210px minmax(650px,1fr) 190px}
-}
-@media(max-width:1380px){
-  .doctor-layout{grid-template-columns:210px minmax(430px,1fr) 185px}
-}
-@media(max-width:1080px){
-  .doctor-layout{grid-template-columns:210px minmax(0,1fr)}
-}
-@media(max-width:720px){
-  .doctor-layout{grid-template-columns:minmax(0,1fr)}
-  .patient-rail{position:static}
-  .queue-card{width:100%}
 }
 
 /* Compact encounter + vital summary inspired by the supplied reference */
@@ -1034,7 +664,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   .encounter-summary .summary-vitals span{white-space:normal}
 }
 
-/* Encounter summary — unified SoftCon monochrome style */
+/* Encounter summary โ€” unified SoftCon monochrome style */
 .encounter-summary{
   display:flex;
   flex-direction:column;
@@ -1111,193 +741,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   .encounter-summary .summary-vitals span{white-space:normal}
 }
 
-/* Final containment fix: queue rows must stay inside the patient rail */
-.patient-rail,
-.patient-rail .queue-card,
-.patient-rail .queue-table,
-.patient-rail .queue-table-body{
-  box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-}
-.patient-rail .queue-table{
-  display:block;
-  height:auto;
-  min-height:0;
-  max-height:150px;
-  overflow-x:hidden;
-  overflow-y:auto;
-  border:0;
-  border-radius:7px;
-  scrollbar-gutter:stable;
-}
-.patient-rail .queue-table-body{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  height:auto;
-  min-height:0;
-  overflow:visible;
-}
-.patient-rail .queue-row{
-  display:grid;
-  grid-template-columns:34px minmax(0,1fr) 57px;
-  gap:5px;
-  box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  min-height:43px;
-  padding:5px 6px;
-  overflow:hidden;
-}
-.patient-rail .queue-row>*{
-  box-sizing:border-box;
-  min-width:0;
-  max-width:100%;
-}
-.patient-rail .queue-row .queue-number{
-  width:30px;
-  max-width:100%;
-}
-.patient-rail .queue-row .queue-patient{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  overflow:hidden;
-}
-.patient-rail .queue-row .queue-patient strong,
-.patient-rail .queue-row .queue-patient small,
-.patient-rail .queue-row .queue-time strong,
-.patient-rail .queue-row .queue-time small{
-  display:block;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.patient-rail .queue-row .queue-patient strong{font-size:10px}
-.patient-rail .queue-row .queue-patient small,
-.patient-rail .queue-row .queue-time small{font-size:8px}
-.patient-rail .queue-row .queue-time{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  min-width:0;
-  overflow:hidden;
-  text-align:right;
-}
-.patient-rail .queue-row .queue-time strong{font-size:9px}
-
-
-/* Slightly widen the patient queue/profile rail for better readability */
-.doctor-layout{
-  grid-template-columns:230px minmax(430px,1fr) 185px;
-}
-.patient-rail{
-  min-width:0;
-  width:100%;
-}
-@media(min-width:1600px){
-  .doctor-layout{grid-template-columns:230px minmax(650px,1fr) 190px}
-}
-@media(max-width:1380px){
-  .doctor-layout{grid-template-columns:230px minmax(430px,1fr) 185px}
-}
-@media(max-width:1080px){
-  .doctor-layout{grid-template-columns:230px minmax(0,1fr)}
-}
-
-
-/* Queue table fills the existing queue card width — do not widen the rail */
-.patient-rail .queue-card .queue-table{
-  display:block;
-  box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  height:auto;
-  max-height:150px;
-  overflow-x:hidden;
-  overflow-y:auto;
-}
-.patient-rail .queue-card .queue-table-body{
-  display:flex;
-  flex-direction:column;
-  box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-}
-.patient-rail .queue-card .queue-row{
-  display:grid;
-  box-sizing:border-box;
-  grid-template-columns:34px minmax(0,1fr) 54px;
-  gap:5px;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-}
-/* Queue rows extend to the inner card edges without moving the card */
-.patient-rail .queue-card .queue-table,
-.patient-rail .queue-card .queue-table-body{
-  width:calc(100% + 22px);
-  max-width:none;
-  margin-left:-11px;
-  margin-right:-11px;
-}
-.patient-rail .queue-card .queue-row{
-  width:100%;
-  max-width:none;
-  border-left:0;
-  border-right:0;
-  border-radius:0;
-}
-/* Keep the table wrapper full-bleed; body itself fills that wrapper */
-.patient-rail .queue-card .queue-table{
-  width:calc(100% + 22px);
-  max-width:none;
-  margin-left:-11px;
-  margin-right:-11px;
-}
-.patient-rail .queue-card .queue-table-body{
-  width:100%;
-  max-width:100%;
-  margin:0;
-}
-
-/* Slightly inset the queue table from the card edges */
-.patient-rail .queue-card .queue-table{
-  width:calc(100% + 12px);
-  margin-left:-6px;
-  margin-right:-6px;
-}
-.patient-rail .queue-card .queue-table-body,
-.patient-rail .queue-card .queue-row{
-  width:100%;
-}
-
-/* Revert the last queue-table inset; restore flush-to-card width */
-.patient-rail .queue-card .queue-table{
-  width:calc(100% + 22px);
-  margin-left:-11px;
-  margin-right:-11px;
-}
-.patient-rail .queue-card .queue-table-body,
-.patient-rail .queue-card .queue-row{
-  width:100%;
-}
-
-/* Narrow the queue table slightly and shift it to the right */
-.patient-rail .queue-card .queue-table{
-  width:calc(100% + 14px);
-  margin-left:-3px;
-  margin-right:-11px;
-}
-
 /* Place screening and assessment tools beside the outpatient examination header */
 .encounter-screening-row{
   display:grid;
@@ -1332,7 +775,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media(max-width:1380px){.doctor-layout{grid-template-columns:230px minmax(450px,1fr) 205px}}
 @media(max-width:1080px){.doctor-layout{grid-template-columns:230px minmax(0,1fr)}}
 @media(max-width:720px){.doctor-layout{grid-template-columns:minmax(0,1fr)}}
-.patient-rail{width:230px;min-width:230px;max-width:230px}
 
 /* Keep the remaining columns flowing directly after the 230px patient rail */
 .doctor-layout{
@@ -1340,18 +782,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   grid-template-columns:230px minmax(0,1fr) 205px;
   gap:12px;
 }
-.patient-rail{grid-column:1;width:230px;min-width:230px;max-width:230px}
 .clinical-workspace{grid-column:2;min-width:0;width:100%}
 .action-rail{grid-column:3;min-width:0;width:100%}
 @media(max-width:1080px){
   .doctor-layout{grid-template-columns:230px minmax(0,1fr)}
-  .patient-rail{grid-column:1}
   .clinical-workspace{grid-column:2}
   .action-rail{grid-column:1/-1}
 }
 @media(max-width:720px){
   .doctor-layout{grid-template-columns:minmax(0,1fr)}
-  .patient-rail,.clinical-workspace,.action-rail{grid-column:1}
+  .clinical-workspace,.action-rail{grid-column:1}
 }
 
 /* Bring the outpatient summary, screening, notes, history and prescription sections closer together */
@@ -1367,19 +807,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .prescription-visit{margin-bottom:5px;padding:6px 8px}
 .mini-toolbar{margin:5px 0;gap:4px}
 @media(max-width:1080px){.doctor-layout{column-gap:8px}}
-
-/* Hide queue table control: icon only, no background */
-.queue-card > .card-heading > .icon-button{
-  background:transparent;
-  border-color:transparent;
-  box-shadow:none;
-}
-.queue-card > .card-heading > .icon-button:hover,
-.queue-card > .card-heading > .icon-button:focus-visible{
-  background:transparent;
-  border-color:transparent;
-  box-shadow:none;
-}
 
 /* Reduce the width of the right-side clinical action button grid */
 .doctor-layout{
@@ -1427,39 +854,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .action-grid button{font-size:10px;line-height:1.2}
 
 
-/* Patient documents tab — compact two-pane layout based on the supplied reference */
-.doctor-tabs{
-  display:flex;align-items:stretch;gap:0;min-height:42px;padding:0 14px;
-  background:#f3f3f3;border-bottom:1px solid #cfcfcf;overflow-x:auto;
-}
-.doctor-tabs button{
-  flex:0 0 auto;min-width:112px;padding:0 15px;border:0;border-right:1px solid transparent;
-  border-bottom:2px solid transparent;background:transparent;color:#222;
-  font-size:12px;font-weight:600;white-space:nowrap;
-}
-.doctor-tabs button:hover{background:#e9e9e9}
-.doctor-tabs button.active{
-  margin-bottom:-1px;border:1px solid #c9c9c9;border-bottom:2px solid #fff;
-  border-radius:5px 5px 0 0;background:#fff;color:#111;
-}
-
-
-
-/* Registration-time sort control in today's queue */
-.queue-sort-control{display:inline-flex;align-items:center;gap:5px}
-.queue-sort-button{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;padding:0;border:1px solid #d8e0e9;border-radius:5px;background:#fff;color:#1e3a5f;cursor:pointer}
-.queue-sort-button:hover{background:#eef4fb;border-color:#9bb4d0}
-.queue-sort-button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-
-/* Keep the original sort icon and flip it when the sort order changes */
-.queue-sort-icon{display:inline-flex;align-items:center;justify-content:center;transition:transform .18s ease}
-.queue-sort-icon.is-reversed{transform:rotate(180deg)}
-
-/* Sort control: keep the original flip icon without a button frame */
-.queue-sort-button{width:auto;height:auto;padding:0;border:0;background:transparent;box-shadow:none;color:inherit;border-radius:0}
-.queue-sort-button:hover,.queue-sort-button:focus-visible{border:0;background:transparent;box-shadow:none}
-.queue-sort-button:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
-
 .action-rail-toggle-icon{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Balanced action-rail toggle button size */
@@ -1496,7 +890,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 }
 
 
-/* Ensure both labels and their values (including 'ไม่มี') are red */
+/* Ensure both labels and their values (including 'เนเธกเนเธกเธต') are red */
 .encounter-summary .summary-line.summary-alert-line>span,
 .encounter-summary .summary-line.summary-alert-line>span b{
   color:#dc2626;
@@ -1535,134 +929,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   border-color:#60a5fa;
 }
 
-/* Per-patient Fin / Rej queue controls */
-.queue-row-wrap{display:flex;flex-direction:column;gap:4px;padding:5px 6px;border-bottom:1px solid #e8edf2;background:#fff}
-.queue-row-wrap.selected{background:#f1f7ff;box-shadow:inset 3px 0 #2563eb}
-.queue-row-wrap .queue-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:6px;width:100%;padding:3px 0;border:0;background:transparent}
-.queue-row-wrap .queue-row.active,.queue-row-wrap .queue-row:hover{background:transparent;box-shadow:none}
-.queue-row-wrap .queue-patient{display:flex;flex-direction:column;min-width:0}
-.queue-row-wrap .queue-patient small,.queue-row-wrap .queue-time small{color:#64748b;font-size:10px}
-.queue-row-wrap .queue-time{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
-.queue-row-actions{display:flex;justify-content:flex-end;gap:5px}
-.queue-row-actions button{min-width:43px;min-height:23px;padding:2px 9px;border:1px solid;border-radius:4px;font-size:10px;font-weight:750}
-.queue-action-fin{border-color:#15803d!important;background:#f0fdf4!important;color:#166534!important}
-.queue-action-fin:hover{background:#dcfce7!important}
-.queue-action-rej{border-color:#dc2626!important;background:#fef2f2!important;color:#b91c1c!important}
-.queue-action-rej:hover{background:#fee2e2!important}
-.queue-status{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700}
-.queue-status.finished{background:#dcfce7;color:#166534}
-.queue-status.rejected{background:#fee2e2;color:#b91c1c}
-
-/* Refined compact queue cards and clear per-patient actions */
-.queue-table-body{display:flex;flex-direction:column;gap:6px}
-.queue-row-wrap{
-  padding:7px 8px 6px;
-  border:1px solid #e5eaf0;
-  border-radius:7px;
-  background:#fff;
-  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
-}
-.queue-row-wrap:hover{border-color:#bfdbfe;background:#fbfdff}
-.queue-row-wrap.selected{
-  border-color:#93c5fd;
-  background:#eff6ff;
-  box-shadow:inset 3px 0 #2563eb;
-}
-.queue-row-wrap .queue-row{
-  grid-template-columns:34px minmax(0,1fr) auto;
-  align-items:center;
-  gap:7px;
-  min-height:39px;
-  padding:0 0 5px;
-  border-bottom:1px solid #edf1f5;
-  color:#1f2937;
-}
-.queue-row-wrap .queue-number{
-  display:grid;
-  min-width:31px;
-  min-height:25px;
-  place-items:center;
-  border-radius:5px;
-  background:#eef2f7;
-  color:#334155;
-  font-size:10px;
-  font-weight:800;
-}
-.queue-row-wrap.selected .queue-number{background:#dbeafe;color:#1d4ed8}
-.queue-row-wrap .queue-patient strong{font-size:11px;font-weight:750;line-height:1.35}
-.queue-row-wrap .queue-patient small{font-size:10px;line-height:1.35}
-.queue-row-wrap .queue-time strong{color:#111827;font-size:11px;font-weight:750}
-.queue-row-wrap .queue-time small{font-size:9px}
-.queue-row-actions{display:flex;gap:6px;padding-top:6px}
-.queue-row-actions button{flex:1;min-height:25px;border-radius:5px;font-size:10px;font-weight:800;transition:background .15s ease,border-color .15s ease}
-.queue-action-fin{border-color:#86c99c!important;background:#f0fdf4!important;color:#166534!important}
-.queue-action-rej{border-color:#f2a4a4!important;background:#fff5f5!important;color:#b91c1c!important}
-.queue-row-actions button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-.queue-status{display:inline-flex;align-items:center;justify-content:center;min-height:24px;margin-top:5px}
-
-
-/* Compact Fin / Rej controls so they don't dominate each queue card */
-.queue-table-body{gap:4px}
-.queue-row-wrap{padding:4px 6px 3px}
-.queue-row-wrap .queue-row{min-height:32px;padding:0 0 3px;gap:5px}
-.queue-row-actions{justify-content:flex-end;gap:4px;padding-top:3px}
-.queue-row-actions button{flex:0 0 34px;width:34px;min-width:34px;min-height:19px;height:19px;padding:1px 4px;border-radius:4px;font-size:9px;line-height:1;font-weight:750}
-.queue-status{min-height:19px;margin-top:2px;padding:1px 5px;font-size:9px}
-
-
-/* Lift the compact Fin / Rej controls closer to the patient details */
-.queue-row-actions{padding-top:0;margin-top:-3px}
-.queue-row-wrap .queue-row{padding-bottom:2px}
-
-
-/* Use a subtle neutral selection state for the active patient queue */
-.queue-row-wrap.selected{
-  border-color:#d1d5db;
-  background:#f3f4f6;
-  box-shadow:inset 3px 0 #6b7280;
-}
-.queue-row-wrap.selected .queue-number{
-  background:#e5e7eb;
-  color:#374151;
-}
-
-
 /* Required-field marker for clinical notes */
 .required-star{color:#dc2626;font-size:16px;font-weight:900;line-height:1;margin-left:-3px}
-
-/* Placeholder layout for the remaining Doctor Station tabs */
-.other-tab-placeholder{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 116px);margin:8px 6px 0;background:#fff;border:1px solid #d5d5d5}
-.other-tab-panel{min-width:0;background:#fff}
-
-/* Shared PatientRail layout for Chemo, Assessment, and Follow-up tabs */
-.tab-patient-layout{
-    display:grid;
-    grid-template-columns:210px minmax(0,1fr);
-    gap:10px;
-    min-height:calc(100vh - 116px);
-    margin:8px 6px 0;
-    align-items:start;
-}
-.tab-patient-workspace{
-    min-width:0;
-    min-height:calc(100vh - 124px);
-    padding:12px;
-    background:#fff;
-    border:1px solid #d5d5d5;
-    border-radius:6px;
-}
-.tab-patient-heading{
-    color:#1e3a5f;
-    font-size:16px;
-    font-weight:800;
-    padding:0 0 10px;
-    border-bottom:1px solid #e5eaf0;
-}
-@media(max-width:900px){
-    .tab-patient-layout{grid-template-columns:minmax(0,1fr)}
-    .tab-patient-workspace{min-height:360px}
-}
-
 
 /* Page navigation links shared with the separated patient pages */
 .doctor-tabs{display:flex;align-items:stretch;gap:0;min-height:42px;padding:0 14px;background:#f3f3f3;border-bottom:1px solid #cfcfcf;overflow-x:auto}

@@ -1,0 +1,297 @@
+@inject Microsoft.JSInterop.IJSRuntime JS
+
+<div class="chemo-workspace">
+    <div class="chemo-commandbar" aria-label="คำสั่งหลัก">
+        <button class="cmd-item cmd-new" type="button" disabled title="สร้างใหม่" aria-label="สร้างใหม่"><svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="cmd-item cmd-delete" type="button" @onclick="OpenGeneralCancelDialog" title="ยกเลิก" aria-label="ยกเลิก"><svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg></button>
+        <button class="cmd-item" @onclick="SaveDraft" title="บันทึกข้อมูล"><svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>บันทึกข้อมูล</span></button>
+        <button class="cmd-item" type="button" disabled title="ย้อนกลับ" aria-label="ย้อนกลับ"><svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6M3 13a9 9 0 1 1 2.6 6.4"/></svg></button>
+        <button class="cmd-item" type="button" disabled title="รีเฟรช" aria-label="รีเฟรช"><svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 17.5 6.5L20 12M4 12l2.5 5.5A7 7 0 0 0 18.4 15"/></svg></button>
+        <span class="command-divider"></span>
+        <button class="cmd-item" @onclick="ReceiveOrder" title="รับ Order"><svg class="cmd-icon cmd-green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>รับ Order</span></button>
+        <button class="cmd-item" type="button" disabled title="ยกเลิกรับ Order"><svg class="cmd-icon cmd-red" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg><span>ยกเลิกรับ Order</span></button>
+        <button class="cmd-item" @onclick="CloseCase" title="ปิดเคส"><svg class="cmd-icon cmd-green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>ปิดเคส</span></button>
+        <button class="cmd-item" @onclick="CancelCloseCase" disabled="@(!CaseClosed)" title="ยกเลิกปิดเคส"><svg class="cmd-icon cmd-red" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 14 6-6m-6 0 6 6"/><circle cx="12" cy="12" r="9"/></svg><span>ยกเลิกปิดเคส</span></button>
+        <button class="cmd-item" type="button" disabled title="รับ Order และปิดเคส"><svg class="cmd-icon cmd-green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>รับ Order,ปิดเคส</span></button>
+        <span class="command-divider"></span>
+        <button class="cmd-item" @onclick="PrintChemoOrder" title="พิมพ์ Order ยาเคมี"><svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg><span>พิมพ์ Order ยาเคมี</span></button>
+        <button class="cmd-item" @onclick="ToggleLabs" title="ดูผล LAB"><svg class="cmd-icon cmd-info" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5.5 9A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 10V3"/><path d="M8 16h8"/></svg><span>@(ShowLabs ? "ซ่อนผล LAB" : "ดูผล LAB")</span></button>
+        <button class="cmd-item" @onclick="ReOrder" title="Re Order"><svg class="cmd-icon cmd-green" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 17.5 6.5L20 12M4 12l2.5 5.5A7 7 0 0 0 18.4 15"/></svg><span>Re Order</span></button>
+        <button class="cmd-item cmd-print-menu" type="button" disabled title="พิมพ์"><svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg><span>พิมพ์</span><span class="cmd-caret">▾</span></button>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ActionNotice))
+    {
+        <div class="chemo-notice" role="status"><span>@ActionNotice</span><button class="notice-close" @onclick="ClearNotice" aria-label="ปิดข้อความ">×</button></div>
+    }
+
+    @if (ShowCancelDialog)
+    {
+        <div class="status-dialog-backdrop">
+            <section class="status-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title">
+                <h2 id="cancel-dialog-title">ยืนยันการยกเลิก</h2>
+                <p>กรุณาระบุเหตุผลในการยกเลิก เพื่อบันทึกไว้ในประวัติการดำเนินการ</p>
+                <label>เหตุผลในการยกเลิก <em class="required-mark">*</em>
+                    <textarea @bind="CancellationReason" rows="4" placeholder="ระบุเหตุผลในการยกเลิก..."></textarea>
+                </label>
+                <div class="status-dialog-actions">
+                    <button @onclick="CloseCancelDialog">กลับ</button>
+                    <button class="btn-primary" @onclick="ConfirmGeneralCancel">ยืนยันยกเลิก</button>
+                </div>
+            </section>
+        </div>
+    }
+
+    <div class="chemo-layout">
+        <main class="chemo-content">
+            <section class="chemo-card">
+                <div class="card-title"><div><h2>ข้อมูลร่างกายและผลตรวจ</h2></div></div>
+                <div class="measurement-grid">
+                    <label>น้ำหนัก (กก.)<input @bind="Weight" inputmode="decimal" /></label>
+                    <label>ส่วนสูง (ซม.)<input @bind="Height" inputmode="decimal" /></label>
+                    <label>BMI<input value="21.88" readonly /></label>
+                    <label>BSA<input value="1.58" readonly /></label>
+                    <label>Creatinine Serum<input @bind="Creatinine" inputmode="decimal" /></label>
+                    <label>วันที่ผลตรวจ<input type="date" @bind="LabDate" /></label>
+                    <label>INR<input inputmode="decimal" /></label>
+                    <label>FBS<input inputmode="decimal" /></label>
+                    <label>HbA1C<input inputmode="decimal" /></label>
+                    <label>Creatinine Serum ที่ใช้<input inputmode="decimal" /></label>
+                    <label>GFR (Ccr)<input inputmode="decimal" /></label>
+                </div>
+                @if (ShowLabs)
+                {
+                    <div class="lab-result-panel">
+                        <div><strong>ผลตรวจทางห้องปฏิบัติการ</strong></div>
+                    </div>
+                }
+            </section>
+
+            <section class="chemo-card">
+                <div class="card-title"><div><h2>รายละเอียดเอกสารและแผนการรักษา</h2></div></div>
+                <div class="order-fields">
+                    <label>เลขที่เอกสาร<input @bind="DocumentNumber" /></label>
+                    <label>วันเวลาเอกสาร<input type="datetime-local" @bind="DocumentDate" /></label>
+                    <label>Cycle<input @bind="Cycle" /></label>
+                    <label>Protocol<select class="protocol-select" @bind="Protocol"><option value="">เลือก Protocol</option><option>Protocol A</option><option>Protocol B</option></select></label>
+                    <label><span>แพทย์ผู้สั่ง <em class="required-mark">*</em></span><select class="required-doctor-select" @bind="OrderingDoctor"><option value="">เลือกแพทย์</option><option>แพทย์ผู้สั่ง</option></select></label>
+                    <label>ผู้บันทึก<input value="นาย admXX 131 [soft131]" readonly /></label>
+                    <label>ความเร่งด่วน<select class="urgency-select" @bind="Urgency"><option>ปกติ</option><option>ด่วน</option><option>ด่วนมาก</option></select></label>
+                    <label class="inline-check"><input type="checkbox" @bind="NonProtocol" /> Non Protocol</label>
+                    <label class="field-wide">Rx Note<input @bind="RxNote" placeholder="บันทึกหมายเหตุของคำสั่งยา" /></label>
+                    <label>เวลาบันทึก<input type="datetime-local" @bind="RecordedAt" /></label>
+                    <label>หน่วยงานที่บันทึก<input value="ห้องบัตร (เวชระเบียน) [00002]" readonly /></label>
+                </div>
+            </section>
+
+            <section class="chemo-card order-editor">
+                <div class="card-title order-editor-title"><div><h2>บันทึกคำสั่งการรักษา</h2></div><button class="btn-primary btn-order-submit" @onclick="AddOrder">Order</button></div>
+                <textarea @bind="OrderNote" aria-label="รายละเอียดคำสั่งเคมีบำบัด" placeholder="พิมพ์รายละเอียดคำสั่งการรักษา..."></textarea>
+            </section>
+
+            <section class="order-status-grid">
+                <article class="status-card received-card">
+                    <div class="status-title"><span class="status-indicator"></span><h3>รับ Order</h3><b>@(OrderReceived ? "รับแล้ว" : "รอดำเนินการ")</b></div>
+                    @foreach (var entry in StatusHistory.Where(x => x.Category == "รับ Order").OrderByDescending(x => x.At))
+                    {
+                        <div class="status-history-entry">
+                            <strong>@entry.Action</strong>
+                            <span>ผู้ดำเนินการ: @entry.User</span>
+                            <time>@entry.At.ToString("dd/MM/yyyy HH:mm:ss")</time>
+                        </div>
+                    }
+                </article>
+                <article class="status-card closed-card">
+                    <div class="status-title"><span class="status-indicator"></span><h3>ปิดเคส</h3><b>@(CaseClosed ? "ปิดเคสแล้ว" : "รอดำเนินการ")</b></div>
+                    @foreach (var entry in StatusHistory.Where(x => x.Category == "ปิดเคส").OrderByDescending(x => x.At))
+                    {
+                        <div class="status-history-entry">
+                            <strong>@entry.Action</strong>
+                            <span>ผู้ดำเนินการ: @entry.User</span>
+                            <time>@entry.At.ToString("dd/MM/yyyy HH:mm:ss")</time>
+                            @if (!string.IsNullOrWhiteSpace(entry.Reason))
+                            {
+                                <span>เหตุผล: @entry.Reason</span>
+                            }
+                        </div>
+                    }
+                </article>
+                <article class="status-card cancelled-card">
+                    <div class="status-title"><span class="status-indicator"></span><h3>ยกเลิก / ยกเลิกปิดเคส</h3><b>@(CaseCancelled ? "ยกเลิกแล้ว" : "รอดำเนินการ")</b></div>
+                    @foreach (var entry in StatusHistory.Where(x => x.Category == "ยกเลิก").OrderByDescending(x => x.At))
+                    {
+                        <div class="status-history-entry">
+                            <strong>@entry.Action</strong>
+                            <span>ผู้ยกเลิก: @entry.User</span>
+                            <time>@entry.At.ToString("dd/MM/yyyy HH:mm:ss")</time>
+                            <span>เหตุผล: @(string.IsNullOrWhiteSpace(entry.Reason) ? "—" : entry.Reason)</span>
+                        </div>
+                    }
+                </article>
+            </section>
+
+
+        </main>
+
+        <aside class="payment-card">
+            <div class="payment-heading"><span>฿</span><div><h2>สรุปค่าใช้จ่าย</h2></div></div>
+            <div class="payment-lines">
+                <label>ผู้ป่วยต้องชำระ<strong>0.00</strong></label>
+                <label>ชำระแล้ว<strong>0.00</strong></label>
+                <label>ค่าใช้จ่ายรวม<strong>0.00</strong></label>
+                <label>ส่วนลด<strong>0.00</strong></label>
+                <label>เบิกได้<strong>0.00</strong></label>
+                <label>เบิกไม่ได้<strong>0.00</strong></label>
+            </div>
+            <div class="payment-total"><span>ค้างชำระ</span><strong>0.00</strong></div>
+        </aside>
+
+        <section class="chemo-card medication-card">
+            <div class="medication-heading"><div><span class="medication-icon">Rx</span><div><h2>รายการสั่งยา</h2></div></div><button class="btn-primary" @onclick="OpenCpoe">สร้างใบยาจาก CPOE</button></div>
+            <div class="medication-tools">
+                <button @onclick="OpenCertificate">ออกหนังสือรับรองยา</button>
+                <button @onclick="OpenPrecautions">ดูข้อควรระวังในการใช้ยา</button>
+                <button @onclick="PrintMar">พิมพ์ใบ MAR ยาตามบำบัด</button>
+                <button @onclick="EditCharges">แก้ไขหัตถการ/ค่าใช้จ่ายอื่น</button>
+            </div>
+            @if (ShowToolPanel)
+            {
+                <div class="tool-panel"><strong>@ToolPanelTitle</strong><button @onclick="CloseToolPanel">ปิด</button></div>
+            }
+            <div class="prescription-layout">
+                <aside class="prescription-list"><h3>ใบสั่งยา</h3><div class="prescription-placeholder">ยังไม่มีใบสั่งยา</div></aside>
+                <div class="prescription-table-wrap">
+                    <div class="table-heading"><h3>รายการยาและค่าใช้จ่าย</h3><span>@OrderItems.Count รายการ</span></div>
+                    <div class="table-scroll"><table>
+                        <thead><tr><th>ลำดับ</th><th>รหัส</th><th>รายการ</th><th>วิธีใช้</th><th>หน่วยที่ใช้</th><th>จำนวน</th><th>ราคา</th><th>รวม</th><th>เบิกได้</th><th>เบิกไม่ได้</th><th>ส่วนลด</th><th>การชำระเงิน</th><th>สิทธิที่ใช้</th></tr></thead>
+                        <tbody>
+                            @if (OrderItems.Count == 0)
+                            {
+                                <tr><td colspan="13" class="empty-row">ยังไม่มีรายการยา กรุณาสร้างใบสั่งยาจาก CPOE</td></tr>
+                            }
+                            else
+                            {
+                                @foreach (var item in OrderItems.Select((value, index) => new { value, index }))
+                                {
+                                    <tr><td>@(item.index + 1)</td><td>—</td><td>@item.value</td><td>ตามแพทย์สั่ง</td><td>รายการ</td><td>1</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>รอชำระ</td><td>—</td></tr>
+                                }
+                            }
+                        </tbody>
+                    </table></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+@code {
+    private string ActionNotice = string.Empty;
+    private string Weight = "56.00";
+    private string Height = "160.00";
+    private string Creatinine = string.Empty;
+    private DateTime? LabDate;
+    private string DocumentNumber = string.Empty;
+    private DateTime? DocumentDate;
+    private string Cycle = string.Empty;
+    private string Protocol = string.Empty;
+    private string OrderingDoctor = string.Empty;
+    private string Urgency = "ปกติ";
+    private bool NonProtocol;
+    private string RxNote = string.Empty;
+    private DateTime? RecordedAt;
+    private string OrderNote = string.Empty;
+    private bool ShowLabs;
+    private bool OrderReceived;
+    private bool CaseClosed;
+    private bool CaseCancelled;
+    private string CancellationReason = string.Empty;
+    private bool ShowCancelDialog;
+    // Prototype operator identity; replace with the authenticated HIS user when login integration is available.
+    private string CurrentOperator = "นาย admXX 131 [soft131]";
+    private List<StatusHistoryEntry> StatusHistory = new();
+    private bool ShowToolPanel;
+    private string ToolPanelTitle = string.Empty;
+    private List<string> OrderItems = new();
+
+    private void SaveDraft() => Notify("บันทึกข้อมูลฉบับร่างเรียบร้อย");
+    private void ReceiveOrder()
+    {
+        OrderReceived = true;
+        CaseCancelled = false;
+        RecordStatus("รับ Order", "รับ Order แล้ว");
+        Notify("เปลี่ยนสถานะเป็นรับ Order แล้ว");
+    }
+    private void OpenGeneralCancelDialog()
+    {
+        CancellationReason = string.Empty;
+        ShowCancelDialog = true;
+    }
+    private void CloseCancelDialog() => ShowCancelDialog = false;
+    private void CancelCloseCase()
+    {
+        if (!CaseClosed)
+        {
+            Notify("ยังไม่มีการปิดเคสที่ต้องยกเลิก");
+            return;
+        }
+        CaseClosed = false;
+        CaseCancelled = true;
+        RecordStatus("ยกเลิก", "ยกเลิกปิดเคส — เปิดให้แก้ไขต่อ", "เปิดเคสกลับมาเพื่อแก้ไขข้อมูลต่อ");
+        Notify("ยกเลิกการปิดเคสแล้ว สามารถแก้ไขข้อมูลต่อได้");
+    }
+    private void ConfirmGeneralCancel()
+    {
+        if (string.IsNullOrWhiteSpace(CancellationReason))
+        {
+            Notify("กรุณาระบุเหตุผลก่อนยกเลิกรายการ");
+            return;
+        }
+        RecordStatus("ยกเลิก", "ยกเลิกรายการ", CancellationReason.Trim());
+        CancellationReason = string.Empty;
+        ShowCancelDialog = false;
+        Notify("บันทึกการยกเลิกรายการแล้ว");
+    }
+    private async Task PrintChemoOrder() { Notify("เปิดหน้าต่างพิมพ์ Order ยาเคมี"); await JS.InvokeVoidAsync("window.print"); }
+    private void ToggleLabs() => ShowLabs = !ShowLabs;
+    private void ReOrder() { if (OrderItems.Count > 0) { OrderNote = OrderItems[^1]; Notify("นำรายละเอียด Order ล่าสุดกลับมาให้แล้ว"); } else Notify("ยังไม่มี Order ก่อนหน้า"); }
+    private void AddOrder() { if (string.IsNullOrWhiteSpace(OrderNote)) { Notify("กรุณากรอกรายละเอียดคำสั่งก่อนกด Order"); return; } OrderItems.Add(OrderNote.Trim()); OrderNote = string.Empty; Notify("เพิ่มคำสั่งเข้าสู่รายการแล้ว"); }
+    private void CloseCase()
+    {
+        CaseClosed = true;
+        CaseCancelled = false;
+        RecordStatus("ปิดเคส", "ปิดเคสแล้ว");
+        Notify("ปิดเคสแล้ว");
+    }
+    private void RecordStatus(string category, string action, string reason = "")
+    {
+        StatusHistory.Add(new StatusHistoryEntry
+        {
+            Category = category,
+            Action = action,
+            User = CurrentOperator,
+            At = DateTime.Now,
+            Reason = reason
+        });
+    }
+    private sealed class StatusHistoryEntry
+    {
+        public string Category { get; set; } = string.Empty;
+        public string Action { get; set; } = string.Empty;
+        public string User { get; set; } = string.Empty;
+        public DateTime At { get; set; }
+        public string Reason { get; set; } = string.Empty;
+    }
+    private void OpenCpoe()
+    {
+        ShowToolPanel = false;
+        ActionNotice = string.Empty;
+    }
+    private void OpenCertificate() => OpenTool("หนังสือรับรองยา");
+    private void OpenPrecautions() => OpenTool("ข้อควรระวังในการใช้ยา");
+    private async Task PrintMar() { Notify("เปิดหน้าต่างพิมพ์ใบ MAR"); await JS.InvokeVoidAsync("window.print"); }
+    private void EditCharges() => OpenTool("แก้ไขหัตถการ/ค่าใช้จ่ายอื่น");
+    private void OpenTool(string title) { ToolPanelTitle = title; ShowToolPanel = true; }
+    private void CloseToolPanel() => ShowToolPanel = false;
+    private void ClearNotice() => ActionNotice = string.Empty;
+    private void Notify(string message) => ActionNotice = message;
+}

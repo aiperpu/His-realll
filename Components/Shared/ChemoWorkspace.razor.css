@@ -1,0 +1,513 @@
+﻿/* Chemotherapy workspace โ€” rebuilt cleanly after removing the previous UI */
+.chemo-workspace{--c-navy:#173b63;--c-blue:#2563a6;--c-sky:#eaf4fc;--c-bg:#f4f7fb;--c-line:#d9e2ec;--c-text:#172b3d;--c-muted:#536779;display:flex;flex-direction:column;gap:12px;min-width:0;color:var(--c-text);font-size:13px;line-height:1.45}
+.chemo-workspace *{box-sizing:border-box}
+.chemo-workspace button,.chemo-workspace input,.chemo-workspace select,.chemo-workspace textarea{font:inherit}
+.chemo-workspace button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 11px;border:1px solid #cbd7e3;border-radius:6px;background:#fff;color:#1d3449;font-size:12px;font-weight:650;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.chemo-workspace button:hover:not(:disabled){border-color:#8eb5d7;background:#edf6fd;color:#124b7d}
+.chemo-workspace button:focus-visible,.chemo-workspace input:focus-visible,.chemo-workspace select:focus-visible,.chemo-workspace textarea:focus-visible{outline:3px solid #8ac5f0;outline-offset:2px}
+.chemo-workspace button:disabled{cursor:not-allowed;opacity:.45}
+
+.payment-heading,.medication-heading,.medication-heading>div{display:flex;align-items:center;gap:10px}
+
+.card-title h2,.medication-heading h2,.payment-heading h2{margin:0}
+
+
+
+
+
+.chemo-commandbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px;background:#fff;border:1px solid var(--c-line);border-radius:8px}
+.chemo-commandbar button{min-height:34px;padding:6px 9px;font-size:11px}
+.btn-primary{border-color:var(--c-blue);background:var(--c-blue);color:#fff}
+.btn-primary:hover{border-color:#174d7e!important;background:#174d7e!important;color:#fff!important}
+.command-divider{width:1px;height:24px;margin:0 3px;background:var(--c-line)}
+.chemo-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid #b8d9ef;border-radius:6px;background:#eff8ff;color:#174b73;font-size:12px}
+.chemo-workspace .notice-close{min-height:24px;padding:0 6px;border:0;background:transparent;font-size:18px}
+.chemo-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;align-items:start;gap:12px}
+.chemo-content{display:flex;flex-direction:column;gap:11px;min-width:0}
+.chemo-card,.payment-card{min-width:0;border:1px solid var(--c-line);border-radius:8px;background:#fff}
+.chemo-card{padding:12px}
+.card-title{display:flex;align-items:center;gap:9px;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid #e8eef4}
+
+.card-title h2,.medication-heading h2,.payment-heading h2{color:var(--c-navy);font-size:13px;font-weight:800}
+
+.measurement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 10px}
+.chemo-workspace label{display:flex;flex-direction:column;gap:4px;min-width:0;color:#31485d;font-size:11px;font-weight:650}
+.chemo-workspace input,.chemo-workspace select{width:100%;min-width:0;height:35px;padding:6px 8px;border:1px solid #cbd7e3;border-radius:5px;background:#fbfdff;color:#182f44;font-size:12px}
+.chemo-workspace input[readonly]{background:#f0f4f8;color:#4d6071}
+.order-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.order-fields .inline-check{display:flex;flex-direction:row;align-items:center;align-self:end;gap:8px;min-height:35px;padding:0 5px}
+.order-fields .inline-check input{width:16px;height:16px;accent-color:var(--c-blue)}
+.order-fields .field-wide{grid-column:span 2}
+.lab-result-panel,.tool-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;padding:10px 12px;border:1px solid #cfe2f2;border-radius:6px;background:#f3f9fe}
+.lab-result-panel>div{display:flex;flex-direction:column;gap:2px}
+.lab-result-panel strong,.tool-panel strong{font-size:12px;color:#1b4e79}
+
+.order-editor textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:10px;border:1px solid #b9d7ed;border-radius:6px;background:#f0f8ff;color:#172f43;font-size:12px}
+.order-editor textarea::placeholder{color:#72899e}
+
+
+
+.order-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.status-card{min-width:0;padding:10px 11px;border:1px solid var(--c-line);border-radius:7px;background:#fff}
+.status-title{display:flex;align-items:center;gap:7px}
+.status-title h3{margin:0;color:#243d53;font-size:12px;font-weight:800}
+.status-title b{margin-left:auto;color:#5b7184;font-size:10px;font-weight:650}
+.status-indicator{width:8px;height:8px;border-radius:50%;background:#24945f}
+.closed-card .status-indicator{background:#347fc1}.cancelled-card .status-indicator{background:#c24c4c}
+
+
+.medication-card{padding:0;overflow:hidden}
+.medication-heading{justify-content:space-between;padding:11px 12px;border-bottom:1px solid var(--c-line)}
+.medication-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#eaf3fb;color:var(--c-blue);font-size:12px;font-weight:850}
+.medication-heading .btn-primary{font-size:11px}
+.medication-tools{display:flex;flex-wrap:wrap;gap:6px;padding:9px 11px;border-bottom:1px solid #e8eef4;background:#fbfdff}
+.medication-tools button{min-height:32px;padding:5px 8px;font-size:10px}
+.tool-panel{margin:9px 11px}
+
+.prescription-layout{display:grid;grid-template-columns:155px minmax(0,1fr);min-height:170px}
+.prescription-list{border-right:1px solid var(--c-line);background:#f8fafc}
+.prescription-list h3,.table-heading h3{margin:0;color:#2b4358;font-size:11px;font-weight:800}
+.prescription-list h3{padding:10px;border-bottom:1px solid var(--c-line)}
+.prescription-placeholder{display:grid;place-items:center;min-height:125px;padding:10px;color:#7c8d9b;font-size:10px;text-align:center}
+.prescription-table-wrap{min-width:0}
+.table-heading{display:flex;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid #e8eef4}
+.table-heading span{color:var(--c-muted);font-size:10px}
+.table-scroll{max-width:100%;overflow:auto}
+.chemo-workspace table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:10px}
+.chemo-workspace th{padding:9px 8px;background:#f1f6fa;color:#354d62;text-align:center;font-weight:750;border-bottom:1px solid #dce6ef}
+.chemo-workspace td{padding:9px 8px;border-bottom:1px solid #edf1f5;color:#2e4356}
+.chemo-workspace .empty-row{height:100px;text-align:center;color:#75899b}
+.payment-card{position:sticky;top:12px;padding:13px}
+.payment-heading{padding-bottom:12px;border-bottom:1px solid #e7edf3}
+.payment-heading>span{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#eaf3fb;color:var(--c-blue);font-weight:850}
+.payment-lines{display:flex;flex-direction:column;gap:0;padding:7px 0}
+.payment-lines label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #edf1f5;color:#4b6072;font-size:11px;font-weight:550}
+.payment-lines strong{color:#1d3449;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.payment-total{display:flex;align-items:center;justify-content:space-between;margin-top:3px;padding:12px 10px;border:1px solid #f0cccc;border-radius:6px;background:#fff7f7;color:#a12d2d;font-size:12px;font-weight:800}
+.payment-total strong{font-size:17px;font-variant-numeric:tabular-nums}
+
+@media(max-width:1150px){.chemo-layout{grid-template-columns:minmax(0,1fr) 215px}.measurement-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.order-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.chemo-layout{grid-template-columns:1fr}.payment-card{position:static}.payment-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.payment-heading{grid-column:1/-1}}
+@media(max-width:600px){.measurement-grid,.order-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.order-fields .field-wide{grid-column:span 2}.order-status-grid{grid-template-columns:1fr}.prescription-layout{grid-template-columns:1fr}.prescription-list{border-right:0;border-bottom:1px solid var(--c-line)}.prescription-placeholder{min-height:65px}.payment-lines{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.chemo-workspace button{transition:none}}
+/* SoftCon HIS visual refinement */
+.chemo-workspace{--c-navy:#1e3a5f;--c-blue:#2563eb;--c-sky:#eaf2ff;--c-bg:#f5f8fc;--c-line:#d8e2ee;--c-text:#172b45;--c-muted:#52657b;gap:10px;font-size:14px;line-height:1.5}
+.chemo-workspace button{min-height:38px;padding:8px 12px;border-radius:7px;font-size:13px}
+.chemo-commandbar{gap:7px;padding:10px;background:#f8fbff;border-color:#d6e3f2}
+.chemo-commandbar button{min-height:38px;font-size:12px}
+.chemo-card,.payment-card{border-color:#d7e2ef;border-radius:9px;box-shadow:0 1px 3px rgba(30,58,95,.045)}
+.chemo-card{padding:14px}
+.card-title{margin-bottom:13px;padding:0 0 10px;border-bottom:1px solid #e4ebf4}
+
+.card-title h2,.medication-heading h2,.payment-heading h2{font-size:15px;color:#1e3a5f}
+.chemo-workspace label{gap:5px;color:#263d58;font-size:12px;font-weight:700}
+.chemo-workspace input,.chemo-workspace select{height:38px;padding:7px 10px;border-color:#cbd8e7;border-radius:7px;background:#fff;font-size:13px}
+.chemo-workspace input[readonly]{background:#f1f5f9}
+.measurement-grid,.order-fields{gap:11px 12px}
+.order-editor textarea{min-height:125px;border-color:#b9d2f4;border-radius:8px;background:#eff6ff;font-size:13px}
+.order-status-grid{gap:10px}
+.status-card{padding:12px;border-radius:8px;background:#f8fbff}
+.status-title h3{font-size:13px}
+
+.medication-heading{padding:13px 14px}
+.medication-tools{padding:10px 12px;background:#f8fbff}
+.medication-tools button{min-height:36px;font-size:12px}
+.payment-card{padding:14px}
+.payment-lines label{font-size:12px}
+.payment-lines strong{font-size:13px}
+.payment-total{border-color:#f1d0d0;background:#fff8f8}
+
+@media print{.chemo-commandbar,.medication-tools,.payment-card,.chemo-notice{display:none!important}.chemo-layout{display:block}.chemo-card,.medication-card{break-inside:avoid}}
+
+/* Monochrome black SoftCon theme */
+.chemo-workspace{--c-navy:#111827;--c-blue:#242424;--c-sky:#eeeeee;--c-bg:#f4f4f4;--c-line:#d5d5d5;--c-text:#171717;--c-muted:#666;color:#171717}
+.chemo-workspace button{border-color:#bdbdbd;background:#fff;color:#171717}
+.chemo-workspace button:hover:not(:disabled){border-color:#333;background:#ededed;color:#000}
+.chemo-workspace button:focus-visible,.chemo-workspace input:focus-visible,.chemo-workspace select:focus-visible,.chemo-workspace textarea:focus-visible{outline-color:#555}
+.chemo-commandbar{background:#f5f5f5;border-color:#d0d0d0}
+.btn-primary{border-color:#171717;background:#171717;color:#fff}
+.btn-primary:hover{border-color:#000!important;background:#000!important;color:#fff!important}
+.command-divider{background:#c8c8c8}
+.chemo-notice{border-color:#ccc;background:#f5f5f5;color:#222}
+.chemo-card,.payment-card,.status-card{border-color:#d2d2d2;background:#fff}
+.card-title{border-bottom-color:#dedede}
+.medication-icon,.payment-heading>span{background:#ededed;color:#222}
+.card-title h2,.medication-heading h2,.payment-heading h2{color:#171717}
+.chemo-workspace label{color:#333}
+.chemo-workspace input,.chemo-workspace select{border-color:#c8c8c8;background:#fff;color:#171717}
+.chemo-workspace input[readonly]{background:#ededed;color:#555}
+.lab-result-panel,.tool-panel{border-color:#d2d2d2;background:#f5f5f5}
+.lab-result-panel strong,.tool-panel strong{color:#222}
+.order-editor textarea{border-color:#bdbdbd;background:#f5f5f5;color:#171717}
+.order-editor textarea::placeholder{color:#777}
+.status-card{background:#f8f8f8}
+.status-title h3,.prescription-list h3,.table-heading h3{color:#222}
+.status-title b{color:#555}
+.medication-heading{border-bottom-color:#ddd}
+.medication-tools{border-bottom-color:#ddd;background:#f5f5f5}
+.prescription-list{background:#f5f5f5}
+.prescription-list h3,.table-heading{border-bottom-color:#ddd}
+.chemo-workspace th{background:#ededed;color:#222;border-bottom-color:#d0d0d0}
+.chemo-workspace td{color:#333;border-bottom-color:#e5e5e5}
+.payment-heading{border-bottom-color:#ddd}
+.payment-lines label{border-bottom-color:#e5e5e5;color:#555}
+.payment-lines strong{color:#171717}
+.payment-total{border-color:#bdbdbd;background:#ededed;color:#171717}
+.status-indicator,.closed-card .status-indicator,.cancelled-card .status-indicator{background:#777}
+
+/* Required ordering doctor field */
+.chemo-workspace .required-mark{color:#dc2626;font-style:normal;font-weight:900}
+.chemo-workspace select.required-doctor-select{background:#eaf2ff;border-color:#8bb7f0;color:#172b45}
+.chemo-workspace select.required-doctor-select:focus{border-color:#2563eb;outline:3px solid #bfdbfe;outline-offset:1px}
+
+/* Light blue treatment order text area */
+.chemo-workspace .order-editor textarea{background:#eaf2ff;border-color:#8bb7f0;color:#172b45}
+.chemo-workspace .order-editor textarea::placeholder{color:#647b98}
+.chemo-workspace .order-editor textarea:focus{border-color:#2563eb;outline:3px solid #bfdbfe;outline-offset:1px}
+
+/* Move dropdown chevrons inward from the right edge */
+.chemo-workspace select.protocol-select,
+.chemo-workspace select.required-doctor-select,
+.chemo-workspace select.urgency-select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:14px;
+}
+
+/* Align Order action at the top-right of the treatment order card */
+.chemo-workspace .order-editor-title{justify-content:space-between;align-items:center}
+.chemo-workspace .order-editor-title .btn-primary{margin-left:auto;flex:0 0 auto}
+.chemo-workspace .payment-total{border-color:#f0b4b4;background:#fff1f1;color:#b42318}
+.chemo-workspace .payment-total strong{color:#dc2626}
+
+
+/* Status audit history */
+.chemo-workspace .status-card{display:flex;flex-direction:column;gap:8px;min-width:0}
+.chemo-workspace .status-history-entry{display:flex;flex-direction:column;gap:3px;padding:8px 9px;border-top:1px solid #dedede;background:#f5f5f5;border-radius:5px;color:#333;font-size:11px;overflow-wrap:anywhere}
+.chemo-workspace .status-history-entry strong{color:#171717;font-size:11px}
+.chemo-workspace .status-history-entry time{color:#666;font-size:10px;font-variant-numeric:tabular-nums}
+
+
+
+
+/* Cancellation reason is requested only after the cancel action is clicked */
+.chemo-workspace .status-dialog-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.48)}
+.chemo-workspace .status-dialog{width:min(100%,460px);padding:20px;border:1px solid #cfcfcf;border-radius:10px;background:#fff;box-shadow:0 18px 55px rgba(0,0,0,.24)}
+.chemo-workspace .status-dialog h2{margin:0 0 7px;color:#171717;font-size:17px}
+.chemo-workspace .status-dialog p{margin:0 0 15px;color:#555;font-size:12px}
+.chemo-workspace .status-dialog label{display:flex;flex-direction:column;gap:6px;color:#333;font-size:12px}
+.chemo-workspace .status-dialog textarea{width:100%;min-height:100px;resize:vertical;padding:9px;border:1px solid #bdbdbd;border-radius:6px;background:#fff;color:#171717;font:inherit}
+.chemo-workspace .status-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+
+/* Compact legacy HIS command toolbar layout */
+.chemo-workspace .chemo-commandbar{
+    display:flex;
+    align-items:center;
+    flex-wrap:nowrap;
+    gap:2px;
+    min-height:34px;
+    padding:3px 5px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    border:1px solid #bfc4ca;
+    border-radius:2px;
+    background:linear-gradient(#fafafa,#e9eaec);
+    box-shadow:inset 0 1px 0 #fff;
+    scrollbar-width:thin;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item{
+    display:inline-flex;
+    flex:0 0 auto;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    min-height:26px;
+    padding:2px 5px;
+    border:1px solid transparent;
+    border-radius:2px;
+    background:transparent;
+    color:#333;
+    font-size:10px;
+    font-weight:500;
+    line-height:1.15;
+    white-space:nowrap;
+    box-shadow:none;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item:hover:not(:disabled){
+    border-color:#aeb8c2;
+    background:linear-gradient(#fff,#e4edf5);
+    color:#111;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item:disabled{
+    opacity:.82;
+    cursor:default;
+    color:#555;
+}
+.chemo-workspace .cmd-icon{
+    display:inline-grid;
+    place-items:center;
+    flex:0 0 14px;
+    width:14px;
+    height:14px;
+    color:#47759a;
+    font-size:14px;
+    font-weight:800;
+    line-height:1;
+}
+.chemo-workspace .cmd-icon.cmd-green,
+.chemo-workspace .cmd-icon.cmd-red,
+.chemo-workspace .cmd-icon.cmd-info{
+    width:13px;
+    height:13px;
+    flex-basis:13px;
+    border:1px solid rgba(0,0,0,.22);
+    border-radius:50%;
+    color:transparent;
+    font-size:0;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.85),0 1px 1px rgba(0,0,0,.12);
+}
+.chemo-workspace .cmd-icon.cmd-green{background:linear-gradient(#a8ed9c,#37a92d)}
+.chemo-workspace .cmd-icon.cmd-red{background:linear-gradient(#ffb2a9,#d94135)}
+.chemo-workspace .cmd-icon.cmd-info{background:linear-gradient(#a9d8f5,#3189c7)}
+.chemo-workspace .chemo-commandbar .command-divider{
+    flex:0 0 1px;
+    width:1px;
+    height:20px;
+    margin:0 3px;
+    background:#c4c8cc;
+}
+.chemo-workspace .cmd-caret{margin-left:1px;color:#555;font-size:9px}
+
+/* Match the compact toolbar to the workspace monochrome visual style */
+.chemo-workspace .chemo-commandbar{
+    border-color:#d2d2d2;
+    border-radius:6px;
+    background:#f5f5f5;
+    box-shadow:none;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item{
+    min-height:28px;
+    padding:3px 6px;
+    border-radius:4px;
+    color:#222;
+    font-size:11px;
+    font-weight:600;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item:hover:not(:disabled){
+    border-color:#c8c8c8;
+    background:#e9e9e9;
+    color:#000;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item:disabled{
+    opacity:.72;
+    color:#555;
+}
+.chemo-workspace .cmd-icon{
+    color:#333;
+}
+.chemo-workspace .chemo-commandbar .command-divider{
+    background:#c9c9c9;
+}
+.chemo-workspace .cmd-caret{color:#333}
+
+/* Lucide-style toolbar SVG icons */
+.chemo-workspace .chemo-commandbar svg.cmd-icon{
+    display:block;
+    width:16px;
+    height:16px;
+    flex:0 0 16px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.chemo-workspace .chemo-commandbar svg.cmd-icon.cmd-green{color:#27833b}
+.chemo-workspace .chemo-commandbar svg.cmd-icon.cmd-red{color:#c43c35}
+.chemo-workspace .chemo-commandbar svg.cmd-icon.cmd-info{color:#555}
+
+/* Primary Order action */
+.chemo-workspace .order-editor-title .btn-order-submit{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-width:116px;
+    min-height:42px;
+    padding:0 20px;
+    border:1px solid #090909;
+    border-radius:8px;
+    background:linear-gradient(180deg,#303030 0%,#111 100%);
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.25px;
+    box-shadow:0 3px 0 #000,0 5px 12px rgba(0,0,0,.18);
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+    cursor:pointer;
+}
+.chemo-workspace .order-editor-title .btn-order-submit svg{
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    transition:transform .16s ease;
+}
+.chemo-workspace .order-editor-title .btn-order-submit:hover{
+    background:linear-gradient(180deg,#454545 0%,#171717 100%);
+    box-shadow:0 3px 0 #000,0 7px 16px rgba(0,0,0,.24);
+    transform:translateY(-1px);
+}
+.chemo-workspace .order-editor-title .btn-order-submit:hover svg{transform:translateX(3px)}
+.chemo-workspace .order-editor-title .btn-order-submit:active{
+    transform:translateY(2px);
+    box-shadow:0 1px 0 #000,0 2px 5px rgba(0,0,0,.16);
+}
+.chemo-workspace .order-editor-title .btn-order-submit:focus-visible{
+    outline:3px solid #9ca3af;
+    outline-offset:3px;
+}
+
+/* Compact Order button without arrow */
+.chemo-workspace .order-editor-title .btn-order-submit{
+    min-width:78px;
+    min-height:34px;
+    padding:0 14px;
+    border:1px solid #090909;
+    border-radius:6px;
+    background:linear-gradient(180deg,#303030 0%,#111 100%);
+    color:#fff;
+    font-size:13px;
+    font-weight:750;
+    letter-spacing:0;
+    box-shadow:0 2px 0 #000,0 3px 8px rgba(0,0,0,.15);
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.chemo-workspace .order-editor-title .btn-order-submit:hover{
+    background:linear-gradient(180deg,#454545 0%,#171717 100%);
+    box-shadow:0 2px 0 #000,0 5px 11px rgba(0,0,0,.2);
+    transform:translateY(-1px);
+}
+.chemo-workspace .order-editor-title .btn-order-submit:active{
+    transform:translateY(1px);
+    box-shadow:0 1px 0 #000,0 2px 4px rgba(0,0,0,.14);
+}
+
+/* Full-width medication and prescription workspace */
+.chemo-workspace .medication-card{
+    grid-column:1 / -1;
+    width:100%;
+    padding:0;
+    border:1px solid #cfcfcf;
+    border-radius:10px;
+    background:#fff;
+    overflow:hidden;
+}
+.chemo-workspace .medication-heading{
+    min-height:58px;
+    padding:12px 16px;
+    background:#f3f3f3;
+    border-bottom:1px solid #d8d8d8;
+}
+.chemo-workspace .medication-heading>div{gap:10px}
+.chemo-workspace .medication-icon{
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    background:#222;
+    color:#fff;
+    font-size:13px;
+}
+.chemo-workspace .medication-heading h2{font-size:16px;font-weight:800;color:#171717}
+.chemo-workspace .medication-heading .btn-primary{
+    min-height:34px;
+    padding:6px 13px;
+    border:1px solid #111;
+    border-radius:6px;
+    background:#171717;
+    color:#fff;
+    font-size:12px;
+}
+.chemo-workspace .medication-tools{
+    gap:8px;
+    padding:11px 15px;
+    background:#fafafa;
+    border-bottom:1px solid #e2e2e2;
+}
+.chemo-workspace .medication-tools button{
+    min-height:32px;
+    padding:6px 11px;
+    border:1px solid #d0d0d0;
+    border-radius:6px;
+    background:#fff;
+    color:#333;
+    font-size:11px;
+}
+.chemo-workspace .prescription-layout{
+    grid-template-columns:190px minmax(0,1fr);
+    min-height:210px;
+    background:#fff;
+}
+.chemo-workspace .prescription-list{
+    border-right:1px solid #dedede;
+    background:#f7f7f7;
+}
+.chemo-workspace .prescription-list h3{
+    padding:13px 14px;
+    color:#222;
+    font-size:12px;
+    border-bottom:1px solid #dedede;
+}
+.chemo-workspace .prescription-placeholder{
+    min-height:160px;
+    color:#777;
+    font-size:11px;
+}
+.chemo-workspace .prescription-table-wrap{min-width:0}
+.chemo-workspace .table-heading{
+    min-height:44px;
+    padding:11px 15px;
+    background:#fff;
+    border-bottom:1px solid #e2e2e2;
+}
+.chemo-workspace .table-heading h3{font-size:12px;color:#222}
+.chemo-workspace .table-heading span{font-size:11px;color:#666}
+.chemo-workspace .table-scroll{width:100%;overflow-x:auto}
+.chemo-workspace .prescription-table-wrap table{width:100%;min-width:950px;font-size:11px}
+.chemo-workspace .prescription-table-wrap th{
+    padding:11px 10px;
+    background:#f0f0f0;
+    color:#222;
+    font-size:10px;
+    border-bottom:1px solid #d4d4d4;
+}
+.chemo-workspace .prescription-table-wrap td{
+    padding:12px 10px;
+    color:#333;
+    font-size:11px;
+}
+.chemo-workspace .prescription-table-wrap .empty-row{
+    height:125px;
+    color:#777;
+    background:#fff;
+}
+@media(max-width:600px){
+    .chemo-workspace .prescription-layout{grid-template-columns:1fr}
+    .chemo-workspace .prescription-list{border-right:0;border-bottom:1px solid #dedede}
+}
+
+/* Keep payment summary in normal document flow; never cover lower content */
+.chemo-workspace .payment-card{
+    position:static !important;
+    top:auto !important;
+    align-self:start;
+}
