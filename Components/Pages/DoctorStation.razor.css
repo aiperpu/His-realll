@@ -1490,3 +1490,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   .doctor-tabs{padding:0 5px}
   .doctor-tabs button{padding:0 10px}
 }
+
+
+/* Registration-time sort control in today's queue */
+.queue-sort-control{display:inline-flex;align-items:center;gap:5px}
+.queue-sort-button{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;padding:0;border:1px solid #d8e0e9;border-radius:5px;background:#fff;color:#1e3a5f;cursor:pointer}
+.queue-sort-button:hover{background:#eef4fb;border-color:#9bb4d0}
+.queue-sort-button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}

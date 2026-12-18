@@ -62,25 +62,18 @@
                     {
                         <div class="queue-list-heading">
                         <strong>รายการผู้ป่วย</strong>
-                        <span>เรียงตามเวลาลงทะเบียน <Icon Name="arrow-down-wide-narrow" Size="12" /></span>
+                        <span class="queue-sort-control">เรียงตามเวลาลงทะเบียน <button type="button" class="queue-sort-button" title="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" aria-label="@(RegistrationSortDescending ? "เรียงจากเวลาเก่าไปใหม่" : "เรียงจากเวลาใหม่ไปเก่า")" @onclick="ToggleRegistrationSort"><Icon Name="@(RegistrationSortDescending ? "arrow-up" : "arrow-down")" Size="15" /></button></span>
                     </div>
                     <div class="queue-table">
                         <div class="queue-table-body">
-                            <button class="queue-row active">
-                                <span class="queue-number">Q01</span>
-                                <span class="queue-patient"><strong>สมชาย ใจดี</strong><small>HN000125 · ชาย</small></span>
-                                <span class="queue-time"><strong>08:15</strong><small>ลงทะเบียน 08:10</small></span>
-                            </button>
-                            <button class="queue-row">
-                                <span class="queue-number">Q02</span>
-                                <span class="queue-patient"><strong>สุดา แสงทอง</strong><small>HN000126 · หญิง</small></span>
-                                <span class="queue-time"><strong>08:22</strong><small>ลงทะเบียน 08:18</small></span>
-                            </button>
-                            <button class="queue-row">
-                                <span class="queue-number">Q03</span>
-                                <span class="queue-patient"><strong>วิชัย มั่นคง</strong><small>HN000127 · ชาย</small></span>
-                                <span class="queue-time"><strong>08:35</strong><small>ลงทะเบียน 08:29</small></span>
-                            </button>
+                            @foreach (var patient in (RegistrationSortDescending ? QueuePatients.OrderByDescending(x => x.RegistrationTime) : QueuePatients.OrderBy(x => x.RegistrationTime)))
+                            {
+                                <button class="queue-row @(patient.Active ? "active" : "")">
+                                    <span class="queue-number">@patient.QueueNo</span>
+                                    <span class="queue-patient"><strong>@patient.Name</strong><small>@patient.HN · @patient.Gender</small></span>
+                                    <span class="queue-time"><strong>@patient.VisitTime</strong><small>ลงทะเบียน @($"{patient.RegistrationTime.Hours:00}:{patient.RegistrationTime.Minutes:00}")</small></span>
+                                </button>
+                            }
                         </div>
                     </div>
                     }
@@ -259,6 +252,14 @@
 @code {
     private string PatientSearch { get; set; } = "";
     private bool ShowAllPatients { get; set; }
+    private bool RegistrationSortDescending { get; set; }
+    private List<(string QueueNo, string Name, string HN, string Gender, string VisitTime, TimeSpan RegistrationTime, bool Active)> QueuePatients { get; } = new()
+    {
+        ("Q01", "สมชาย ใจดี", "HN000125", "ชาย", "08:15", new TimeSpan(8, 10, 0), true),
+        ("Q02", "สุดา แสงทอง", "HN000126", "หญิง", "08:22", new TimeSpan(8, 18, 0), false),
+        ("Q03", "วิชัย มั่นคง", "HN000127", "ชาย", "08:35", new TimeSpan(8, 29, 0), false)
+    };
+    private void ToggleRegistrationSort() => RegistrationSortDescending = !RegistrationSortDescending;
     private bool ShowQueueTable { get; set; } = true;
     private bool ShowActionRail { get; set; } = true;
     private void ToggleQueueTable() => ShowQueueTable = !ShowQueueTable;
@@ -279,6 +280,7 @@
         ("Refer Out", 0), ("เอกสาร X-Ray", 0), ("Rehab", 0), ("ผลครั้งรักษาจาก RIS", 0)
     };
 }
+
 
 
 
