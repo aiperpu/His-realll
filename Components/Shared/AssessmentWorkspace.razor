@@ -1,0 +1,248 @@
+@using System.Globalization
+@inject NavigationManager Navigation
+
+<div class="assessment-workspace">
+    <header class="assessment-heading">
+        <h1>แบบประเมิน</h1>
+        <p>ผู้รับการประเมิน: @PatientName (@PatientHn)</p>
+    </header>
+
+    <section class="assessment-meta">
+        <label><span>วันที่บันทึก <b>*</b></span><input type="datetime-local" @bind="RecordDateTime" /></label>
+        <label><span>หน่วยบริการ <b>*</b></span><input list="assessment-service-units" @bind="ServiceUnit" placeholder="เช่น คลินิกอายุรกรรม" /><datalist id="assessment-service-units"><option value="ห้องส่งยาพาอายุรกรรม 2 [20140]"></option><option value="คลินิกอายุรกรรม"></option><option value="คลินิกเฉพาะทาง"></option></datalist></label>
+        <label><span>แบบประเมินตัวชี้วัด <b>*</b></span><select @bind="SelectedAssessment" @bind:after="LoadAssessmentItems"><option value="">เลือกแบบประเมิน</option>@foreach (var type in AssessmentTypes){<option value="@type">@type</option>}</select></label>
+        <label><span>ผู้ประเมิน <b>*</b></span><select @bind="Evaluator"><option value="">เลือกผู้ประเมิน</option><option>นาย อนุXXXX แกXXXX [2905]</option><option>แพทย์ผู้ตรวจ</option><option>พยาบาล</option></select></label>
+    </section>
+
+    <div class="assessment-content-grid">
+        <section class="assessment-panel assessment-history">
+            <h2>ประวัติการทำแบบประเมิน</h2>
+            <div class="assessment-table-wrap history-table-wrap">
+                <table class="assessment-table history-table">
+                    <thead>
+                        <tr><th>วันที่บันทึก</th><th>แบบประเมินตัวชี้วัด</th><th>คะแนน</th><th>หน่วยบริการ</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in History)
+                        {
+                            <tr class="@(record.IsSelected ? "selected-history" : "")" @onclick="() => SelectHistory(record)">
+                                <td>@record.Date</td><td class="history-type">@record.Type</td><td>@record.Score</td><td>@record.Unit</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="assessment-panel assessment-question-section">
+            <h2>รายการประเมิน</h2>
+            <div class="assessment-panel-actions">
+                <button type="button" class="assessment-button" @onclick="AddNewQuestion">+ เพิ่ม</button>
+                <button type="button" class="assessment-button" @onclick="ReturnToDoctorStation">ย้อนกลับ</button>
+            </div>
+            <div class="assessment-table-wrap question-table-wrap">
+                <table class="assessment-table question-table">
+                    <thead>
+                        <tr>
+                            <th class="question-title-head">คำถามประเมินตัวชี้วัด</th>
+                            <th class="yes-no-head">ใช่</th>
+                            <th class="yes-no-head">ไม่ใช่</th>
+                            <th class="result-head">ผล</th>
+                            <th class="detail-head">ข้อมูลเพิ่มเติม</th>
+                            <th class="clear-head">ล้างข้อมูล</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Items.Count; i++)
+                        {
+                            var index = i;
+                            <tr class="@(Items[index].IsGroup ? "question-group" : "")">
+                                <td class="question-title-cell"><span>@Items[index].Number. @Items[index].Question</span></td>
+                                <td class="answer-cell">
+                                    @if (!Items[index].IsGroup)
+                                    {
+                                        <input type="radio" name="answer-@index" aria-label="ใช่" checked="@(Items[index].Answer == true)" @onchange="() => SetAnswer(index, true)" />
+                                    }
+                                </td>
+                                <td class="answer-cell">
+                                    @if (!Items[index].IsGroup)
+                                    {
+                                        <input type="radio" name="answer-@index" aria-label="ไม่ใช่" checked="@(Items[index].Answer == false)" @onchange="() => SetAnswer(index, false)" />
+                                    }
+                                </td>
+                                <td class="result-cell">@if (!Items[index].IsGroup){<span>@Items[index].Result</span>}</td>
+                                <td class="detail-cell">
+                                    @if (!Items[index].IsGroup)
+                                    {
+                                        <input class="question-detail-input" value="@Items[index].Details" @onchange="e => Items[index].Details = e.Value?.ToString() ?? string.Empty" aria-label="ข้อมูลเพิ่มเติม" />
+                                    }
+                                </td>
+                                <td class="clear-cell">
+                                    @if (!Items[index].IsGroup)
+                                    {
+                                        <button type="button" class="reset-answer-button" title="ล้างคำตอบ" aria-label="ล้างคำตอบ" @onclick="() => ClearAnswer(index)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.2-5.9L3 8"/><path d="M3 3v5h5"/></svg></button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="3">ผลรวมคะแนน</td><td class="total-score-cell">@TotalScore.ToString("0.00")</td><td colspan="2"></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <footer class="assessment-bottom-bar">
+                <div class="assessment-status">@if (!string.IsNullOrWhiteSpace(StatusMessage)){@StatusMessage}</div>
+                <div class="assessment-bottom-actions">
+                    <button type="button" class="assessment-button" @onclick="ClearForm">ล้างแบบฟอร์ม</button>
+                    <button type="button" class="assessment-button assessment-save" @onclick="SaveAssessment">บันทึก</button>
+                </div>
+            </footer>
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string PatientName { get; set; } = "";
+    [Parameter] public string PatientHn { get; set; } = "";
+
+    private DateTime RecordDateTime { get; set; } = new DateTime(2026, 12, 18, 20, 17, 0);
+    private string ServiceUnit { get; set; } = "ห้องส่งยาพาอายุรกรรม 2 [20140]";
+    private string SelectedAssessment { get; set; } = "แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II)";
+    private string Evaluator { get; set; } = "นาย อนุXXXX แกXXXX [2905]";
+    private string StatusMessage { get; set; } = string.Empty;
+
+    private List<string> AssessmentTypes { get; } = new()
+    {
+        "แบบบันทึกการวางแผนจำหน่ายพระสงฆ์อาพาธ ครั้งที่ 1 (Discharge Plan)",
+        "แบบบันทึกการวางแผนจำหน่ายพระสงฆ์อาพาธ ครั้งที่ 2 (Discharge Plan)",
+        "แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II)"
+    };
+
+    private List<AssessmentHistoryItem> History { get; } = new()
+    {
+        new() { Date = "3/11/2569 20:17", Type = "แบบบันทึกการวางแผนจำหน่ายพระสงฆ์อาพาธ ครั้งที่ 1 (Discharge Plan)", Unit = "ห้องส่งยาพาอายุรกรรม", Score = "", IsSelected = false },
+        new() { Date = "4/11/2569 06:00", Type = "แบบบันทึกการวางแผนจำหน่ายพระสงฆ์อาพาธ ครั้งที่ 2 (Discharge Plan)", Unit = "ห้องส่งยาพาอายุรกรรม", Score = "", IsSelected = false },
+        new() { Date = "3/11/2569 20:17", Type = "แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II)", Unit = "ห้องส่งยาพาอายุรกรรม", Score = "2.00", IsSelected = true }
+    };
+
+    private List<AssessmentQuestion> Items { get; } = new();
+    private decimal TotalScore => Items.Where(x => !x.IsGroup).Sum(x => x.Score);
+
+    protected override void OnInitialized() => LoadAssessmentItems();
+
+    private void LoadAssessmentItems()
+    {
+        Items.Clear();
+        if (SelectedAssessment.Contains("HFRM", StringComparison.OrdinalIgnoreCase))
+        {
+            AddQuestion("1", "สับสน / ไม่รู้วัน เวลา สถานที่", 0);
+            AddQuestion("2", "ซึมเศร้า", 0);
+            AddQuestion("3", "การขับถ่ายปกติ", 1);
+            AddQuestion("4", "วิ่งเข็น/บ้านหมุน", 0);
+            AddQuestion("5", "เพศชาย", 1);
+            AddQuestion("6", "ได้รับยากันชัก เช่น Tegretol®, Rivotril®, Dilantin®, Depakine Chrono®, Phenobarbital", 0);
+            AddQuestion("7", "ได้รับยาประเภท Benzodiazepines เช่น Valium®, Ativan®, Xanax®, tranxene®", 0);
+            Items.Add(new AssessmentQuestion { Number = "8", Question = "การทดสอบด้วยการให้ลุกยืนจากเก้าอี้ (เลือกข้อใดข้อหนึ่ง)", IsGroup = true });
+            AddQuestion("8.1", "หากสามารถยืนได้เองทันที", 0);
+            AddQuestion("8.2", "ต้องใช้แรงมากในการพยุงตัวเองขึ้น", 0);
+            AddQuestion("8.3", "ต้องพยายามหลายครั้งจึงยืนได้สำเร็จ", 0);
+            AddQuestion("8.4", "ไม่สามารถลุกขึ้นยืนได้เองหากไม่มีคนช่วย / ช่วยพยุงเดิน", 0);
+        }
+    }
+
+    private void AddQuestion(string number, string question, decimal score)
+    {
+        Items.Add(new AssessmentQuestion { Number = number, Question = question, Score = score, Answer = score > 0 });
+    }
+
+    private void AddNewQuestion()
+    {
+        var nextNumber = (Items.Count(x => !x.IsGroup) + 1).ToString(CultureInfo.InvariantCulture);
+        Items.Add(new AssessmentQuestion
+        {
+            Number = nextNumber,
+            Question = "รายการประเมินเพิ่มเติม",
+            Score = 0,
+            Answer = null
+        });
+    }
+
+    private void SetAnswer(int index, bool answer)
+    {
+        var item = Items[index];
+        item.Answer = answer;
+        item.Result = answer ? "มี" : "ไม่มี";
+        item.Score = answer ? 1 : 0;
+    }
+
+    private void ClearAnswer(int index)
+    {
+        Items[index].Answer = null;
+        Items[index].Result = string.Empty;
+        Items[index].Score = 0;
+        Items[index].Details = string.Empty;
+    }
+
+    private void ClearForm()
+    {
+        foreach (var item in Items.Where(x => !x.IsGroup))
+        {
+            item.Answer = null;
+            item.Result = string.Empty;
+            item.Score = 0;
+            item.Details = string.Empty;
+        }
+        StatusMessage = string.Empty;
+    }
+
+    private void SelectHistory(AssessmentHistoryItem record)
+    {
+        foreach (var item in History) item.IsSelected = false;
+        record.IsSelected = true;
+        SelectedAssessment = record.Type;
+        LoadAssessmentItems();
+    }
+
+    private void ReturnToDoctorStation() => Navigation.NavigateTo("/doctor-station");
+
+    private void SaveAssessment()
+    {
+        if (string.IsNullOrWhiteSpace(ServiceUnit) || string.IsNullOrWhiteSpace(SelectedAssessment) || string.IsNullOrWhiteSpace(Evaluator))
+        {
+            StatusMessage = "กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน";
+            return;
+        }
+
+        History.Insert(0, new AssessmentHistoryItem
+        {
+            Date = RecordDateTime.ToString("d/M/yyyy HH:mm", CultureInfo.InvariantCulture),
+            Type = SelectedAssessment,
+            Unit = ServiceUnit,
+            Score = TotalScore.ToString("0.00", CultureInfo.InvariantCulture),
+            IsSelected = true
+        });
+        foreach (var record in History.Skip(1)) record.IsSelected = false;
+        StatusMessage = "บันทึกประวัติในหน้าจอแล้ว (ยังไม่เชื่อมต่อฐานข้อมูล)";
+    }
+
+    private sealed class AssessmentQuestion
+    {
+        public string Number { get; set; } = string.Empty;
+        public string Question { get; set; } = string.Empty;
+        public bool IsGroup { get; set; }
+        public bool? Answer { get; set; }
+        public string Result { get; set; } = string.Empty;
+        public decimal Score { get; set; }
+        public string Details { get; set; } = string.Empty;
+    }
+
+    private sealed class AssessmentHistoryItem
+    {
+        public string Date { get; set; } = string.Empty;
+        public string Type { get; set; } = string.Empty;
+        public string Unit { get; set; } = string.Empty;
+        public string Score { get; set; } = string.Empty;
+        public bool IsSelected { get; set; }
+    }
+}
