@@ -7,4 +7,16 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <!-- The .NET 10 development static-asset handler resolves the scoped CSS bundle
+       from wwwroot. Keep the generated bundle available there after each build. -->
+  <ItemGroup>
+    <Content Remove="wwwroot\project2.styles.css" />
+  </ItemGroup>
+
+  <Target Name="CopyScopedCssBundleForRuntime" AfterTargets="Build">
+    <Copy SourceFiles="$(IntermediateOutputPath)scopedcss\bundle\$(AssemblyName).styles.css"
+          DestinationFiles="wwwroot\$(AssemblyName).styles.css"
+          SkipUnchangedFiles="true" />
+  </Target>
+
 </Project>

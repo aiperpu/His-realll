@@ -17,3 +17,12 @@
     flex: 1 1 auto;
     min-height: 0;
 }
+
+/* Chemotherapy page: let the workspace content area scroll vertically. */
+.workspace-content:has(.chemo-workspace) {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+}

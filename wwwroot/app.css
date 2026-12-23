@@ -53,3 +53,69 @@ html.sidebar-collapsed .sidebar .flyout { left: 74px !important; }
 html.sidebar-collapsed .sidebar .utility { grid-template-columns: 1fr !important; grid-template-rows: repeat(4, 34px) !important; }
 html.sidebar-collapsed .sidebar .utility button { display: flex !important; justify-content: center !important; padding: 0 !important; }
 html.sidebar-collapsed .sidebar .utility button span { display: none !important; }
+
+/* Patient workspace: allow vertical page scrolling; keep horizontal overflow contained. */
+html:has(.patient-work-page) {
+  width:100%;
+  min-height:100%;
+  height:auto;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  scrollbar-width:thin;
+}
+body:has(.patient-work-page) {
+  width:100%;
+  min-height:100%;
+  height:auto;
+  margin:0;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+body:has(.patient-work-page) > #app,
+body:has(.patient-work-page) > #root {
+  width:100%;
+  min-height:100vh;
+  height:auto;
+  overflow:visible !important;
+}
+
+/* Calm, low-glare finish — preserves the existing monochrome design. */
+:root {
+    color-scheme: light;
+    --ui-page: #f7f8fa;
+    --ui-surface: #ffffff;
+    --ui-surface-soft: #f3f4f6;
+    --ui-border: #e3e5e8;
+    --ui-border-strong: #d5d8dd;
+    --ui-text: #20242a;
+    --ui-muted: #626a75;
+    --ui-shadow: 0 2px 10px rgba(18, 24, 32, .045);
+    --ui-shadow-popover: 0 12px 30px rgba(18, 24, 32, .10);
+    --ui-ease: 180ms ease;
+}
+
+body {
+    color: var(--ui-text);
+    background: var(--ui-page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button, a, input, select, textarea,
+[role="button"], .card, .panel {
+    transition: background-color var(--ui-ease),
+                border-color var(--ui-ease),
+                box-shadow var(--ui-ease),
+                color var(--ui-ease);
+}
+
+button:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #737b86;
+    outline-offset: 2px;
+}
+
+::selection {
+    color: #171a1f;
+    background: #e2e5e9;
+}

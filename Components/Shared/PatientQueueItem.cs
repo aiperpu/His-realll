@@ -8,5 +8,4 @@ public sealed record PatientQueueItem(
     string CN,
     string Gender,
     string VisitTime,
-    TimeSpan RegistrationTime,
-    string Status);
+    TimeSpan RegistrationTime);

@@ -6,6 +6,7 @@
     <Sidebar />
     <main class="patient-documents-main">
         <Topbar Title="Doctor Station" />
+        <DoctorCommandBar />
         <nav class="doctor-tabs" aria-label="เมนูงานผู้ป่วย">
             <a href="/doctor-station">Doctor Station</a>
             <a class="active" aria-current="page" href="/patient-documents">เอกสารของผู้ป่วย</a>
@@ -51,9 +52,9 @@
 @code {
     private List<PatientQueueItem> Patients { get; } = new()
     {
-        new("P001", "Q01", "สมชาย ใจดี", "HN000125", "602-C67", "ชาย", "08:15", new TimeSpan(8, 10, 0), "รอตรวจ"),
-        new("P002", "Q02", "สุดา แสงทอง", "HN000126", "602-C68", "หญิง", "08:22", new TimeSpan(8, 18, 0), "รอตรวจ"),
-        new("P003", "Q03", "วิชัย มั่นคง", "HN000127", "602-C69", "ชาย", "08:35", new TimeSpan(8, 29, 0), "รอตรวจ")
+        new("P001", "Q01", "สมชาย ใจดี", "HN000125", "602-C67", "ชาย", "08:15", new TimeSpan(8, 10, 0)),
+        new("P002", "Q02", "สุดา แสงทอง", "HN000126", "602-C68", "หญิง", "08:22", new TimeSpan(8, 18, 0)),
+        new("P003", "Q03", "วิชัย มั่นคง", "HN000127", "602-C69", "ชาย", "08:35", new TimeSpan(8, 29, 0))
     };
 
     private PatientProfileModel SelectedPatientProfile { get; set; } = CreateProfile("P001");

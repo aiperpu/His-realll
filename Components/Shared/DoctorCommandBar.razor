@@ -1,0 +1,25 @@
+@inject Microsoft.JSInterop.IJSRuntime JS
+@inject NavigationManager Navigation
+
+<section class="doctor-commandbar" aria-label="คำสั่งสำคัญ">
+    <div class="doctor-commandbar-group">
+        <button type="button" class="command-back" @onclick="GoBack" title="ย้อนกลับ">
+            <Icon Name="arrow-left" Size="16" /> <span>ย้อนกลับ</span>
+        </button>
+        <button type="button" @onclick="RefreshPage" title="รีเฟรช">
+            <Icon Name="refresh-cw" Size="16" /> <span>รีเฟรช</span>
+        </button>
+        <button type="button" class="command-save" title="บันทึกข้อมูล">
+            <Icon Name="save" Size="16" /> <span>บันทึก</span>
+        </button>
+        <button type="button" class="command-print" @onclick="PrintPage" title="พิมพ์">
+            <Icon Name="printer" Size="16" /> <span>พิมพ์</span>
+        </button>
+    </div>
+</section>
+
+@code {
+    private async Task GoBack() => await JS.InvokeVoidAsync("history.back");
+    private void RefreshPage() => Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+    private async Task PrintPage() => await JS.InvokeVoidAsync("window.print");
+}

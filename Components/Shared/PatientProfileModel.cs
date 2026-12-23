@@ -15,12 +15,6 @@ public sealed class PatientProfileModel
     public string PrimaryPayer { get; set; } = "-";
     public string SecondaryRight { get; set; } = "-";
     public string SecondaryPayer { get; set; } = "-";
-    public string AN { get; set; } = "-";
     public string Doctor { get; set; } = "-";
-    public string AdmitDate { get; set; } = "-";
-    public string AdmitTime { get; set; } = "-";
-    public string Status { get; set; } = "-";
-    public string WardBed { get; set; } = "-";
-    public string Payer { get; set; } = "-";
     public string? PhotoUrl { get; set; }
 }

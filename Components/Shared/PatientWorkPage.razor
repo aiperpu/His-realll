@@ -1,8 +1,8 @@
-
 <div class="patient-work-page">
     <Sidebar />
     <main class="patient-work-main">
-        <Topbar Title="Doctor Station" />
+        <Topbar Title="@Title" />
+        <DoctorCommandBar />
         <nav class="doctor-tabs" aria-label="เมนูงานผู้ป่วย">
             <a href="/doctor-station">Doctor Station</a>
             <a href="/patient-documents">เอกสารของผู้ป่วย</a>
@@ -10,6 +10,7 @@
             <a class="@(ActivePage == "assessment" ? "active" : "")" href="/assessment">แบบประเมิน</a>
             <a class="@(ActivePage == "followup" ? "active" : "")" href="/follow-up">ติดตามคนไข้</a>
         </nav>
+
         <section class="patient-work-layout" aria-label="พื้นที่ทำงานผู้ป่วย">
             <PatientRail Patients="Patients" Profile="SelectedPatientProfile" />
             <section class="patient-workspace @(ActivePage == "chemo" ? "patient-workspace-chemo" : "") @(ActivePage == "assessment" ? "patient-workspace-assessment" : "") @(ActivePage == "followup" ? "patient-workspace-followup" : "")">
@@ -38,11 +39,12 @@
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
     [Parameter, EditorRequired] public string ActivePage { get; set; } = string.Empty;
 
+
     private List<PatientQueueItem> Patients { get; } = new()
     {
-        new("P001", "Q01", "สมชาย ใจดี", "HN000125", "602-C67", "ชาย", "08:15", new TimeSpan(8, 10, 0), "รอตรวจ"),
-        new("P002", "Q02", "สุดา แสงทอง", "HN000126", "602-C68", "หญิง", "08:22", new TimeSpan(8, 18, 0), "รอตรวจ"),
-        new("P003", "Q03", "วิชัย มั่นคง", "HN000127", "602-C69", "ชาย", "08:35", new TimeSpan(8, 29, 0), "รอตรวจ")
+        new("P001", "Q01", "สมชาย ใจดี", "HN000125", "602-C67", "ชาย", "08:15", new TimeSpan(8, 10, 0)),
+        new("P002", "Q02", "สุดา แสงทอง", "HN000126", "602-C68", "หญิง", "08:22", new TimeSpan(8, 18, 0)),
+        new("P003", "Q03", "วิชัย มั่นคง", "HN000127", "602-C69", "ชาย", "08:35", new TimeSpan(8, 29, 0))
     };
 
     private PatientProfileModel SelectedPatientProfile { get; } = new()

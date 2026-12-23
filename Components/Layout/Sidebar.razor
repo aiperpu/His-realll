@@ -48,15 +48,31 @@
             }
         }
     </nav>
-    <div class="utility">
-        <button @onclick='() => selected = "Phoenix Tool"' title="Phoenix Tool"><Icon Name="wrench" Size="17" /><span>Phoenix Tool</span></button>
-        <button @onclick='() => selected = "Settings"' title="Settings"><Icon Name="settings" Size="17" /><span>Settings</span></button>
-        <button @onclick='() => selected = "Help"' title="Help"><Icon Name="info" Size="17" /><span>Help</span></button>
-        <button @onclick='() => selected = "Log Out"' title="Log Out"><Icon Name="log-out" Size="17" /><span>Log Out</span></button>
+    <div class="utility @(utilityCollapsed ? "utility-collapsed" : "")">
+        <button type="button" class="utility-toggle" @onclick="ToggleUtility" title="@(utilityCollapsed ? "ขยายเมนูด้านล่าง" : "ย่อเมนูด้านล่าง")" aria-expanded="@(!utilityCollapsed)">
+            @if (utilityCollapsed)
+            {
+                <Icon Name="settings" Size="17" />
+                <span>Settings</span>
+                <Icon Name="chevron-up" Size="14" />
+            }
+            else
+            {
+                <Icon Name="chevron-down" Size="16" />
+            }
+        </button>
+        @if (!utilityCollapsed)
+        {
+            <button @onclick='() => selected = "Phoenix Tool"' title="Phoenix Tool"><Icon Name="wrench" Size="17" /><span>Phoenix Tool</span></button>
+            <button @onclick='() => selected = "Settings"' title="Settings"><Icon Name="settings" Size="17" /><span>Settings</span></button>
+            <button @onclick='() => selected = "Help"' title="Help"><Icon Name="info" Size="17" /><span>Help</span></button>
+            <button @onclick='() => selected = "Log Out"' title="Log Out"><Icon Name="log-out" Size="17" /><span>Log Out</span></button>
+        }
     </div>
 </aside>
 @code {
     private bool collapsed;
+    private bool utilityCollapsed;
     private string? openGroup;
     private string selected = "ประชาสัมพันธ์";
     private readonly List<string> items = new()
@@ -103,6 +119,11 @@
         collapsed = !collapsed;
         await JS.InvokeVoidAsync("localStorage.setItem", "softcon.sidebar.collapsed", collapsed ? "true" : "false");
         await JS.InvokeVoidAsync("document.documentElement.classList.toggle", "sidebar-collapsed", collapsed);
+    }
+
+    private void ToggleUtility()
+    {
+        utilityCollapsed = !utilityCollapsed;
     }
 
     private void ToggleGroup(string item)

@@ -248,10 +248,57 @@
     display: grid;
     flex: 0 0 auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, 36px);
+    grid-template-rows: 22px repeat(2, 36px);
     gap: 4px 6px;
-    padding: 8px;
+    padding: 6px 8px 8px;
     border-top: 1px solid #e5e7eb;
+}
+
+.utility-toggle {
+    display: flex !important;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: flex-end !important;
+    min-height: 22px;
+    padding: 0 4px !important;
+    color: #64748b !important;
+    background: transparent;
+}
+
+.utility.utility-collapsed {
+    grid-template-rows: 36px;
+}
+
+.utility.utility-collapsed .utility-toggle,
+.sidebar.collapsed .utility.utility-collapsed .utility-toggle {
+    display: flex !important;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 8px;
+    padding: 0 8px !important;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.utility.utility-collapsed .utility-toggle span,
+.sidebar.collapsed .utility.utility-collapsed .utility-toggle span {
+    display: inline !important;
+    flex: 1 1 auto;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+}
+
+.sidebar.collapsed .utility.utility-collapsed .utility-toggle {
+    justify-content: center !important;
+}
+
+.sidebar.collapsed .utility.utility-collapsed .utility-toggle span {
+    display: none !important;
 }
 
 .utility button {
@@ -279,7 +326,11 @@
 
 .collapsed .utility {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(4, 34px);
+    grid-template-rows: 22px repeat(4, 34px);
+}
+
+.collapsed .utility.utility-collapsed {
+    grid-template-rows: 36px;
 }
 
 .collapsed .utility button {
@@ -329,4 +380,33 @@
 /* Prevent the expanded default state flashing before the saved preference loads. */
 .sidebar.sidebar-state-loading {
     visibility: hidden;
+}
+
+/* Gentle hover and motion; keep the original sidebar geometry and palette. */
+.sidebar {
+    transition: width 180ms ease, flex-basis 180ms ease;
+    border-right-color: #e3e5e8;
+}
+.brand-row, .utility {
+    border-color: #e7e9ec;
+}
+.toggle, .menu-item, .utility button, .utility-toggle, .sub-item {
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.toggle:hover, .menu-item:hover, .utility button:hover, .utility-toggle:hover,
+.sub-item:hover {
+    background: #f3f4f6 !important;
+}
+.menu-item.active, .sub-item.active {
+    background: #eceef1 !important;
+}
+.flyout {
+    border-color: #e3e5e8;
+    box-shadow: 0 12px 30px rgba(18, 24, 32, .10);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar, .toggle, .menu-item, .utility button, .utility-toggle, .sub-item, .flyout {
+        transition: none !important;
+    }
 }

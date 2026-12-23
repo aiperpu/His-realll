@@ -19,3 +19,5 @@ verify-obj/
 # Local logs and temporary files
 *.log
 *.tmp
+
+/wwwroot/project2.styles.css

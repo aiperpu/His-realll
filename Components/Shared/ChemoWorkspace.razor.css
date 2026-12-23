@@ -1,4 +1,4 @@
-﻿/* Chemotherapy workspace โ€” rebuilt cleanly after removing the previous UI */
+/* Chemotherapy workspace โ€” rebuilt cleanly after removing the previous UI */
 .chemo-workspace{--c-navy:#173b63;--c-blue:#2563a6;--c-sky:#eaf4fc;--c-bg:#f4f7fb;--c-line:#d9e2ec;--c-text:#172b3d;--c-muted:#536779;display:flex;flex-direction:column;gap:12px;min-width:0;color:var(--c-text);font-size:13px;line-height:1.45}
 .chemo-workspace *{box-sizing:border-box}
 .chemo-workspace button,.chemo-workspace input,.chemo-workspace select,.chemo-workspace textarea{font:inherit}
@@ -510,4 +510,142 @@
     position:static !important;
     top:auto !important;
     align-self:start;
+}
+
+
+
+/* Compact layout: reduce wasted space while keeping fields readable */
+.chemo-workspace{gap:7px;line-height:1.4}
+.chemo-workspace .chemo-layout{gap:8px}
+.chemo-workspace .chemo-content{gap:7px}
+.chemo-workspace .chemo-card{padding:8px;border-radius:7px}
+.chemo-workspace .card-title{margin-bottom:7px;padding-bottom:6px;gap:6px}
+.chemo-workspace .card-title h2{font-size:13px}
+.chemo-workspace .measurement-grid,.chemo-workspace .order-fields{gap:7px 8px}
+.chemo-workspace label{gap:3px}
+.chemo-workspace input,.chemo-workspace select{height:32px;padding:5px 7px}
+.chemo-workspace .order-fields .inline-check{min-height:32px}
+.chemo-workspace .lab-result-panel,.chemo-workspace .tool-panel{margin-top:7px;padding:7px 9px}
+.chemo-workspace .order-editor textarea{min-height:82px;padding:8px}
+.chemo-workspace .order-status-grid{gap:7px}
+.chemo-workspace .status-card{padding:8px;border-radius:6px}
+.chemo-workspace .status-card{gap:5px}
+.chemo-workspace .status-history-entry{gap:2px;padding:6px 7px}
+.chemo-workspace .payment-card{padding:9px}
+.chemo-workspace .payment-heading{gap:7px;padding-bottom:8px}
+.chemo-workspace .payment-heading>span{width:28px;height:28px}
+.chemo-workspace .payment-lines{padding:4px 0}
+.chemo-workspace .payment-lines label{padding:7px 0}
+.chemo-workspace .payment-total{margin-top:2px;padding:8px}
+.chemo-workspace .medication-heading{min-height:46px;padding:8px 10px}
+.chemo-workspace .medication-tools{gap:5px;padding:7px 9px}
+.chemo-workspace .prescription-layout{min-height:140px}
+.chemo-workspace .prescription-list h3,.chemo-workspace .table-heading{padding:7px 9px}
+.chemo-workspace .prescription-placeholder{min-height:90px}
+.chemo-workspace .prescription-table-wrap th,.chemo-workspace .prescription-table-wrap td{padding:7px 8px}
+.chemo-workspace .prescription-table-wrap .empty-row{height:78px}
+@media(max-width:600px){.chemo-workspace .chemo-card{padding:7px}}
+
+
+/* Make the chemotherapy important-command bar match the shared Doctor Station bars */
+.chemo-workspace .chemo-commandbar{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+    min-height:44px;
+    padding:5px 14px;
+    border:0;
+    border-bottom:1px solid #e2e5e9;
+    border-radius:0;
+    background:#fff;
+    box-shadow:none;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:32px;
+    padding:0 12px;
+    border:1px solid #d6dce4;
+    border-radius:6px;
+    background:#fff;
+    color:#24364b;
+    font-size:12px;
+    font-weight:650;
+    line-height:1.2;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item:hover:not(:disabled){
+    border-color:#aebfd1;
+    background:#f0f5fa;
+    color:#24364b;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item:disabled{
+    opacity:.55;
+    color:#526174;
+}
+.chemo-workspace .chemo-commandbar .command-divider{
+    height:22px;
+    margin:0 2px;
+    background:#e2e5e9;
+}
+@media(max-width:640px){
+    .chemo-workspace .chemo-commandbar{padding:5px 8px;gap:5px}
+    .chemo-workspace .chemo-commandbar button.cmd-item{padding:0 9px}
+}
+
+
+/* Keep chemotherapy shortcut commands on one horizontally scrollable row. */
+.chemo-workspace .chemo-commandbar{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    white-space:nowrap;
+    scrollbar-width:thin;
+    scrollbar-color:#b8c5d3 #f4f6f8;
+    -webkit-overflow-scrolling:touch;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item{
+    flex:0 0 auto;
+    white-space:nowrap;
+}
+.chemo-workspace .chemo-commandbar .command-divider{
+    flex:0 0 1px;
+}
+
+/* Balanced chemotherapy command row: comfortable spacing without extra height. */
+.chemo-workspace .chemo-commandbar{
+    min-height:42px;
+    gap:8px;
+    padding:5px 10px;
+    background:#fff;
+    border-bottom:1px solid #e5eaf0;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item{
+    min-height:31px;
+    gap:6px;
+    padding:4px 9px;
+    border-color:transparent;
+    border-radius:6px;
+    font-size:11.5px;
+    font-weight:600;
+}
+.chemo-workspace .chemo-commandbar button.cmd-item:hover:not(:disabled){
+    border-color:#d6e2ee;
+    background:#f2f6fb;
+}
+.chemo-workspace .chemo-commandbar .command-divider{
+    height:20px;
+    margin:0 3px;
+    background:#e5eaf0;
+}
+.chemo-workspace .chemo-commandbar svg.cmd-icon{
+    width:15px;
+    height:15px;
+    flex-basis:15px;
+}
+@media(max-width:640px){
+    .chemo-workspace .chemo-commandbar{gap:6px;padding:5px 8px}
+    .chemo-workspace .chemo-commandbar button.cmd-item{padding:4px 7px}
 }
