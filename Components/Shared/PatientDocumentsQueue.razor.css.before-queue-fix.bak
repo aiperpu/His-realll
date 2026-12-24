@@ -1,0 +1,62 @@
+/* Shared queue styling copied from the final Doctor Station queue rules. */
+.card{min-width:0;padding:12px;border:1px solid #dedede;border-radius:9px;background:#fff;box-shadow:none}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.card-heading h2{display:flex;align-items:center;gap:7px;margin:0;color:#111;font-size:15px;font-weight:750;line-height:1.35}
+.icon-button{display:grid;width:30px;height:30px;place-items:center;border:1px solid transparent;border-radius:5px;background:#fff;color:#111}
+.icon-button:hover{background:#eee}
+.search-input{width:100%;height:34px;margin:10px 0 7px;padding:0 10px;border:1px solid #ddd;border-radius:6px;background:#f7f7f7;color:#111;font-size:12px}
+.queue-card{display:flex;flex-direction:column;min-width:0;min-height:0;padding:11px;gap:0;border:1px solid #dedede;border-radius:10px;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.035)}
+.queue-card>.card-heading h2{font-size:15px;font-weight:800}
+.queue-card .icon-button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;padding:0;line-height:0;text-align:center}
+.queue-card .icon-button :deep(svg){display:block;margin:auto}
+.queue-card .search-input{height:35px;margin:8px 0;padding:0 9px;border:1px solid #dedede;border-radius:7px;background:#fafafa;font-size:11px}
+.queue-counts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 9px}
+.queue-counts button{height:35px;min-height:35px;padding:4px 8px;border:1px solid #e1e1e1;border-radius:7px;font-size:11px;font-weight:750;line-height:1.2}
+.queue-counts button b{font-size:13px}
+.queue-count-active{background:#111;color:#fff;border-color:#111}
+.queue-count-done{background:#eee;color:#111}
+.queue-list-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 0 6px;color:#333;font-size:9px}
+.queue-list-heading strong{font-size:10px;font-weight:750}
+.queue-sort-control{display:flex;align-items:center;gap:3px;color:#777;font-size:8px;white-space:nowrap}
+.queue-sort-button{display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.queue-sort-icon{display:inline-flex;align-items:center;justify-content:center;transition:transform .18s ease}
+.queue-sort-icon.is-reversed{transform:rotate(180deg)}
+.queue-table{display:block;min-width:0;overflow:visible;border:0;border-radius:0;background:transparent}
+.queue-table-body{display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0}
+.queue-row-wrap{display:flex;flex-direction:column;gap:4px;box-sizing:border-box;width:100%;min-width:0;padding:4px 6px 3px;border:1px solid #e5eaf0;border-radius:7px;background:#fff}
+.queue-row-wrap .queue-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:5px;box-sizing:border-box;width:100%;min-width:0;min-height:32px;padding:0 0 2px;border:0;border-bottom:1px solid #edf1f5;background:transparent;color:#1f2937;text-align:left}
+.queue-row-wrap .queue-row.active,.queue-row-wrap .queue-row:hover{background:transparent;box-shadow:none}
+.queue-row-wrap .queue-number{display:grid;width:30px;min-width:30px;min-height:25px;place-items:center;border-radius:5px;background:#eef2f7;color:#334155;font-size:10px;font-weight:800}
+.queue-row-wrap.selected .queue-number{background:#dbeafe;color:#1d4ed8}
+.queue-row-wrap .queue-patient,.queue-row-wrap .queue-time{display:flex;flex-direction:column;min-width:0;overflow:hidden;gap:2px}
+.queue-row-wrap .queue-patient strong,.queue-row-wrap .queue-patient small,.queue-row-wrap .queue-time strong,.queue-row-wrap .queue-time small{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue-row-wrap .queue-patient strong{color:#222;font-size:11px;font-weight:750;line-height:1.35}
+.queue-row-wrap .queue-patient small,.queue-row-wrap .queue-time small{color:#777;font-size:8px;line-height:1.35}
+.queue-row-wrap .queue-time{align-items:flex-end;text-align:right}
+.queue-row-wrap .queue-time strong{color:#333;font-size:10px;font-weight:750;white-space:nowrap}
+.queue-row-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px;padding-top:0;margin-top:-3px}
+.queue-row-wrap.selected .queue-row-actions{justify-content:flex-end;gap:4px}
+.queue-row-actions button{flex:0 0 34px;width:34px;min-width:34px;min-height:19px;height:19px;padding:1px 4px;border:1px solid;border-radius:4px;font-size:9px;line-height:1;font-weight:750}
+.queue-action-fin{border-color:#86c99c!important;background:#f0fdf4!important;color:#166534!important}
+.queue-action-rej{border-color:#f2a4a4!important;background:#fff5f5!important;color:#b91c1c!important}
+.queue-row-actions button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.queue-status{display:inline-flex;align-items:center;justify-content:center;min-height:19px;margin-top:2px;padding:1px 5px;border-radius:4px;font-size:9px;font-weight:700}
+.queue-status.finished{background:#dcfce7;color:#166534}
+.queue-status.rejected{background:#fee2e2;color:#b91c1c}
+.queue-footer{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;padding:0;color:#333;font-size:10px}
+.queue-footer-box{display:flex;align-items:center;gap:4px;min-width:0;min-height:34px;padding:5px 6px;border:1px solid #e1e7ef;border-radius:7px;background:#f8fafc;font-size:9px;font-weight:600;line-height:1.2}
+.queue-footer-box i{display:inline-block;flex:0 0 6px;width:6px;height:6px;border:1px solid #999;border-radius:50%;background:#bdbdbd}
+.queue-footer-box span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:normal;line-height:1.15}
+.queue-footer-box b{margin-left:auto;color:#1e3a5f;font-size:10px;white-space:nowrap}
+.queue-card.queue-collapsed{min-height:0;padding-bottom:10px}
+.queue-card.queue-collapsed .search-input{margin-top:8px;margin-bottom:6px}
+.queue-card.queue-collapsed .queue-counts{margin-top:0;margin-bottom:4px}
+.queue-card.queue-collapsed .queue-footer{margin-top:4px;padding-top:6px;gap:4px}
+.queue-card.queue-collapsed .queue-footer-box{min-height:30px;padding-top:4px;padding-bottom:4px}
+
+/* ไฮไลต์คิวที่เลือก: คงพื้นหลังเดิม เปลี่ยนเฉพาะขอบเป็นน้ำเงินเข้ม */
+.queue-row-wrap.selected{
+  border:1px solid #1e3a5f;
+  background:#fff;
+  box-shadow:inset 2px 0 #1e3a5f;
+}
