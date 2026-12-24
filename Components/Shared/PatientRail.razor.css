@@ -23,3 +23,20 @@
         width: 100%;
     }
 }
+
+/* Keep the shared left rail inside its grid cell; long queues scroll instead of covering the patient card. */
+.patient-rail {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+}
+
+.patient-rail ::deep .queue-card,
+.patient-rail ::deep .patient-profile-card {
+    position: relative;
+    flex: 0 0 auto;
+    z-index: 0;
+}

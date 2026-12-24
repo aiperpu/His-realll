@@ -60,3 +60,22 @@
   background:#fff;
   box-shadow:inset 2px 0 #1e3a5f;
 }
+
+/* Bound the queue list so it cannot grow over the patient profile card. */
+.queue-card {
+    position: relative;
+    flex: 0 0 auto;
+    min-height: 0;
+}
+
+.queue-card .queue-table {
+    max-height: clamp(120px, 24vh, 210px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+}
+
+.queue-card .queue-table-body {
+    min-height: 0;
+}
